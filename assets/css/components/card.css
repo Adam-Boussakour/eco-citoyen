@@ -41,7 +41,7 @@
 }
 
 @media (hover: hover) {
-  .wp-block-group.eco-card:not(.eco-card--step):hover {
+  .wp-block-group.eco-card:not(.eco-card--step, .eco-card--info):hover {
     box-shadow: var(--wp--custom--ombre--survol);
   }
 }
@@ -49,20 +49,13 @@
 
 .wp-block-group.eco-card .wp-block-heading {
   font-family: var(--wp--preset--font-family--titre);
-  font-size: var(--wp--preset--font-size--moyenne);
   line-height: normal;
   color: var(--wp--preset--color--principale);
 }
 
-.wp-block-group.eco-card p,
-.wp-block-group.eco-card .wp-block-button__link {
+.wp-block-group.eco-card p {
   font-family: var(--wp--preset--font-family--texte);
   font-size: var(--wp--preset--font-size--normale);
-}
-
-.wp-block-group.eco-card .wp-block-button__link:hover {
-  background-color: var(--wp--preset--color--principale-survol);
-  color: var(--wp--preset--color--surface);
 }
 
 .wp-block-group.eco-card:focus-visible,
@@ -75,7 +68,7 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .wp-block-group.eco-card:not(.eco-card--step):hover {
+  .wp-block-group.eco-card:not(.eco-card--step, .eco-card--info):hover {
     transform: translateY(calc(-1 * var(--wp--preset--spacing--xs)));
   }
 }
@@ -163,7 +156,6 @@
   text-align: center;
   color: var(--wp--preset--color--texte);
   font-family: var(--wp--preset--font-family--titre);
-  font-size: var(--wp--preset--font-size--grande);
   font-weight: var(--wp--custom--carte--graisse-titre);
   line-height: inherit;
   margin-block-end: var(--wp--preset--spacing--xl);

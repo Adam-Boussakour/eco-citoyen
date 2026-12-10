@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Éco-citoyen — Comment ça marche ?
+ * Title: Éco-citoyen — Étapes
  * Slug: eco-citoyen/comment-ca-marche
  * Categories: featured
  * Description: Trois étapes pour comprendre son impact, trouver un geste et passer à l’action.

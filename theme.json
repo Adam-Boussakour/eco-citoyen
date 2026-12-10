@@ -239,6 +239,17 @@
       "transition": "200ms ease",
       "plan": {
         "barre": "10"
+      },
+      "motif": {
+        "opacite": "0.1"
+      },
+      "largeur": {
+        "formulaire": "46rem",
+        "titreHero": "15ch"
+      },
+      "quiz": {
+        "progression": "8px",
+        "bouton": "22.625rem"
       }
     },
     "layout": {
@@ -259,6 +270,61 @@
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--titre)",
           "fontWeight": "800"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "var:preset|font-size|hero",
+          "lineHeight": "1.1"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var:preset|font-size|grande"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var:preset|font-size|moyenne"
+        }
+      },
+      "button": {
+        "border": {
+          "radius": "var(--wp--custom--rayon--sm)",
+          "width": "0"
+        },
+        "color": {
+          "background": "var:preset|color|principale",
+          "text": "var:preset|color|surface"
+        },
+        "spacing": {
+          "padding": {
+            "top": "var:preset|spacing|sm",
+            "bottom": "var:preset|spacing|sm",
+            "left": "var:preset|spacing|md",
+            "right": "var:preset|spacing|md"
+          }
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|texte",
+          "fontSize": "var:preset|font-size|normale",
+          "fontWeight": "700"
+        },
+        ":hover": {
+          "color": {
+            "background": "var:preset|color|principale-survol",
+            "text": "var:preset|color|surface"
+          }
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var:preset|color|principale"
+        },
+        ":hover": {
+          "color": {
+            "text": "var:preset|color|principale-survol"
+          }
         }
       }
     }

@@ -148,3 +148,18 @@ Les blocs natifs sont privilégiés à Bootstrap pour conserver les outils d’�
 
 Cette étape couvre uniquement le socle graphique et l’Accueil. Les autres pages et fonctionnalités décrites plus haut restent prévues pour la suite du projet.
 La reproduction de la page et les éléments de vérification sont détaillés dans [installation-accueil.md](installation-accueil.md).
+
+### Phase 2 · Compositions et formulaire
+
+- « Étapes » et « Contact » sont des compositions de thème insérées dans Accueil et Mon impact. Chaque insertion peut être adaptée dans Gutenberg.
+- Installer Contact Form 7 sur le serveur de destination, puis créer ou importer le formulaire sous le titre exact « Contact Éco-citoyen ». La composition recherche le formulaire par son titre, ce qui évite de reprendre son identifiant local. Si un bloc Contact Form 7 est utilisé à la place du shortcode, sélectionner de nouveau le formulaire dans Gutenberg.
+- Les champs obligatoires sont `prenom`, `email`, `objet` et `message`. Configurer le destinataire et l’expéditeur du serveur de destination, puis utiliser `[email]` pour l’en-tête Reply-To. En local, les essais arrivent dans Mailpit.
+- Le visuel des cyclistes et du tram est exporté en WebP et importé dans la médiathèque locale avec un texte alternatif. Sur un autre site, importer le WebP et sélectionner l’image dans le bloc. La provenance du visuel reste à renseigner si une banque d’images a été utilisée.
+
+## Phase 3 · Choix de personnalisation
+
+- **Styles globaux.** Dans `theme.json`, les réglages partagés définissent la palette, les polices et les espacements. Les styles des titres, boutons et liens s’appliquent aux nouvelles pages et se règlent au même endroit dans **Éditeur › Styles**.
+- **CSS des composants.** Les feuilles de `assets/css/components/` gèrent le survol des cartes, le focus visible, la barre mobile fixe, le motif de feuilles et les accordéons. Elles réutilisent les variables du thème pour les valeurs graphiques.
+- **Contenu Gutenberg.** Le client peut modifier les textes, remplacer les images et réorganiser les sections dans l’éditeur. Les compositions Étapes et Contact fournissent une structure à réutiliser, et les parties de modèle permettent de modifier l’en-tête et le pied de page une seule fois pour tout le site.
+- **Quiz Mon impact.** Le HTML structure les questions avec des groupes de boutons radio et des libellés accessibles. Le JavaScript gère la progression, le focus et la redirection vers Mon bilan. Modifier la logique du parcours demande une intervention dans le code.
+- **Blocs natifs.** Les blocs Gutenberg servent à construire les pages et les grilles, ce qui évite de charger Bootstrap et de dupliquer les styles de `theme.json`. Le client retrouve les mêmes réglages et contrôles dans son éditeur WordPress.

@@ -103,8 +103,6 @@
 
 .eco-entete .eco-compte .wp-block-button__link {
   border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--surface);
-  border-radius: var(--wp--custom--rayon--sm);
-  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
   color: var(--wp--preset--color--surface);
   background: transparent;
 }
@@ -332,10 +330,7 @@
   justify-content: center;
 }
 
-.eco-pied-contact .wp-block-button__link {
-  border-radius: var(--wp--custom--rayon--sm);
-  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
-  background: var(--wp--preset--color--principale);
+.eco-pied .eco-pied-contact .wp-block-button__link {
   color: var(--wp--preset--color--surface);
 }
 
@@ -436,9 +431,9 @@
     margin-block-start: 0;
   }
 
-  .eco-pied-contact .wp-block-button__link {
-    background: var(--wp--preset--color--surface);
-    color: var(--wp--preset--color--principale);
+  .eco-pied .eco-pied-contact .wp-block-button__link {
+    background: var(--wp--preset--color--principale-survol);
+    border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--surface);
   }
 
   .eco-pied-contact .wp-block-button__link:focus-visible {
