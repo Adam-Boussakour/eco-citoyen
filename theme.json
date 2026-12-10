@@ -10,101 +10,185 @@
         {
           "slug": "principale",
           "name": "Principale",
-          "color": "#257A4B"
+          "color": "#257a4b"
         },
         {
           "slug": "principale-survol",
-          "name": "Principale au survol",
-          "color": "#1C603A"
+          "name": "Principale survol",
+          "color": "#1c603a"
         },
         {
           "slug": "fond",
           "name": "Fond",
-          "color": "#E1F2E8"
+          "color": "#e1f2e8"
         },
         {
           "slug": "surface",
           "name": "Surface",
-          "color": "#FFFFFF"
+          "color": "#ffffff"
         },
         {
           "slug": "texte",
-          "name": "Texte et bordure",
+          "name": "Texte",
           "color": "#383838"
+        },
+        {
+          "slug": "texte-discret",
+          "name": "Texte discret",
+          "color": "#506458"
         },
         {
           "slug": "erreur",
           "name": "Erreur",
-          "color": "#B33B36"
+          "color": "#b33b36"
         }
       ]
     },
     "typography": {
       "customFontSize": false,
       "defaultFontSizes": false,
-      "fluid": false,
+      "fluid": true,
       "fontFamilies": [
         {
-          "slug": "titres",
-          "name": "Titres — Nunito",
-          "fontFamily": "\"Nunito\", sans-serif"
+          "slug": "titre",
+          "name": "Nunito",
+          "fontFamily": "Nunito, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Nunito",
+              "fontWeight": "800",
+              "fontStyle": "normal",
+              "src": [
+                "file:./assets/fonts/nunito-800.woff2"
+              ]
+            }
+          ]
         },
         {
           "slug": "texte",
-          "name": "Texte — Inter",
-          "fontFamily": "\"Inter\", sans-serif"
+          "name": "Inter",
+          "fontFamily": "Inter, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Inter",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "src": [
+                "file:./assets/fonts/inter-400.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Inter",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "src": [
+                "file:./assets/fonts/inter-700.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "titres",
+          "name": "Titres — Nunito",
+          "fontFamily": "Nunito, sans-serif"
         }
       ],
       "fontSizes": [
         {
           "slug": "legende",
           "name": "Légende",
-          "size": "0.75rem"
+          "size": "0.75rem",
+          "fluid": false
         },
         {
           "slug": "surtitre",
           "name": "Surtitre",
-          "size": "0.875rem"
+          "size": "0.875rem",
+          "fluid": false
         },
         {
           "slug": "texte",
           "name": "Texte courant",
-          "size": "1rem"
+          "size": "1rem",
+          "fluid": false
         },
         {
           "slug": "introduction",
           "name": "Introduction",
-          "size": "1.125rem"
+          "size": "1.125rem",
+          "fluid": false
         },
         {
           "slug": "titre-secondaire",
           "name": "Titre secondaire",
-          "size": "1.25rem"
+          "size": "1.25rem",
+          "fluid": false
         },
         {
           "slug": "titre-principal",
           "name": "Titre principal",
-          "size": "1.75rem"
+          "size": "1.75rem",
+          "fluid": false
         },
         {
           "slug": "titre-section-desktop",
           "name": "Titre de section desktop",
-          "size": "2rem"
+          "size": "2rem",
+          "fluid": false
         },
         {
           "slug": "titre-principal-desktop",
           "name": "Titre principal desktop",
-          "size": "3.25rem"
+          "size": "3.25rem",
+          "fluid": false
         },
         {
           "slug": "action-desktop",
           "name": "Action principale desktop",
-          "size": "1.25rem"
+          "size": "1.25rem",
+          "fluid": false
         },
         {
           "slug": "logotype",
           "name": "Logotype",
-          "size": "1.5rem"
+          "size": "1.5rem",
+          "fluid": false
+        },
+        {
+          "slug": "petite",
+          "name": "Petite",
+          "size": "12px",
+          "fluid": false
+        },
+        {
+          "slug": "normale",
+          "name": "Normale",
+          "size": "16px",
+          "fluid": false
+        },
+        {
+          "slug": "moyenne",
+          "name": "Moyenne",
+          "size": "20px",
+          "fluid": false
+        },
+        {
+          "slug": "grande",
+          "name": "Grande",
+          "size": "32px",
+          "fluid": {
+            "min": "28px",
+            "max": "32px"
+          }
+        },
+        {
+          "slug": "hero",
+          "name": "Hero",
+          "size": "52px",
+          "fluid": {
+            "min": "28px",
+            "max": "52px"
+          }
         }
       ]
     },
@@ -115,7 +199,8 @@
         "steps": 0
       },
       "units": [
-        "rem"
+        "rem",
+        "px"
       ],
       "spacingSizes": [
         {
@@ -137,13 +222,49 @@
           "slug": "section",
           "name": "Espacement des sections",
           "size": "2rem"
+        },
+        {
+          "slug": "xs",
+          "name": "XS",
+          "size": "4px"
+        },
+        {
+          "slug": "sm",
+          "name": "S",
+          "size": "8px"
+        },
+        {
+          "slug": "md",
+          "name": "M",
+          "size": "16px"
+        },
+        {
+          "slug": "lg",
+          "name": "L",
+          "size": "24px"
+        },
+        {
+          "slug": "xl",
+          "name": "XL",
+          "size": "32px"
+        },
+        {
+          "slug": "xxl",
+          "name": "XXL",
+          "size": "48px"
+        },
+        {
+          "slug": "3xl",
+          "name": "XXXL",
+          "size": "64px"
         }
       ]
     },
     "custom": {
       "bordure": {
         "largeur": "1px",
-        "style": "solid"
+        "style": "solid",
+        "focus": "2px"
       },
       "focus": {
         "largeur": "3px",
@@ -196,11 +317,17 @@
         "conseils": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.00001%2018H15M9.00001%2021H15M8.00001%2015C1.00001%208%207.00001%202%2012%202C17%202%2023%208%2016%2015H8.00001Z%22%2F%3E%3C%2Fsvg%3E\")",
         "defis": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%204H17C18.1046%204%2019%204.89543%2019%206V20C19%2021.1046%2018.1046%2022%2017%2022H7C5.89543%2022%205%2021.1046%205%2020V6C5%204.89543%205.89543%204%207%204Z%22%2F%3E%3Cpath%20d%3D%22M9%204V2H15V4M8%2010L10%2012L15%207M8%2017H16%22%2F%3E%3C%2Fsvg%3E\")",
         "progres": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2016L9%2010L14%2014L21%205M21%2010V5H16%22%2F%3E%3C%2Fsvg%3E\")"
+      },
+      "rayon": {
+        "sm": "8px",
+        "md": "16px",
+        "full": "999px"
       }
     },
     "layout": {
       "wideSize": "78rem"
-    }
+    },
+    "appearanceTools": true
   },
   "styles": {
     "color": {
