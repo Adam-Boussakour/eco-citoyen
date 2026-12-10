@@ -10,6 +10,45 @@
   border-color: var(--wp--preset--color--texte);
 }
 
+.wp-block-group.eco-card:not(.eco-card--step) {
+  position: relative;
+  padding: var(--wp--preset--spacing--lg);
+  border-width: var(--wp--custom--bordure--fine);
+  border-color: var(--wp--preset--color--texte-discret);
+  border-radius: var(--wp--custom--rayon--md);
+  transition: transform var(--wp--custom--transition),
+              box-shadow var(--wp--custom--transition);
+}
+
+.wp-block-group.eco-card:not(.eco-card--step) .wp-block-heading a::after {
+  content: "";
+  position: absolute;
+  inset: var(--wp--custom--carte--zero);
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+.editor-styles-wrapper .wp-block-group.eco-card .wp-block-heading a::after {
+  pointer-events: none;
+}
+
+@supports selector(:has(a:focus-visible)) {
+  .wp-block-group.eco-card:not(.eco-card--step):has(.wp-block-heading a:focus-visible) {
+    outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+    outline-offset: var(--wp--preset--spacing--xs);
+  }
+
+  .wp-block-group.eco-card:not(.eco-card--step) .wp-block-heading a:focus-visible {
+    outline: none;
+  }
+}
+
+@media (hover: hover) {
+  .wp-block-group.eco-card:not(.eco-card--step):hover {
+    box-shadow: var(--wp--custom--ombre--survol);
+  }
+}
+
+
 .wp-block-group.eco-card .wp-block-heading {
   font-family: var(--wp--preset--font-family--titres);
   font-size: var(--wp--preset--font-size--titre-secondaire);
@@ -39,7 +78,12 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .wp-block-group.eco-card:hover {
+  .wp-block-group.eco-card:not(.eco-card--step):hover {
+    transform: translateY(calc(-1 * var(--wp--preset--spacing--xs)));
+  }
+
+
+  .wp-block-group.eco-card.eco-card--step:hover {
     transform: scale(var(--wp--custom--mouvement--zoom-carte));
   }
 }
