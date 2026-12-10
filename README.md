@@ -23,15 +23,22 @@ Création d’un site permettant aux citoyens d’évaluer leur impact écologiq
 ## Arborescence du thème enfant
 
 ```text
-Projet-Digital/
+eco-citoyen/
 ├── .gitignore
 ├── README.md
 ├── style.css
 ├── functions.php
+├── theme.json
+├── parts/                 # En-tête et pied de page
+├── templates/             # Modèle de la page Accueil
+├── patterns/              # Compositions Gutenberg
+├── docs/                  # Fiche technique du projet
 └── assets/
-    ├── css/style.css
-    ├── js/main.js
-    └── img/.gitkeep
+    ├── css/
+    │   ├── style.css
+    │   └── components/     # Carte, introduction, en-tête et pied de page
+    ├── fonts/              # Nunito et Inter au format WOFF2
+    └── img/
 ```
 
 ## Conventions
@@ -55,12 +62,12 @@ Cette livraison porte sur la page Accueil uniquement. La page Mon impact reste �
 - `assets/css/components/card.css` : cartes, grille, survol, focus et centrage de la dernière carte en tablette.
 - `assets/css/components/hero.css` : introduction, bouton principal et image responsive.
 - `assets/css/components/site-chrome.css` : en-tête, navigation, menu mobile et pied de page.
-- `functions.php` : chargement des styles, des polices et du JavaScript.
+- `functions.php` : chargement des styles des composants et marquage du lien de navigation actif.
 - `patterns/eco-accueil-introduction.php` et `patterns/eco-etapes.php` : compositions réutilisables.
 - `templates/eco-accueil.html` : modèle de l’Accueil sans titre automatique.
-- `parts/eco-header.html` et `parts/eco-footer.html` : parties de modèle communes.
+- `parts/header.html` et `parts/footer.html` : parties de modèle communes.
 - `assets/img/accueil-velo.jpg` : image optimisée avec un texte alternatif dans la composition.
-- `docs/fiche-technique.md` : choix techniques et cinq lignes de justification de l’atelier.
+- `docs/fiche-technique.md` : fiche technique du projet et choix des ateliers.
 
 Voir les [instructions d’installation et de reproduction de l’Accueil](docs/installation-accueil.md).
 La vérification responsive en 375, 768 et 1280 px a été signalée comme terminée par Adam ; les captures et la relecture de la pull request restent à joindre au dépôt ou à la remise.

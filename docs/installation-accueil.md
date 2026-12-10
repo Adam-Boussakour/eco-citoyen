@@ -10,7 +10,7 @@ Cette version de l’atelier DFEF #3/4 porte sur le socle graphique et la page A
 4. Insérer les compositions **Éco-citoyen — Accueil : introduction** et **Éco-citoyen — Comment ça marche ?** depuis l’outil d’insertion des compositions.
 5. Enregistrer la page et la définir comme page d’accueil statique dans **Réglages > Lecture**.
 
-Les compositions sont enregistrées par les fichiers PHP du dossier `patterns/`. Le modèle `templates/eco-accueil.html` affiche le contenu de la page et les parties de modèle `parts/eco-header.html` et `parts/eco-footer.html`.
+Les compositions sont enregistrées par les fichiers PHP du dossier `patterns/`. Le modèle `templates/eco-accueil.html` affiche le contenu de la page et les parties de modèle `parts/header.html` et `parts/footer.html`.
 
 ## Contenu et personnalisation
 

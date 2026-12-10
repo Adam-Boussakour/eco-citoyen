@@ -29,3 +29,23 @@ function eco_enqueue_site_chrome() {
     );
 }
 add_action( 'enqueue_block_assets', 'eco_enqueue_site_chrome' );
+
+function eco_mark_current_navigation_link( $html, $block ) {
+    $attributes = $block['attrs'] ?? array();
+    if ( ! preg_match( '/(?:^|\s)eco-nav-(?:accueil|impact|conseils|defis|progres)(?:\s|$)/', $attributes['className'] ?? '' ) ) {
+        return $html;
+    }
+
+    $current_url = ( is_front_page() || is_page( 'accueil' ) ) ? home_url( '/' ) : ( is_page() ? get_permalink() : '' );
+    $link_url    = $attributes['url'] ?? '';
+    if ( ! $current_url || ! $link_url || untrailingslashit( $current_url ) !== untrailingslashit( home_url( $link_url ) ) ) {
+        return $html;
+    }
+
+    $link = new WP_HTML_Tag_Processor( $html );
+    if ( $link->next_tag( 'a' ) ) {
+        $link->set_attribute( 'aria-current', 'page' );
+    }
+    return $link->get_updated_html();
+}
+add_filter( 'render_block_core/navigation-link', 'eco_mark_current_navigation_link', 10, 2 );

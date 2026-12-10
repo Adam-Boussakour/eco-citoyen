@@ -40,8 +40,8 @@ Les rubriques de navigation sont : Impact, Conseils, Défis, Mes progrès et Mon
 | Quoi | Comment | Pourquoi |
 | --- | --- | --- |
 | En-tête, logo et navigation entre les rubriques | Éléments réutilisables du thème enfant et blocs Gutenberg adaptés | Garder des repères cohérents sur toutes les pages |
-| Menu  | Bouton accessible, CSS et JavaScript si nécessaire | Permettre la navigation sur un petit écran |
-| Pied de page | Élément réutilisable du thème ; contenu à préciser | Regrouper les informations secondaires utiles |
+| Navigation mobile | Barre fixe en bas de l’écran, réalisée en CSS | Garder les cinq rubriques accessibles sur un petit écran |
+| Pied de page | Identité et réseaux sociaux, rubriques « Le parcours », « Mon compte » et « Nos sources », encadré de contact et liens légaux | Regrouper les accès utiles et les informations secondaires |
 | Titres, paragraphes, images et sections de présentation | Blocs Gutenberg | Permettre au client de modifier les contenus sans toucher au code |
 | Boutons et liens | Éléments HTML adaptés à l'action, styles partagés dans le thème enfant | Rendre les actions identifiables et cohérentes |
 | Formulaires d'inscription et de connexion | Champs avec libellés, validation côté serveur et retours d'erreur clairs | Faciliter l'accès au compte et signaler les corrections nécessaires |
@@ -52,6 +52,8 @@ Les rubriques de navigation sont : Impact, Conseils, Défis, Mes progrès et Mon
 | Liste d'étapes et progression d'un défi | Composants de suivi liés au compte | Distinguer ce qui est réalisé de ce qui reste à faire |
 | Messages de chargement, d'erreur et de confirmation | Zones de message accessibles et mises à jour par JavaScript | Informer l'utilisateur du résultat de ses actions |
 | Aide « Comment répondre ? » | Explication dépliable dans la page, avec une balise native adaptée lorsque possible | Expliquer le quiz sans ouvrir une fenêtre supplémentaire |
+
+Dans `parts/footer.html`, les rubriques « Le parcours », « Mon compte » et « Nos sources » existent en listes sur ordinateur et en accordéons sur mobile. Mettre à jour un lien dans les deux versions.
 
 Les composants seront conçus d'abord pour mobile, puis adaptés à la tablette et à l'ordinateur. Les cartes pourront s'empiler et les formulaires resteront lisibles sans défilement horizontal.
 
@@ -65,14 +67,14 @@ Les composants seront conçus d'abord pour mobile, puis adaptés à la tablette 
 | Logo, icônes et images propres au thème | Ressources rangées dans `assets/img/` | Centraliser les ressources nécessaires au thème |
 | Images ajoutées dans les pages | Médiathèque WordPress ; fichiers optimisés et textes alternatifs adaptés | Illustrer les contenus tout en maîtrisant le poids des pages |
 
-Le thème parent est Twenty Twenty-Five (`Template: twentytwentyfive`). Le thème enfant est « eco-citoyen child ». Les tokens sont déclarés dans `theme.json`, les composants sont stylés dans `assets/css/components/` et le modèle de l’Accueil utilise les parties de modèle du dossier `parts/`.
+Le thème enfant Éco-Citoyen utilise Twenty Twenty-Five comme parent (`Template: twentytwentyfive`). Les réglages du design system sont déclarés dans `theme.json` et les styles des composants se trouvent dans `assets/css/components/`.
 
 ## 6. Gestion des états de l'interface
 
 | Quoi : état ou action | Comment | Pourquoi : information transmise |
 | --- | --- | --- |
 | Utilisateur connecté ou non connecté | Session WordPress et vérification côté serveur | Diriger vers le quiz ou vers l'inscription/connexion |
-| Menu  | JavaScript et état accessible du bouton si nécessaire | Indiquer si les liens de navigation sont affichés |
+| Page active dans la navigation | Lien actif signalé par `aria-current="page"` et par son style. Sur mobile, la barre reste visible en bas de l’écran grâce au CSS. | Situer l’utilisateur dans le parcours |
 | Réponse sélectionnée ou non sélectionnée | Champs natifs et styles de sélection ; JavaScript pour le parcours | Confirmer le choix effectué |
 | Passage à la question suivante ou précédente | JavaScript et mise à jour de la progression | Situer l'utilisateur dans le quiz |
 | Enregistrement du quiz ou d'une étape de défi | Requête au serveur, état de chargement, puis confirmation ou erreur | Éviter l'incertitude et les validations répétées |

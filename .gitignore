@@ -26,7 +26,8 @@ wp-includes/
 wp-content/uploads/
 wp-content/cache/
 
-# Systeme et editeurs
+# Système et éditeurs
+jsconfig.json
 .DS_Store
 Thumbs.db
 Desktop.ini
