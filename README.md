@@ -35,7 +35,6 @@ eco-citoyen/
 ├── docs/                  # Fiche technique du projet
 └── assets/
     ├── css/
-    │   ├── style.css
     │   └── components/     # Carte, introduction, en-tête et pied de page
     ├── fonts/              # Nunito et Inter au format WOFF2
     └── img/
@@ -54,9 +53,9 @@ eco-citoyen/
 
 
 
-## Atelier DFEF #3/4 — socle graphique et Accueil
+## Atelier DFEF #3/4 — socle graphique, Accueil et Mon impact
 
-Cette livraison porte sur la page Accueil uniquement. La page Mon impact reste à réaliser.
+Cette livraison couvre le socle graphique, la page Accueil et le questionnaire de Mon impact. La page Mon bilan est en place pour la redirection du quiz.
 
 - `theme.json` : palette, typographies, espacements et tokens des composants.
 - `assets/css/components/card.css` : cartes, grille, survol, focus et centrage de la dernière carte en tablette.
@@ -66,8 +65,8 @@ Cette livraison porte sur la page Accueil uniquement. La page Mon impact reste �
 - `patterns/eco-accueil-introduction.php` et `patterns/eco-etapes.php` : compositions réutilisables.
 - `templates/eco-accueil.html` : modèle de l’Accueil sans titre automatique.
 - `parts/header.html` et `parts/footer.html` : parties de modèle communes.
-- `assets/img/accueil-velo.jpg` : image optimisée avec un texte alternatif dans la composition.
+- `assets/img/accueil-velo.webp` et `assets/img/accueil/potager.webp` sont les images optimisées de l’Accueil, chacune avec un texte alternatif.
 - `docs/fiche-technique.md` : fiche technique du projet et choix des ateliers.
 
-Voir les [instructions d’installation et de reproduction de l’Accueil](docs/installation-accueil.md).
-La vérification responsive en 375, 768 et 1280 px a été signalée comme terminée par Adam ; les captures et la relecture de la pull request restent à joindre au dépôt ou à la remise.
+Voir les [instructions d’installation et de reproduction des pages](docs/installation-accueil.md).
+Les deux pages ont été vérifiées en local à 375, 768 et 1440 px. Les captures et la relecture de la pull request font partie de la remise.

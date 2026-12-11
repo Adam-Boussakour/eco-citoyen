@@ -135,20 +135,6 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
 | Sécurité et IA | Protéger les données des utilisateurs, ne pas mettre de mots de passe ou de clés d’API sur GitHub et appeler l’IA depuis le serveur. |
 | Organisation et collaboration | Ranger clairement les fichiers, travailler avec des branches et des Pull Requests, puis mettre le site sur le serveur de l’école. |
 
-
-## 10. Atelier DFEF #3/4 — justification des moyens de personnalisation
-
-Les couleurs, polices, tailles de texte et espacements sont centralisés dans `theme.json` pour maintenir un socle cohérent et limiter les choix manuels.
-Le contenu de l’Accueil est construit avec les blocs natifs de Gutenberg pour que le client puisse modifier les textes et les images sans coder.
-Les fichiers de `assets/css/components/` réutilisent les tokens pour personnaliser les cartes, l’introduction et la structure commune, y compris le survol, le focus et le responsive.
-Les compositions de `patterns/` fournissent les sections réutilisables ; `templates/eco-accueil.html` organise la page et `parts/` contient l’en-tête et le pied de page.
-Les blocs natifs sont privilégiés à Bootstrap pour conserver les outils d’édition WordPress, limiter les dépendances et faciliter la maintenance par le client.
-
-### Périmètre livré
-
-Cette étape couvre uniquement le socle graphique et l’Accueil. Les autres pages et fonctionnalités décrites plus haut restent prévues pour la suite du projet.
-La reproduction de la page et les éléments de vérification sont détaillés dans [installation-accueil.md](installation-accueil.md).
-
 ### Phase 2 · Compositions et formulaire
 
 - « Étapes » et « Contact » sont des compositions de thème insérées dans Accueil et Mon impact. Chaque insertion peut être adaptée dans Gutenberg.

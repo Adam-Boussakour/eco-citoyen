@@ -1,14 +1,12 @@
-# Reconstituer l’Accueil Éco-citoyen
+# Installer le thème Éco-citoyen et reproduire les pages
 
-Cette version de l’atelier DFEF #3/4 porte sur le socle graphique et la page Accueil uniquement. La page Mon impact n’est pas produite dans cette livraison.
+Cette livraison comprend le socle graphique, les pages Accueil et Mon impact ainsi qu’une page Mon bilan vide, qui reçoit la redirection du questionnaire.
 
 ## Installer le thème enfant
 
 1. Installer le thème parent Twenty Twenty-Five.
 2. Placer les fichiers de ce dépôt dans le dossier du thème enfant sous `wp-content/themes/`, puis activer ce thème enfant.
-3. Dans Gutenberg, créer ou ouvrir la page Accueil et sélectionner le modèle **Accueil Éco-citoyen — sans titre automatique**.
-4. Insérer les compositions **Éco-citoyen — Accueil : introduction** et **Éco-citoyen — Comment ça marche ?** depuis l’outil d’insertion des compositions.
-5. Enregistrer la page et la définir comme page d’accueil statique dans **Réglages > Lecture**.
+3. Pour retrouver les pages complètes, utilisez les étapes de la section [Reproduire les pages de la phase 2](#reproduire-les-pages-de-la-phase-2).
 
 Les compositions sont enregistrées par les fichiers PHP du dossier `patterns/`. Le modèle `templates/eco-accueil.html` affiche le contenu de la page et les parties de modèle `parts/header.html` et `parts/footer.html`.
 
@@ -24,9 +22,9 @@ Les fichiers d’un thème ne contiennent pas automatiquement les pages, les com
 
 ## Vérification et remise
 
-- L’affichage en 375, 768 et 1280 px et les deux retouches visuelles ont été signalés comme terminés par Adam. Cette préparation de fichiers ne constitue pas un nouveau test dans le navigateur.
+- J’ai vérifié en local l’affichage d’Accueil et de Mon impact à 375, 768 et 1440 px, ainsi que la navigation au clavier et la redirection du quiz.
 - Vérifier les liens, le menu mobile et le focus clavier après installation sur un autre site.
-- Joindre les captures mobile et desktop de l’Accueil à la remise.
+- Joindre à la remise une capture mobile et une capture ordinateur de chaque page.
 - Faire relire la pull request par le binôme avant fusion.
 
 Le devoir demande deux pages et quatre captures. Le contenu d’Accueil et de Mon impact figure dans l’export de la phase 2.
