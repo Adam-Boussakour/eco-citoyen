@@ -1,0 +1,118 @@
+<?php
+/**
+ * Title: Éco-citoyen — Inscription
+ * Slug: eco-citoyen/inscription
+ * Categories: featured
+ * Description: Page Inscription : encadré « Créer mon compte » (avantages et formulaire), puis les sections de l’accueil et le contact.
+ * Keywords: eco, inscription, compte, formulaire
+ */
+?>
+<!-- wp:group {"align":"full","className":"eco-accueil eco-inscription","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull eco-accueil eco-inscription">
+<!-- wp:group {"className":"eco-accueil-introduction eco-motif","backgroundColor":"fond","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-accueil-introduction eco-motif has-fond-background-color has-background">
+<!-- wp:shortcode -->
+[eco_motif]
+<!-- /wp:shortcode -->
+
+<!-- wp:group {"className":"eco-contenu-large","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-contenu-large">
+<!-- wp:group {"tagName":"section","className":"eco-surface eco-inscription-encadre","backgroundColor":"surface","layout":{"type":"default"}} -->
+<section class="wp-block-group eco-surface eco-inscription-encadre has-surface-background-color has-background">
+<!-- wp:group {"className":"eco-inscription-entete","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-inscription-entete">
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Créer mon compte</h1>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<a class="eco-quiz-retour eco-inscription-retour" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Retour à l’accueil"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/impact/retour.svg' ); ?>" alt="" width="24" height="24"/></a>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Garde tes résultats et suis tes défis dans le temps.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"eco-inscription-colonnes","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-inscription-colonnes">
+<!-- wp:group {"className":"eco-inscription-avantages","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-inscription-avantages">
+<!-- wp:image {"className":"eco-inscription-photo","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full eco-inscription-photo"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/compte/inscription-parc.webp' ); ?>" alt="Une jeune femme souriante utilise son téléphone sur un banc, dans un parc de Bruxelles."/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"eco-avantages-titre"} -->
+<p class="eco-avantages-titre"><strong>Avec un compte, tu peux…</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"eco-avantage eco-avantage--bilan","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-avantage eco-avantage--bilan">
+<!-- wp:paragraph {"className":"eco-avantage-titre"} -->
+<p class="eco-avantage-titre">Garder ton bilan</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"eco-form-mention"} -->
+<p class="eco-form-mention">Ton score reste enregistré.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"eco-avantage eco-avantage--defis","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-avantage eco-avantage--defis">
+<!-- wp:paragraph {"className":"eco-avantage-titre"} -->
+<p class="eco-avantage-titre">Suivre tes défis</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"eco-form-mention"} -->
+<p class="eco-form-mention">Reprends là où tu t’étais arrêté·e.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"eco-avantage eco-avantage--progres","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-avantage eco-avantage--progres">
+<!-- wp:paragraph {"className":"eco-avantage-titre"} -->
+<p class="eco-avantage-titre">Voir tes progrès</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"eco-form-mention"} -->
+<p class="eco-form-mention">Retrouve tes défis terminés.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"eco-inscription-formulaire","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-inscription-formulaire">
+<!-- wp:shortcode -->
+[eco_inscription]
+<!-- /wp:shortcode -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"eco-citoyen/comment-ca-marche"} /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"eco-citoyen/accueil-sections"} /-->
+
+<!-- wp:group {"tagName":"section","className":"eco-zone-contact","layout":{"type":"default"}} -->
+<section class="wp-block-group eco-zone-contact">
+<!-- wp:group {"className":"eco-contenu-large","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-contenu-large">
+<!-- wp:pattern {"slug":"eco-citoyen/contact"} /-->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

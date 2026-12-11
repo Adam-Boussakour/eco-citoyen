@@ -1,4 +1,6 @@
 <?php
+require_once get_stylesheet_directory() . '/inc/inscription.php';
+
 add_action( 'init', function () {
     wp_enqueue_block_style( 'core/group', array(
         'handle' => 'eco-card',
@@ -100,3 +102,66 @@ function eco_enqueue_impact_script() {
     wp_enqueue_script( 'eco-impact', get_stylesheet_directory_uri() . $path, array(), filemtime( get_stylesheet_directory() . $path ), true );
 }
 add_action( 'wp_enqueue_scripts', 'eco_enqueue_impact_script' );
+
+/**
+ * Zone contact de l'accueil : fond blanc + motif de feuilles vertes (comme l'introduction).
+ */
+function eco_zone_contact_motif( $html, $block ) {
+    $classes = $block['attrs']['className'] ?? '';
+    if ( ! preg_match( '/(?:^|\s)eco-zone-contact(?:\s|$)/', $classes ) ) {
+        return $html;
+    }
+
+    $tags = new WP_HTML_Tag_Processor( $html );
+    if ( ! $tags->next_tag() ) {
+        return $html;
+    }
+    $tags->add_class( 'eco-motif' );
+    $tags->add_class( 'eco-zone-contact--motif' );
+
+    // La section du formulaire ne doit pas masquer le motif.
+    while ( $tags->next_tag( array( 'class_name' => 'eco-contact' ) ) ) {
+        $tags->remove_class( 'has-surface-background-color' );
+        $tags->remove_class( 'has-background' );
+    }
+
+    $motif = eco_render_motif();
+    return preg_replace_callback(
+        '/^\s*<[^>]+>/',
+        function ( $match ) use ( $motif ) {
+            return $match[0] . $motif;
+        },
+        $tags->get_updated_html(),
+        1
+    );
+}
+add_filter( 'render_block_core/group', 'eco_zone_contact_motif', 10, 2 );
+
+/**
+ * Branche animée de l'accueil (section « Qui sommes-nous » / « Pourquoi agir à Bruxelles ? »).
+ * Pour la retirer : supprimer cette fonction, assets/js/branche.js et le bloc CSS correspondant dans accueil.css.
+ */
+function eco_enqueue_branche_script() {
+    if ( ! ( is_front_page() || is_page( 'accueil' ) ) ) {
+        return;
+    }
+
+    $path = '/assets/js/branche.js';
+    wp_enqueue_script( 'eco-branche', get_stylesheet_directory_uri() . $path, array(), filemtime( get_stylesheet_directory() . $path ), true );
+}
+add_action( 'wp_enqueue_scripts', 'eco_enqueue_branche_script' );
+
+/**
+ * Page Inscription : styles de l'encadré « Créer mon compte » (voir inc/inscription.php).
+ */
+function eco_enqueue_inscription_styles() {
+    $relative_path = '/assets/css/components/inscription.css';
+
+    wp_enqueue_style(
+        'eco-inscription',
+        get_stylesheet_directory_uri() . $relative_path,
+        array( 'eco-contact-form', 'eco-home' ),
+        filemtime( get_stylesheet_directory() . $relative_path )
+    );
+}
+add_action( 'enqueue_block_assets', 'eco_enqueue_inscription_styles', 30 );

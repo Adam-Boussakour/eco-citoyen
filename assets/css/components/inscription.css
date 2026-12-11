@@ -1,0 +1,245 @@
+/* Page Inscription : encadré « Créer mon compte » (composition eco-citoyen/inscription). */
+
+.eco-inscription-encadre {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-inscription-encadre.wp-block-group > *,
+.eco-inscription-entete > *,
+.eco-inscription-avantages > *,
+.eco-avantage > * {
+  margin-block: 0;
+}
+
+.eco-inscription-entete {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-inscription-entete h1 {
+  font-size: var(--wp--preset--font-size--grande);
+}
+
+.eco-inscription-entete > p {
+  grid-column: 1 / -1;
+  color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-inscription-retour {
+  display: block;
+  line-height: 0;
+}
+
+.eco-inscription-retour:focus-visible {
+  outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+.eco-inscription-colonnes {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+}
+
+.eco-inscription-avantages {
+  display: grid;
+  align-content: start;
+  gap: var(--wp--preset--spacing--md);
+}
+
+.eco-inscription .eco-inscription-photo {
+  margin: 0;
+}
+
+.eco-inscription-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+/* Avantages : pastille verte avec l'icône de la rubrique (icônes de theme.json). */
+.eco-avantage {
+  display: grid;
+  grid-template-columns: var(--wp--custom--compte--taille-pastille) minmax(0, 1fr);
+  column-gap: var(--wp--preset--spacing--md);
+  align-items: center;
+}
+
+.eco-avantage--bilan { --eco-icone: var(--wp--custom--icones--impact); }
+.eco-avantage--defis { --eco-icone: var(--wp--custom--icones--defis); }
+.eco-avantage--progres { --eco-icone: var(--wp--custom--icones--progres); }
+
+.eco-avantage::before,
+.eco-avantage::after {
+  content: "";
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  justify-self: center;
+}
+
+.eco-avantage::before {
+  inline-size: var(--wp--custom--compte--taille-pastille);
+  block-size: var(--wp--custom--compte--taille-pastille);
+  border-radius: var(--wp--custom--rayon--full);
+  background-color: var(--wp--preset--color--principale);
+}
+
+.eco-avantage::after {
+  inline-size: var(--wp--custom--compte--taille-icone);
+  block-size: var(--wp--custom--compte--taille-icone);
+  background-color: var(--wp--preset--color--surface);
+  mask: var(--eco-icone) center / contain no-repeat;
+}
+
+.eco-avantages-titre {
+  font-weight: var(--wp--custom--structure--graisse-navigation);
+}
+
+.eco-avantage .eco-form-mention {
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-avantage-titre {
+  font-weight: var(--wp--custom--structure--graisse-navigation);
+}
+
+/* Formulaire */
+.eco-compte-formulaire {
+  display: grid;
+  gap: var(--wp--preset--spacing--md);
+}
+
+.eco-compte-formulaire > *,
+.eco-compte-formulaire p {
+  margin-block: 0;
+}
+
+.eco-champ {
+  display: grid;
+  gap: var(--wp--preset--spacing--xs);
+}
+
+.eco-case {
+  display: grid;
+  grid-template-columns: var(--wp--custom--compte--taille-case) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--wp--preset--spacing--sm);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-case input {
+  box-sizing: border-box;
+  appearance: none;
+  inline-size: var(--wp--custom--compte--taille-case);
+  block-size: var(--wp--custom--compte--taille-case);
+  margin: 0;
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--texte);
+  border-radius: var(--wp--custom--rayon--sm);
+  background-color: var(--wp--preset--color--surface);
+  cursor: pointer;
+}
+
+/* Case cochée : carré vert à l'intérieur de la case (valeurs du thème, sans image). */
+.eco-case input:checked {
+  border-color: var(--wp--preset--color--principale);
+  background-color: var(--wp--preset--color--principale);
+  box-shadow: inset 0 0 0 var(--wp--preset--spacing--xs) var(--wp--preset--color--surface);
+}
+
+.eco-champ--erreur input[type="checkbox"] {
+  border-color: var(--wp--preset--color--erreur);
+}
+
+.eco-case label {
+  cursor: pointer;
+}
+
+.eco-case input:focus-visible {
+  outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+.eco-case .eco-form-erreur {
+  grid-column: 2;
+}
+
+.eco-compte-formulaire .eco-form-mention {
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-form-erreur {
+  color: var(--wp--preset--color--erreur);
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: var(--wp--custom--structure--graisse-navigation);
+}
+
+.eco-champ--erreur input:not([type="checkbox"]) {
+  border-color: var(--wp--preset--color--erreur);
+}
+
+.eco-form-resume {
+  display: grid;
+  gap: var(--wp--preset--spacing--xs);
+  padding: var(--wp--preset--spacing--md);
+  border: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--erreur);
+  border-radius: var(--wp--custom--rayon--sm);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-form-resume:focus-visible {
+  outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+.eco-compte-actions {
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-compte-actions .wp-element-button {
+  box-sizing: border-box;
+  inline-size: 100%;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Bouton secondaire : même style que « Compte » de l'en-tête (contour). */
+.eco-compte-actions .eco-bouton-contour {
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--texte);
+  background-color: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-compte-actions .eco-bouton-contour:hover {
+  background-color: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-compte-actions .wp-element-button:focus-visible {
+  outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+@media (width >= 48rem) {
+  .eco-inscription-colonnes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--wp--preset--spacing--xl);
+  }
+
+  .eco-inscription-formulaire {
+    padding-inline-start: var(--wp--preset--spacing--xl);
+    border-inline-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+  }
+}
+
+/* L'espace entre libellé, champ et aide vient de la grille .eco-champ. */
+.eco-compte-formulaire .eco-champ label {
+  margin-block-end: 0;
+}

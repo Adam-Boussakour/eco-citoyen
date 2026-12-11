@@ -135,17 +135,62 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
 | Sécurité et IA | Protéger les données des utilisateurs, ne pas mettre de mots de passe ou de clés d’API sur GitHub et appeler l’IA depuis le serveur. |
 | Organisation et collaboration | Ranger clairement les fichiers, travailler avec des branches et des Pull Requests, puis mettre le site sur le serveur de l’école. |
 
-## 10. Phase 2 · Compositions et formulaire
+### Phase 2 · Compositions et formulaire
 
 - « Étapes » et « Contact » sont des compositions de thème insérées dans Accueil et Mon impact. Chaque insertion peut être adaptée dans Gutenberg.
 - Installer Contact Form 7 sur le serveur de destination, puis créer ou importer le formulaire sous le titre exact « Contact Éco-citoyen ». La composition recherche le formulaire par son titre, ce qui évite de reprendre son identifiant local. Si un bloc Contact Form 7 est utilisé à la place du shortcode, sélectionner de nouveau le formulaire dans Gutenberg.
 - Les champs obligatoires sont `prenom`, `email`, `objet` et `message`. Configurer le destinataire et l’expéditeur du serveur de destination, puis utiliser `[email]` pour l’en-tête Reply-To. En local, les essais arrivent dans Mailpit.
 - Le visuel des cyclistes et du tram est exporté en WebP et importé dans la médiathèque locale avec un texte alternatif. Sur un autre site, importer le WebP et sélectionner l’image dans le bloc. La provenance du visuel reste à renseigner si une banque d’images a été utilisée.
 
-## 11. Phase 3 · Choix de personnalisation
+## Phase 3 · Choix de personnalisation
 
 - **Styles globaux.** Dans `theme.json`, les réglages partagés définissent la palette, les polices et les espacements. Les styles des titres, boutons et liens s’appliquent aux nouvelles pages et se règlent au même endroit dans **Éditeur › Styles**.
 - **CSS des composants.** Les feuilles de `assets/css/components/` gèrent le survol des cartes, le focus visible, la barre mobile fixe, le motif de feuilles et les accordéons. Elles réutilisent les variables du thème pour les valeurs graphiques.
 - **Contenu Gutenberg.** Le client peut modifier les textes, remplacer les images et réorganiser les sections dans l’éditeur. Les compositions Étapes et Contact fournissent une structure à réutiliser, et les parties de modèle permettent de modifier l’en-tête et le pied de page une seule fois pour tout le site.
 - **Quiz Mon impact.** Le HTML structure les questions avec des groupes de boutons radio et des libellés accessibles. Le JavaScript gère la progression, le focus et la redirection vers Mon bilan. Modifier la logique du parcours demande une intervention dans le code.
 - **Blocs natifs.** Les blocs Gutenberg servent à construire les pages et les grilles, ce qui évite de charger Bootstrap et de dupliquer les styles de `theme.json`. Le client retrouve les mêmes réglages et contrôles dans son éditeur WordPress.
+
+## Sprint Week · Habillage de l’accueil
+
+### Motif de feuilles de la section « Nous contacter »
+
+- **Quoi.** La zone de contact de l’accueil reprend le motif de feuilles de l’introduction : feuilles vertes sur fond blanc, formulaire dans une carte blanche.
+- **Comment.** Dans `functions.php`, la fonction `eco_zone_contact_motif` (filtre `render_block_core/group`) ajoute à l’affichage le motif existant (`eco_render_motif`) et la classe `eco-motif` au groupe qui porte la classe `eco-zone-contact`. Elle retire aussi le fond blanc de la section `eco-contact` intérieure pour laisser voir le motif. Le style de la carte du formulaire se trouve à la fin de `assets/css/components/accueil.css`.
+- **Pourquoi.** Relier visuellement la fin de la page à l’introduction, sans dupliquer le motif dans le contenu.
+- Le contenu Gutenberg et la composition Contact ne sont pas modifiés : le motif est ajouté au rendu de la page. Toute zone de contact qui garde la classe `eco-zone-contact` reçoit le motif.
+
+### Branche décorative animée
+
+- **Quoi.** Une branche vert pâle part du bas de l’introduction, passe derrière la photo du potager, puis dessine un S derrière les cartes de « Pourquoi agir à Bruxelles ? » jusqu’à la section suivante. Elle se dessine pendant le défilement et ses feuilles apparaissent au fur et à mesure.
+- **Comment.**
+  - `assets/js/branche.js` crée un SVG décoratif dans la section `eco-accueil-a-propos`. Le tracé est calculé à partir de la position réelle de la photo (`eco-accueil-potager`) et des six cartes (`eco-accueil-carte`) : il s’adapte à la largeur de l’écran et aux contenus modifiés dans Gutenberg. Les points de passage sont réunis dans la liste `points`, reliée par une courbe lisse.
+  - La feuille reprend le dessin de l’icône `feuille` du thème.
+  - `functions.php` charge le script sur l’accueil seulement (`eco_enqueue_branche_script`).
+  - Le style se trouve dans `assets/css/components/accueil.css`. Les valeurs graphiques sont déclarées dans `theme.json` sous `settings.custom.branche` : `epaisseur`, `contour-feuille`, `echelle-feuille-depart`, `duree-trace` et `duree-feuille`. La couleur utilise la variable `fond`.
+- **Pourquoi.** Rendre la page plus vivante et guider le regard vers les cartes, sans ajouter de contenu.
+- **Accessibilité et responsive.** Le SVG est décoratif (`aria-hidden`), ne capte pas les clics et passe derrière les contenus. Avec la préférence « réduire les animations », la branche s’affiche sans animation. Sous 48rem (mobile), elle est masquée. Si la photo ou une des six cartes est retirée, la branche ne s’affiche pas.
+- **Retirer la branche.** Supprimer `assets/js/branche.js`, la fonction `eco_enqueue_branche_script` dans `functions.php`, le bloc « Branche décorative » dans `accueil.css` et le groupe `branche` dans `theme.json`.
+
+## Sprint Week · Inscription et accès au questionnaire
+
+### Page Inscription
+
+- **Quoi.** La page `/inscription/` reprend la maquette « Créer mon compte » : à gauche la photo et les trois avantages du compte, à droite le formulaire (prénom, nom, adresse e-mail, mot de passe, case des conditions), le bouton « Créer mon compte » et le lien « J’ai déjà un compte ». Dessous viennent « Comment ça marche ? », les sections de l’accueil et « Nous contacter ».
+- **Comment.**
+  - La composition `patterns/eco-inscription.php` (*Éco-citoyen — Inscription*) construit la page avec des blocs Gutenberg. Les textes, la photo et les avantages restent modifiables dans l’éditeur. Les sections du bas réutilisent les compositions existantes (Étapes, Accueil : présentation et engagements, Contact).
+  - Le formulaire est affiché par le shortcode `[eco_inscription]`, défini dans `inc/inscription.php` (chargé par `functions.php`).
+  - Le traitement est fait côté serveur, avant l’affichage de la page (`template_redirect`) : jeton de sécurité (nonce), champs obligatoires, adresse e-mail valide et pas déjà utilisée, mot de passe de 8 caractères minimum dont un chiffre, conditions acceptées. Le compte est créé avec `wp_insert_user` (rôle par défaut du site, l’adresse e-mail sert d’identifiant), la personne est connectée puis envoyée au questionnaire.
+  - En cas d’erreur, la page se réaffiche avec un résumé des erreurs (annoncé aux lecteurs d’écran et qui reçoit le focus), un message sous chaque champ concerné et les valeurs déjà saisies, sauf le mot de passe.
+  - « J’ai déjà un compte » mène pour l’instant à la connexion WordPress (`wp_login_url`), qui renvoie ensuite au questionnaire. À remplacer par la future page Connexion.
+  - Styles : `assets/css/components/inscription.css` ; les champs partagent les règles de `form.css` avec le formulaire de contact. Nouvelles valeurs dans `theme.json` sous `settings.custom.compte` : `taille-pastille`, `taille-icone` et `taille-case`. Les icônes des avantages reprennent `impact`, `defis` et `progres` de `settings.custom.icones`. Le fond à feuilles de l’introduction reprend la méthode de l’accueil : classe `eco-motif` et shortcode `[eco_motif]`.
+  - La photo vient de la maquette Figma (WebP, 49 Ko). Sur la page, elle est dans la médiathèque avec son texte alternatif, comme les photos de l’accueil : le client peut la remplacer dans le bloc Image. La copie `assets/img/compte/inscription-parc.webp` sert seulement d’image par défaut à la composition. Sur le serveur de l’école, importer la photo dans la médiathèque puis la sélectionner dans le bloc.
+  - Les textes du formulaire (libellés, aides et messages d’erreur) sont écrits dans `inc/inscription.php` et ne se modifient pas dans Gutenberg. Ils vont avec la vérification côté serveur : chaque message correspond à une règle contrôlée par le code, et un champ renommé dans l’éditeur ne serait plus reconnu. Le reste de l’encadré (titre, phrase d’introduction, photo, avantages) reste modifiable dans Gutenberg.
+- **Pourquoi.** Créer un compte permet de rattacher le bilan et les défis à une personne (parcours, point 3).
+
+### Accès au questionnaire selon la connexion
+
+- **Quoi.** Le bouton « Découvrir mon impact » mène toujours à `/impact/`. Une personne connectée arrive directement au questionnaire ; une personne non connectée est redirigée vers l’inscription. Une personne déjà connectée qui ouvre l’inscription est envoyée au questionnaire.
+- **Connecté au site.** Seuls les comptes créés par l’inscription (rôle Abonné) comptent comme « connectés ». Un compte d’équipe qui peut modifier le contenu (administrateur, éditeur, auteur) est traité comme un visiteur non connecté : il voit l’inscription et ne peut pas ouvrir le questionnaire. Pour tester le questionnaire, il faut un compte créé par l’inscription. Si un membre de l’équipe crée un compte alors qu’il est connecté à l’admin, sa session passe sur ce nouveau compte.
+- **Comment.** La fonction `eco_controle_acces` (`inc/inscription.php`, action `template_redirect`) vérifie la session avant l’affichage avec `eco_est_connecte_au_site()` : `is_user_logged_in()` et absence du droit `edit_posts`. Le contrôle est fait sur la page `impact` elle-même et non sur le bouton : il s’applique aussi au lien « Impact » du menu et à une adresse tapée directement. L’adresse de retour (`redirect_to`) est limitée au site (`wp_validate_redirect`).
+- **Pourquoi.** Le contrôle d’accès reste côté serveur (section 6). Les boutons et liens du contenu Gutenberg n’ont pas à être modifiés.
+- **Pages nécessaires.** Les slugs `impact` et `inscription` sont utilisés par le code (constantes `ECO_PAGE_QUESTIONNAIRE` et `ECO_PAGE_INSCRIPTION`). Sur le serveur de l’école, créer la page « Inscription » avec ce slug et y insérer la composition *Éco-citoyen — Inscription*.
