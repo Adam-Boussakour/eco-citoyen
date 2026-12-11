@@ -1,0 +1,46 @@
+.eco-contact {
+  padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--lg);
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+.eco-form-ligne {
+  display: grid;
+  gap: var(--wp--preset--spacing--md);
+}
+
+.eco-contact-carte label {
+  display: block;
+  margin-block-end: var(--wp--preset--spacing--xs);
+  font-weight: var(--wp--custom--structure--graisse-navigation);
+}
+
+.eco-contact-carte :is(input:not([type="submit"]), textarea) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--texte);
+  border-radius: var(--wp--custom--rayon--sm);
+  background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
+  font: inherit;
+}
+
+.eco-contact-carte :is(input, textarea):focus-visible {
+  outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+.eco-contact-carte .eco-form-mention {
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-contact-carte .wpcf7-not-valid-tip {
+  color: var(--wp--preset--color--erreur);
+}
+
+@media (width >= 48rem) {
+  .eco-form-ligne {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

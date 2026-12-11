@@ -7,16 +7,16 @@
  * Keywords: eco, accueil, introduction, impact
  */
 ?>
-<!-- wp:group {"tagName":"section","align":"wide","className":"eco-hero","layout":{"type":"default"}} -->
-<section class="wp-block-group alignwide eco-hero">
+<!-- wp:group {"tagName":"section","align":"wide","className":"eco-hero eco-surface","backgroundColor":"surface","layout":{"type":"default"}} -->
+<section class="wp-block-group alignwide eco-hero eco-surface has-surface-background-color has-background">
 <!-- wp:columns {"className":"eco-hero-columns"} -->
 <div class="wp-block-columns eco-hero-columns">
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:group {"className":"eco-hero-copy","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-hero-copy">
-<!-- wp:paragraph {"className":"eco-hero-eyebrow"} -->
-<p class="eco-hero-eyebrow">TES HABITUDES, QUEL IMPACT ?</p>
+<!-- wp:paragraph {"className":"eco-surtitre"} -->
+<p class="eco-surtitre">TES HABITUDES, QUEL IMPACT ?</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
@@ -46,7 +46,7 @@
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil-velo.jpg' ); ?>" alt="Deux personnes à vélo dans une rue de Bruxelles, à côté d’un tram."/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil-velo.webp' ); ?>" alt="Deux cyclistes et un tram partagent une rue arborée de Bruxelles."/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

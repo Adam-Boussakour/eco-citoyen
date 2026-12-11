@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://schemas.wp.org/trunk/theme.json",
   "version": 3,
@@ -8,13 +7,41 @@
       "custom": false,
       "defaultPalette": false,
       "palette": [
-        { "slug": "principale", "name": "Principale", "color": "#257a4b" },
-        { "slug": "principale-survol", "name": "Principale survol", "color": "#1c603a" },
-        { "slug": "fond", "name": "Fond", "color": "#e1f2e8" },
-        { "slug": "surface", "name": "Surface", "color": "#ffffff" },
-        { "slug": "texte", "name": "Texte", "color": "#383838" },
-        { "slug": "texte-discret", "name": "Texte discret", "color": "#506458" },
-        { "slug": "erreur", "name": "Erreur", "color": "#b33b36" }
+        {
+          "slug": "principale",
+          "name": "Principale",
+          "color": "#257a4b"
+        },
+        {
+          "slug": "principale-survol",
+          "name": "Principale survol",
+          "color": "#1c603a"
+        },
+        {
+          "slug": "fond",
+          "name": "Fond",
+          "color": "#e1f2e8"
+        },
+        {
+          "slug": "surface",
+          "name": "Surface",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "texte",
+          "name": "Texte",
+          "color": "#383838"
+        },
+        {
+          "slug": "texte-discret",
+          "name": "Texte discret",
+          "color": "#506458"
+        },
+        {
+          "slug": "erreur",
+          "name": "Erreur",
+          "color": "#b33b36"
+        }
       ]
     },
     "typography": {
@@ -30,7 +57,9 @@
               "fontFamily": "Nunito",
               "fontWeight": "800",
               "fontStyle": "normal",
-              "src": ["file:./assets/fonts/nunito-800.woff2"]
+              "src": [
+                "file:./assets/fonts/nunito-800.woff2"
+              ]
             }
           ]
         },
@@ -43,32 +72,75 @@
               "fontFamily": "Inter",
               "fontWeight": "400",
               "fontStyle": "normal",
-              "src": ["file:./assets/fonts/inter-400.woff2"]
+              "src": [
+                "file:./assets/fonts/inter-400.woff2"
+              ]
             },
             {
               "fontFamily": "Inter",
               "fontWeight": "700",
               "fontStyle": "normal",
-              "src": ["file:./assets/fonts/inter-700.woff2"]
+              "src": [
+                "file:./assets/fonts/inter-700.woff2"
+              ]
             }
           ]
         }
       ],
       "fontSizes": [
-        { "slug": "petite", "name": "Petite", "size": "12px", "fluid": false },
-        { "slug": "normale", "name": "Normale", "size": "16px", "fluid": false },
-        { "slug": "moyenne", "name": "Moyenne", "size": "20px", "fluid": false },
+        {
+          "slug": "petite",
+          "name": "Petite",
+          "size": "12px",
+          "fluid": false
+        },
+        {
+          "slug": "normale",
+          "name": "Normale",
+          "size": "16px",
+          "fluid": false
+        },
+        {
+          "slug": "moyenne",
+          "name": "Moyenne",
+          "size": "20px",
+          "fluid": false
+        },
         {
           "slug": "grande",
           "name": "Grande",
           "size": "32px",
-          "fluid": { "min": "28px", "max": "32px" }
+          "fluid": {
+            "min": "28px",
+            "max": "32px"
+          }
         },
         {
           "slug": "hero",
           "name": "Hero",
           "size": "52px",
-          "fluid": { "min": "28px", "max": "52px" }
+          "fluid": {
+            "min": "28px",
+            "max": "52px"
+          }
+        },
+        {
+          "slug": "surtitre",
+          "name": "Surtitre",
+          "size": "0.875rem",
+          "fluid": false
+        },
+        {
+          "slug": "introduction",
+          "name": "Introduction",
+          "size": "1.125rem",
+          "fluid": false
+        },
+        {
+          "slug": "logotype",
+          "name": "Logotype",
+          "size": "1.5rem",
+          "fluid": false
         }
       ]
     },
@@ -78,13 +150,41 @@
         "steps": 0
       },
       "spacingSizes": [
-        { "slug": "xs", "name": "XS", "size": "4px" },
-        { "slug": "sm", "name": "S", "size": "8px" },
-        { "slug": "md", "name": "M", "size": "16px" },
-        { "slug": "lg", "name": "L", "size": "24px" },
-        { "slug": "xl", "name": "XL", "size": "32px" },
-        { "slug": "xxl", "name": "XXL", "size": "48px" },
-        { "slug": "3xl", "name": "XXXL", "size": "64px" }
+        {
+          "slug": "xs",
+          "name": "XS",
+          "size": "4px"
+        },
+        {
+          "slug": "sm",
+          "name": "S",
+          "size": "8px"
+        },
+        {
+          "slug": "md",
+          "name": "M",
+          "size": "16px"
+        },
+        {
+          "slug": "lg",
+          "name": "L",
+          "size": "24px"
+        },
+        {
+          "slug": "xl",
+          "name": "XL",
+          "size": "32px"
+        },
+        {
+          "slug": "xxl",
+          "name": "XXL",
+          "size": "48px"
+        },
+        {
+          "slug": "3xl",
+          "name": "XXXL",
+          "size": "64px"
+        }
       ]
     },
     "custom": {
@@ -94,8 +194,66 @@
         "full": "999px"
       },
       "bordure": {
-        "focus": "2px"
+        "focus": "2px",
+        "fine": "1px",
+        "style": "solid"
+      },
+      "carte": {
+        "bordure": "0.1875rem",
+        "hauteur-min": "14.5rem",
+        "taille-repere": "2.5rem",
+        "taille-cercle": "5rem",
+        "taille-icone": "3.5rem",
+        "interligne-titre": "1.4",
+        "interligne-numero": "1.285714",
+        "graisse-titre": "800"
+      },
+      "hero": {
+        "ratio-image": "5 / 3",
+        "colonnes": "minmax(0, 2fr) minmax(0, 3fr)",
+        "colonne-mobile": "minmax(0, 1fr)",
+        "interligne-titre-mobile": "1.285714",
+        "interligne-titre-desktop": "1.115385",
+        "interligne-introduction": "1.555556",
+        "graisse-action": "700",
+        "largeur-bouton": "23.625rem"
+      },
+      "structure": {
+        "hauteur-entete": "5rem",
+        "hauteur-pied": "4rem",
+        "taille-icone": "1.5rem",
+        "graisse-navigation": "700",
+        "hauteur-barre": "4.5rem"
+      },
+      "icones": {
+        "feuille": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.99999%2020C-5.72205e-06%208%209.99999%203%2021%203C21%2015%2015%2023%203.99999%2020ZM3.99999%2020L17%207%22%2F%3E%3C%2Fsvg%3E\")",
+        "accueil": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010L12%203L21%2010V20H3V10Z%22%2F%3E%3Cpath%20d%3D%22M9%2020V13H15V20%22%2F%3E%3C%2Fsvg%3E\")",
+        "impact": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020V11M10%2020V6M16%2020V3M22%2020H2%22%2F%3E%3C%2Fsvg%3E\")",
+        "conseils": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.00001%2018H15M9.00001%2021H15M8.00001%2015C1.00001%208%207.00001%202%2012%202C17%202%2023%208%2016%2015H8.00001Z%22%2F%3E%3C%2Fsvg%3E\")",
+        "defis": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%204H17C18.1046%204%2019%204.89543%2019%206V20C19%2021.1046%2018.1046%2022%2017%2022H7C5.89543%2022%205%2021.1046%205%2020V6C5%204.89543%205.89543%204%207%204Z%22%2F%3E%3Cpath%20d%3D%22M9%204V2H15V4M8%2010L10%2012L15%207M8%2017H16%22%2F%3E%3C%2Fsvg%3E\")",
+        "progres": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2016L9%2010L14%2014L21%205M21%2010V5H16%22%2F%3E%3C%2Fsvg%3E\")"
+      },
+      "ombre": {
+        "survol": "0 8px 24px rgb(37 122 75 / 0.18)"
+      },
+      "transition": "200ms ease",
+      "plan": {
+        "barre": "10"
+      },
+      "motif": {
+        "opacite": "0.1"
+      },
+      "largeur": {
+        "formulaire": "46rem",
+        "titreHero": "15ch"
+      },
+      "quiz": {
+        "progression": "8px",
+        "bouton": "22.625rem"
       }
+    },
+    "layout": {
+      "wideSize": "78rem"
     }
   },
   "styles": {
@@ -113,7 +271,71 @@
           "fontFamily": "var(--wp--preset--font-family--titre)",
           "fontWeight": "800"
         }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "var:preset|font-size|hero",
+          "lineHeight": "1.1"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var:preset|font-size|grande"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var:preset|font-size|moyenne"
+        }
+      },
+      "button": {
+        "border": {
+          "radius": "var(--wp--custom--rayon--sm)",
+          "width": "0"
+        },
+        "color": {
+          "background": "var:preset|color|principale",
+          "text": "var:preset|color|surface"
+        },
+        "spacing": {
+          "padding": {
+            "top": "var:preset|spacing|sm",
+            "bottom": "var:preset|spacing|sm",
+            "left": "var:preset|spacing|md",
+            "right": "var:preset|spacing|md"
+          }
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|texte",
+          "fontSize": "var:preset|font-size|normale",
+          "fontWeight": "700"
+        },
+        ":hover": {
+          "color": {
+            "background": "var:preset|color|principale-survol",
+            "text": "var:preset|color|surface"
+          }
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var:preset|color|principale"
+        },
+        ":hover": {
+          "color": {
+            "text": "var:preset|color|principale-survol"
+          }
+        }
       }
     }
-  }
+  },
+  "customTemplates": [
+    {
+      "name": "eco-accueil",
+      "title": "Accueil Éco-citoyen — sans titre automatique",
+      "postTypes": [
+        "page"
+      ]
+    }
+  ]
 }

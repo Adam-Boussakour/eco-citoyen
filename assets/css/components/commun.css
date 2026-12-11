@@ -1,0 +1,41 @@
+.eco-motif {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.eco-motif-dessin {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: var(--wp--custom--motif--opacite);
+  pointer-events: none;
+}
+
+.eco-motif-feuille {
+  fill: var(--wp--preset--color--principale);
+  mask: var(--wp--custom--icones--feuille) center / contain no-repeat;
+  mask-origin: fill-box;
+  mask-clip: fill-box;
+}
+
+.eco-surtitre {
+  color: var(--wp--preset--color--principale);
+  font-size: var(--wp--preset--font-size--surtitre);
+  font-weight: var(--wp--custom--hero--graisse-action);
+}
+
+.eco-surface {
+  box-sizing: border-box;
+  padding: var(--wp--preset--spacing--lg);
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+@media (width < 48rem) {
+  .eco-surface {
+    padding: var(--wp--preset--spacing--md);
+  }
+}

@@ -40,8 +40,8 @@ Les rubriques de navigation sont : Impact, Conseils, Défis, Mes progrès et Mon
 | Quoi | Comment | Pourquoi |
 | --- | --- | --- |
 | En-tête, logo et navigation entre les rubriques | Éléments réutilisables du thème enfant et blocs Gutenberg adaptés | Garder des repères cohérents sur toutes les pages |
-| Menu  | Bouton accessible, CSS et JavaScript si nécessaire | Permettre la navigation sur un petit écran |
-| Pied de page | Élément réutilisable du thème ; contenu à préciser | Regrouper les informations secondaires utiles |
+| Navigation mobile | Barre fixe en bas de l’écran, réalisée en CSS | Garder les cinq rubriques accessibles sur un petit écran |
+| Pied de page | Identité et réseaux sociaux, rubriques « Le parcours », « Mon compte » et « Nos sources », encadré de contact et liens légaux | Regrouper les accès utiles et les informations secondaires |
 | Titres, paragraphes, images et sections de présentation | Blocs Gutenberg | Permettre au client de modifier les contenus sans toucher au code |
 | Boutons et liens | Éléments HTML adaptés à l'action, styles partagés dans le thème enfant | Rendre les actions identifiables et cohérentes |
 | Formulaires d'inscription et de connexion | Champs avec libellés, validation côté serveur et retours d'erreur clairs | Faciliter l'accès au compte et signaler les corrections nécessaires |
@@ -52,6 +52,8 @@ Les rubriques de navigation sont : Impact, Conseils, Défis, Mes progrès et Mon
 | Liste d'étapes et progression d'un défi | Composants de suivi liés au compte | Distinguer ce qui est réalisé de ce qui reste à faire |
 | Messages de chargement, d'erreur et de confirmation | Zones de message accessibles et mises à jour par JavaScript | Informer l'utilisateur du résultat de ses actions |
 | Aide « Comment répondre ? » | Explication dépliable dans la page, avec une balise native adaptée lorsque possible | Expliquer le quiz sans ouvrir une fenêtre supplémentaire |
+
+Dans `parts/footer.html`, les rubriques « Le parcours », « Mon compte » et « Nos sources » existent en listes sur ordinateur et en accordéons sur mobile. Mettre à jour un lien dans les deux versions.
 
 Les composants seront conçus d'abord pour mobile, puis adaptés à la tablette et à l'ordinateur. Les cartes pourront s'empiler et les formulaires resteront lisibles sans défilement horizontal.
 
@@ -65,14 +67,14 @@ Les composants seront conçus d'abord pour mobile, puis adaptés à la tablette 
 | Logo, icônes et images propres au thème | Ressources rangées dans `assets/img/` | Centraliser les ressources nécessaires au thème |
 | Images ajoutées dans les pages | Médiathèque WordPress ; fichiers optimisés et textes alternatifs adaptés | Illustrer les contenus tout en maîtrisant le poids des pages |
 
-Le thème parent est Twenty Twenty-Five (`Template: twentytwentyfive`). Le thème enfant est « eco-citoyen child ». Les tokens sont déclarés dans `theme.json`, les composants sont stylés dans `assets/css/components/` et le modèle de l’Accueil utilise les parties de modèle du dossier `parts/`.
+Le thème enfant Éco-Citoyen utilise Twenty Twenty-Five comme parent (`Template: twentytwentyfive`). Les réglages du design system sont déclarés dans `theme.json` et les styles des composants se trouvent dans `assets/css/components/`.
 
 ## 6. Gestion des états de l'interface
 
 | Quoi : état ou action | Comment | Pourquoi : information transmise |
 | --- | --- | --- |
 | Utilisateur connecté ou non connecté | Session WordPress et vérification côté serveur | Diriger vers le quiz ou vers l'inscription/connexion |
-| Menu  | JavaScript et état accessible du bouton si nécessaire | Indiquer si les liens de navigation sont affichés |
+| Page active dans la navigation | Lien actif signalé par `aria-current="page"` et par son style. Sur mobile, la barre reste visible en bas de l’écran grâce au CSS. | Situer l’utilisateur dans le parcours |
 | Réponse sélectionnée ou non sélectionnée | Champs natifs et styles de sélection ; JavaScript pour le parcours | Confirmer le choix effectué |
 | Passage à la question suivante ou précédente | JavaScript et mise à jour de la progression | Situer l'utilisateur dans le quiz |
 | Enregistrement du quiz ou d'une étape de défi | Requête au serveur, état de chargement, puis confirmation ou erreur | Éviter l'incertitude et les validations répétées |
@@ -133,16 +135,17 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
 | Sécurité et IA | Protéger les données des utilisateurs, ne pas mettre de mots de passe ou de clés d’API sur GitHub et appeler l’IA depuis le serveur. |
 | Organisation et collaboration | Ranger clairement les fichiers, travailler avec des branches et des Pull Requests, puis mettre le site sur le serveur de l’école. |
 
+## 10. Phase 2 · Compositions et formulaire
 
-## 10. Atelier DFEF #3/4 — justification des moyens de personnalisation
+- « Étapes » et « Contact » sont des compositions de thème insérées dans Accueil et Mon impact. Chaque insertion peut être adaptée dans Gutenberg.
+- Installer Contact Form 7 sur le serveur de destination, puis créer ou importer le formulaire sous le titre exact « Contact Éco-citoyen ». La composition recherche le formulaire par son titre, ce qui évite de reprendre son identifiant local. Si un bloc Contact Form 7 est utilisé à la place du shortcode, sélectionner de nouveau le formulaire dans Gutenberg.
+- Les champs obligatoires sont `prenom`, `email`, `objet` et `message`. Configurer le destinataire et l’expéditeur du serveur de destination, puis utiliser `[email]` pour l’en-tête Reply-To. En local, les essais arrivent dans Mailpit.
+- Le visuel des cyclistes et du tram est exporté en WebP et importé dans la médiathèque locale avec un texte alternatif. Sur un autre site, importer le WebP et sélectionner l’image dans le bloc. La provenance du visuel reste à renseigner si une banque d’images a été utilisée.
 
-Les couleurs, polices, tailles de texte et espacements sont centralisés dans `theme.json` pour maintenir un socle cohérent et limiter les choix manuels.
-Le contenu de l’Accueil est construit avec les blocs natifs de Gutenberg pour que le client puisse modifier les textes et les images sans coder.
-Les fichiers de `assets/css/components/` réutilisent les tokens pour personnaliser les cartes, l’introduction et la structure commune, y compris le survol, le focus et le responsive.
-Les compositions de `patterns/` fournissent les sections réutilisables ; `templates/eco-accueil.html` organise la page et `parts/` contient l’en-tête et le pied de page.
-Les blocs natifs sont privilégiés à Bootstrap pour conserver les outils d’édition WordPress, limiter les dépendances et faciliter la maintenance par le client.
+## 11. Phase 3 · Choix de personnalisation
 
-### Périmètre livré
-
-Cette étape couvre uniquement le socle graphique et l’Accueil. Les autres pages et fonctionnalités décrites plus haut restent prévues pour la suite du projet.
-La reproduction de la page et les éléments de vérification sont détaillés dans [installation-accueil.md](installation-accueil.md).
+- **Styles globaux.** Dans `theme.json`, les réglages partagés définissent la palette, les polices et les espacements. Les styles des titres, boutons et liens s’appliquent aux nouvelles pages et se règlent au même endroit dans **Éditeur › Styles**.
+- **CSS des composants.** Les feuilles de `assets/css/components/` gèrent le survol des cartes, le focus visible, la barre mobile fixe, le motif de feuilles et les accordéons. Elles réutilisent les variables du thème pour les valeurs graphiques.
+- **Contenu Gutenberg.** Le client peut modifier les textes, remplacer les images et réorganiser les sections dans l’éditeur. Les compositions Étapes et Contact fournissent une structure à réutiliser, et les parties de modèle permettent de modifier l’en-tête et le pied de page une seule fois pour tout le site.
+- **Quiz Mon impact.** Le HTML structure les questions avec des groupes de boutons radio et des libellés accessibles. Le JavaScript gère la progression, le focus et la redirection vers Mon bilan. Modifier la logique du parcours demande une intervention dans le code.
+- **Blocs natifs.** Les blocs Gutenberg servent à construire les pages et les grilles, ce qui évite de charger Bootstrap et de dupliquer les styles de `theme.json`. Le client retrouve les mêmes réglages et contrôles dans son éditeur WordPress.

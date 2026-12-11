@@ -1,0 +1,189 @@
+.eco-page-main:has(:is(.eco-accueil, .eco-impact)) {
+  padding: 0;
+}
+
+.eco-accueil.wp-block-group > * {
+  margin-block: 0;
+}
+
+.eco-contenu-large {
+  box-sizing: border-box;
+  width: min(100% - var(--wp--preset--spacing--lg) * 2, var(--wp--style--global--wide-size));
+  margin-inline: auto;
+}
+
+.eco-accueil-introduction {
+  padding-block: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--xxl);
+}
+
+.eco-accueil-introduction > .eco-contenu-large {
+  margin-block: 0;
+}
+
+.eco-accueil .eco-hero h1 {
+  max-inline-size: var(--wp--custom--largeur--titre-hero);
+}
+
+.eco-accueil .eco-hero :is(.eco-hero-intro, .eco-hero-note) {
+  color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-accueil .eco-how-it-works {
+  margin-block-start: var(--wp--preset--spacing--lg);
+}
+
+.eco-accueil .eco-card--step {
+  border-color: var(--wp--preset--color--principale);
+  border-width: var(--wp--custom--bordure--fine);
+}
+
+.eco-accueil-a-propos,
+.eco-accueil-confiance,
+.eco-zone-contact {
+  padding-block: var(--wp--preset--spacing--xxl);
+}
+
+.eco-accueil-presentation {
+  display: grid;
+  align-items: center;
+  gap: var(--wp--preset--spacing--lg);
+}
+
+.eco-accueil .eco-accueil-potager {
+  margin: 0;
+}
+
+.eco-accueil-potager img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+.eco-accueil-mission > *,
+.eco-accueil-carte > *,
+.eco-accueil-invitation > * {
+  margin-block: 0;
+}
+
+.eco-accueil-mission,
+.eco-accueil-invitation,
+.eco-accueil .eco-accueil-carte {
+  display: grid;
+  align-content: start;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-accueil-chiffres {
+  margin-block-start: var(--wp--preset--spacing--lg);
+}
+
+.eco-accueil-chiffres > h2,
+.eco-accueil-invitation h3,
+.eco-accueil .eco-accueil-carte p.eco-accueil-valeur {
+  color: var(--wp--preset--color--principale);
+}
+
+.eco-accueil-chiffres > h2,
+.eco-accueil-intro,
+.eco-accueil-invitation {
+  text-align: center;
+}
+
+.eco-accueil .eco-accueil-grille > .eco-accueil-carte {
+  margin-block: 0;
+}
+
+.eco-accueil .eco-card.eco-accueil-carte {
+  border-color: var(--wp--preset--color--principale);
+}
+
+.eco-accueil .eco-accueil-carte h3.wp-block-heading {
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-accueil-icone img {
+  display: block;
+}
+
+.eco-accueil .eco-accueil-carte p.eco-accueil-valeur {
+  font-family: var(--wp--preset--font-family--titre);
+  font-size: var(--wp--preset--font-size--grande);
+  font-weight: var(--wp--custom--carte--graisse-titre);
+}
+
+.eco-accueil .eco-accueil-carte p.eco-accueil-source {
+  color: var(--wp--preset--color--principale);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-accueil-invitation {
+  justify-items: center;
+  margin-block-start: var(--wp--preset--spacing--lg);
+}
+
+.eco-accueil .eco-zone-contact .eco-contact {
+  padding: 0;
+}
+
+.eco-zone-contact :is(h2, .eco-contact > p) {
+  text-align: center;
+}
+
+.eco-zone-contact .eco-contact > .eco-contact-carte {
+  width: 100%;
+  max-width: min(100%, var(--wp--custom--largeur--formulaire));
+  box-sizing: border-box;
+  padding: var(--wp--preset--spacing--lg);
+  border: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+.eco-zone-contact .wpcf7-submit {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (width >= 48rem) {
+  .eco-accueil-presentation {
+    grid-template-columns: var(--wp--custom--hero--colonnes);
+  }
+
+}
+
+@media (width < 48rem) {
+  .eco-accueil .eco-hero {
+    padding: var(--wp--preset--spacing--md);
+  }
+
+  .eco-accueil .eco-hero .eco-hero-columns,
+  .eco-accueil .eco-hero .eco-hero-copy {
+    gap: var(--wp--preset--spacing--sm);
+  }
+
+  .eco-accueil .eco-hero .eco-hero-copy,
+  .eco-accueil .eco-hero .wp-block-column {
+    display: contents;
+  }
+
+  .eco-accueil .eco-hero figure {
+    grid-row: 4;
+  }
+
+  .eco-accueil .eco-hero .wp-block-buttons {
+    grid-row: 5;
+    width: 100%;
+  }
+
+  .eco-accueil .eco-hero .eco-hero-note {
+    grid-row: 6;
+  }
+
+  .eco-accueil .eco-hero .wp-block-button {
+    width: 100%;
+  }
+
+  .eco-zone-contact .eco-contact > .eco-contact-carte {
+    padding: var(--wp--preset--spacing--md);
+  }
+}
