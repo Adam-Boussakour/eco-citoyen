@@ -8,7 +8,7 @@ Création d’un site permettant aux citoyens d’évaluer leur impact écologiq
 
 | Personne | Rôle principal | Tâches | GitHub |
 | --- | --- | --- | --- |
-| Adam | Chef de projet / UX-UI | Organisation du projet, répartition des tâches, suivi de l’avancement, wireframes, design system | [Adam-Boussakour](https://github.com/Adam-Boussakour) |
+| Adam | Chef de projet / UX-UI | Organisation du projet, développement web, suivi de l’avancement, wireframes, design system | [Adam-Boussakour](https://github.com/Adam-Boussakour) |
 | Mohamed | Designer / Contenu | Moodboard, identité visuelle, recherche de contenus, rédaction, aide à la conception des interfaces | [Moha-Mad-19](https://github.com/Moha-Mad-19) |
 | Ensemble | Conception & validation | Brainstorming, choix graphiques, tests, corrections, préparation de la présentation finale | Adam et Mohamed |
 | Professeur | Enseignant | Suivi pédagogique |  |
