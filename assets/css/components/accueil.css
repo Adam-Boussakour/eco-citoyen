@@ -187,3 +187,70 @@
     padding: var(--wp--preset--spacing--md);
   }
 }
+
+/* Encadres : meme ombre que le hero, sans bordure. */
+.wp-block-group.eco-surface,
+.wp-block-group.eco-card.eco-card,
+.eco-zone-contact .eco-contact > .eco-contact-carte {
+  border: 0;
+  box-shadow: 0 12px 32px rgb(37 122 75 / 0.30), var(--wp--custom--ombre--survol);
+}
+
+/* Zone contact : feuilles vertes sur fond blanc, carte du formulaire blanche. */
+.eco-zone-contact--motif .eco-contact > .eco-contact-carte {
+  background-color: var(--wp--preset--color--surface);
+}
+
+/* Branche décorative (assets/js/branche.js) — à supprimer avec le script si on la retire. */
+.eco-accueil-a-propos {
+  position: relative;
+  isolation: isolate;
+}
+
+.eco-branche {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.eco-branche-tige {
+  fill: none;
+  stroke: var(--wp--preset--color--fond);
+  stroke-width: var(--wp--custom--branche--epaisseur);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset var(--wp--custom--branche--duree-trace) linear;
+}
+
+.eco-branche-feuille {
+  fill: var(--wp--preset--color--fond);
+  stroke: var(--wp--preset--color--fond);
+  stroke-width: var(--wp--custom--branche--contour-feuille);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+  scale: var(--wp--custom--branche--echelle-feuille-depart);
+  transition: opacity var(--wp--custom--branche--duree-feuille) ease, scale var(--wp--custom--branche--duree-feuille) ease;
+}
+
+.eco-branche-feuille--claire {
+  stroke: var(--wp--preset--color--fond);
+}
+
+.eco-branche-feuille.is-visible {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-branche-tige,
+  .eco-branche-feuille {
+    transition: none;
+  }
+}

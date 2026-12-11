@@ -243,6 +243,13 @@
       "motif": {
         "opacite": "0.1"
       },
+      "branche": {
+        "epaisseur": "12",
+        "contour-feuille": "1.6",
+        "echelle-feuille-depart": "0.3",
+        "duree-trace": "150ms",
+        "duree-feuille": "400ms"
+      },
       "largeur": {
         "formulaire": "46rem",
         "titreHero": "15ch"
