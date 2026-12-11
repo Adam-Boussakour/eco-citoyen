@@ -135,14 +135,14 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
 | Sécurité et IA | Protéger les données des utilisateurs, ne pas mettre de mots de passe ou de clés d’API sur GitHub et appeler l’IA depuis le serveur. |
 | Organisation et collaboration | Ranger clairement les fichiers, travailler avec des branches et des Pull Requests, puis mettre le site sur le serveur de l’école. |
 
-### Phase 2 · Compositions et formulaire
+## 10. Phase 2 · Compositions et formulaire
 
 - « Étapes » et « Contact » sont des compositions de thème insérées dans Accueil et Mon impact. Chaque insertion peut être adaptée dans Gutenberg.
 - Installer Contact Form 7 sur le serveur de destination, puis créer ou importer le formulaire sous le titre exact « Contact Éco-citoyen ». La composition recherche le formulaire par son titre, ce qui évite de reprendre son identifiant local. Si un bloc Contact Form 7 est utilisé à la place du shortcode, sélectionner de nouveau le formulaire dans Gutenberg.
 - Les champs obligatoires sont `prenom`, `email`, `objet` et `message`. Configurer le destinataire et l’expéditeur du serveur de destination, puis utiliser `[email]` pour l’en-tête Reply-To. En local, les essais arrivent dans Mailpit.
 - Le visuel des cyclistes et du tram est exporté en WebP et importé dans la médiathèque locale avec un texte alternatif. Sur un autre site, importer le WebP et sélectionner l’image dans le bloc. La provenance du visuel reste à renseigner si une banque d’images a été utilisée.
 
-## Phase 3 · Choix de personnalisation
+## 11. Phase 3 · Choix de personnalisation
 
 - **Styles globaux.** Dans `theme.json`, les réglages partagés définissent la palette, les polices et les espacements. Les styles des titres, boutons et liens s’appliquent aux nouvelles pages et se règlent au même endroit dans **Éditeur › Styles**.
 - **CSS des composants.** Les feuilles de `assets/css/components/` gèrent le survol des cartes, le focus visible, la barre mobile fixe, le motif de feuilles et les accordéons. Elles réutilisent les variables du thème pour les valeurs graphiques.

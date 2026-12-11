@@ -22,8 +22,8 @@ Les fichiers d’un thème ne contiennent pas automatiquement les pages, les com
 
 ## Vérification et remise
 
-- J’ai vérifié en local l’affichage d’Accueil et de Mon impact à 375, 768 et 1440 px, ainsi que la navigation au clavier et la redirection du quiz.
-- Vérifier les liens, le menu mobile et le focus clavier après installation sur un autre site.
+- Les vérifications locales couvrent l’affichage d’Accueil et de Mon impact à 375, 768 et 1280 px. J’ai aussi vérifié la navigation au clavier et la redirection du quiz.
+- Vérifier les liens, la barre de navigation fixe en bas sur mobile et le focus clavier après installation sur un autre site.
 - Joindre à la remise une capture mobile et une capture ordinateur de chaque page.
 - Faire relire la pull request par le binôme avant fusion.
 
