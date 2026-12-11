@@ -8,13 +8,15 @@
   gap: var(--wp--preset--spacing--md);
 }
 
-.eco-contact-carte label {
+.eco-contact-carte label,
+.eco-compte-formulaire .eco-champ label {
   display: block;
   margin-block-end: var(--wp--preset--spacing--xs);
   font-weight: var(--wp--custom--structure--graisse-navigation);
 }
 
-.eco-contact-carte :is(input:not([type="submit"]), textarea) {
+.eco-contact-carte :is(input:not([type="submit"]), textarea),
+.eco-compte-formulaire input:not([type="checkbox"], [type="hidden"]) {
   box-sizing: border-box;
   inline-size: 100%;
   padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
@@ -25,7 +27,8 @@
   font: inherit;
 }
 
-.eco-contact-carte :is(input, textarea):focus-visible {
+.eco-contact-carte :is(input, textarea):focus-visible,
+.eco-compte-formulaire .eco-champ input:focus-visible {
   outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
   outline-offset: var(--wp--preset--spacing--xs);
 }

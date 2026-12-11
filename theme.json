@@ -257,6 +257,11 @@
       "quiz": {
         "progression": "8px",
         "bouton": "22.625rem"
+      },
+      "compte": {
+        "taille-pastille": "2.5rem",
+        "taille-icone": "1.25rem",
+        "taille-case": "1.25rem"
       }
     },
     "layout": {

@@ -48,8 +48,8 @@
 <div class="wp-block-group eco-accueil-grille">
 <!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
-<!-- wp:image {"className":"eco-accueil-icone","linkDestination":"none"} -->
-<figure class="wp-block-image eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/mobilite.svg' ); ?>" alt="" width="32" height="32"/></figure>
+<!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
+<figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/mobilite.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
@@ -72,8 +72,8 @@
 
 <!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
-<!-- wp:image {"className":"eco-accueil-icone","linkDestination":"none"} -->
-<figure class="wp-block-image eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/energie.svg' ); ?>" alt="" width="32" height="32"/></figure>
+<!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
+<figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/energie.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
@@ -96,8 +96,8 @@
 
 <!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
-<!-- wp:image {"className":"eco-accueil-icone","linkDestination":"none"} -->
-<figure class="wp-block-image eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/alimentation.svg' ); ?>" alt="" width="32" height="32"/></figure>
+<!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
+<figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/alimentation.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
@@ -120,8 +120,8 @@
 
 <!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
-<!-- wp:image {"className":"eco-accueil-icone","linkDestination":"none"} -->
-<figure class="wp-block-image eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/consommation.svg' ); ?>" alt="" width="32" height="32"/></figure>
+<!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
+<figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/consommation.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
@@ -144,8 +144,8 @@
 
 <!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
-<!-- wp:image {"className":"eco-accueil-icone","linkDestination":"none"} -->
-<figure class="wp-block-image eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/recyclage.svg' ); ?>" alt="" width="32" height="32"/></figure>
+<!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
+<figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/recyclage.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
@@ -168,8 +168,8 @@
 
 <!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
-<!-- wp:image {"className":"eco-accueil-icone","linkDestination":"none"} -->
-<figure class="wp-block-image eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/eau.svg' ); ?>" alt="" width="32" height="32"/></figure>
+<!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
+<figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/eau.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
@@ -232,8 +232,8 @@
 <div class="wp-block-group eco-accueil-grille">
 <!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card eco-card--info eco-accueil-carte">
-<!-- wp:image {"className":"eco-accueil-icone","linkDestination":"none"} -->
-<figure class="wp-block-image eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/sources.svg' ); ?>" alt="" width="32" height="32"/></figure>
+<!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
+<figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/sources.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
@@ -248,8 +248,8 @@
 
 <!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card eco-card--info eco-accueil-carte">
-<!-- wp:image {"className":"eco-accueil-icone","linkDestination":"none"} -->
-<figure class="wp-block-image eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/sans-jugement.svg' ); ?>" alt="" width="32" height="32"/></figure>
+<!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
+<figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/sans-jugement.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
@@ -264,8 +264,8 @@
 
 <!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-card eco-card--info eco-accueil-carte">
-<!-- wp:image {"className":"eco-accueil-icone","linkDestination":"none"} -->
-<figure class="wp-block-image eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/actions.svg' ); ?>" alt="" width="32" height="32"/></figure>
+<!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
+<figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/actions.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"level":3} -->
