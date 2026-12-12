@@ -96,11 +96,11 @@ function eco_bilan_resultat( $reponses ) {
 	$score = (int) round( $total / count( $questions ) );
 
 	if ( 100 === $score ) {
-		$message = 'Excellent résultat !';
+		$message = 'Excellent résultat !';
 	} elseif ( $score >= 67 ) {
-		$message = 'De très bonnes habitudes !';
+		$message = 'De très bonnes habitudes !';
 	} elseif ( $score >= 34 ) {
-		$message = 'Tu es sur la bonne voie !';
+		$message = 'Tu es sur la bonne voie !';
 	} else {
 		$message = 'Des habitudes à améliorer.';
 	}
@@ -110,7 +110,7 @@ function eco_bilan_resultat( $reponses ) {
 		'niveau'   => $score >= 67 ? 3 : ( $score >= 34 ? 2 : 1 ),
 		'message'  => $message,
 		'forts'    => $forts ? $forts : array( 'Tu as encore de belles possibilités de progression.' ),
-		'explorer' => $explorer ? $explorer : array( 'Continue à maintenir tes bonnes habitudes !' ),
+		'explorer' => $explorer ? $explorer : array( 'Continue à maintenir tes bonnes habitudes !' ),
 	);
 }
 

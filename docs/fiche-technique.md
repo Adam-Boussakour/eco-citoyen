@@ -109,7 +109,7 @@ Les fichiers de test du dépôt ne contiendront pas de données personnelles ré
 
 ### Score écologique
 
-Le score représentera l'impact écologique des habitudes déclarées dans le quiz. Le barème n'est pas encore défini : il faudra choisir les catégories, la pondération des réponses, le sens de lecture du score et les explications associées.
+Le score représente l'impact écologique des habitudes déclarées dans le quiz (déplacements et alimentation). Le barème retenu est décrit dans la section « Sprint Week · Mon bilan » : 100, 50 ou 0 points par réponse, score égal à la moyenne, plus le score est haut, plus les habitudes sont écologiques.
 
 Le calcul devra être documenté et reproductible. Tant qu'aucune méthode adaptée n'est retenue, le score sera présenté comme un indicateur pédagogique, sans prétendre mesurer précisément des émissions de CO₂.
 
