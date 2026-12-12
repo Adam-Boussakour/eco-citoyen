@@ -1,0 +1,291 @@
+/* Page Mon bilan (composition eco-citoyen/bilan et shortcode [eco_bilan], voir inc/bilan.php).
+   L'en-tête de l'encadré reprend .eco-inscription-entete (inscription.css). */
+
+.eco-bilan-encadre {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-bilan-encadre.wp-block-group > *,
+.eco-bilan-encadre :is(h2, h3, p, ul, ol, dl, dd) {
+  margin-block: 0;
+}
+
+/* Séparateurs entre l'en-tête, le résultat et « À toi de choisir la suite ». */
+.eco-bilan-entete {
+  padding-block-end: var(--wp--preset--spacing--lg);
+  border-block-end: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+}
+
+.eco-bilan-sous-titre {
+  font-family: var(--wp--preset--font-family--titre);
+  font-size: var(--wp--preset--font-size--moyenne);
+  font-weight: var(--wp--custom--carte--graisse-titre);
+}
+
+/* Résultat : score à gauche, réponses et pistes à droite. */
+.eco-bilan-resultat {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+}
+
+.eco-bilan-score {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-bilan-score .eco-bilan-sous-titre {
+  justify-self: start;
+}
+
+/* Anneau : le cercle vert couvre la part du score (pathLength = 100). */
+.eco-bilan-anneau {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--wp--custom--bilan--taille-anneau);
+  aspect-ratio: 1;
+}
+
+.eco-bilan-anneau svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.eco-bilan-anneau circle {
+  fill: none;
+  stroke-width: var(--wp--custom--bilan--epaisseur-anneau);
+}
+
+.eco-bilan-anneau-fond {
+  stroke: var(--wp--preset--color--fond);
+}
+
+.eco-bilan-anneau-valeur {
+  stroke: var(--wp--preset--color--principale);
+}
+
+.eco-bilan-chiffre {
+  display: grid;
+  justify-items: center;
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-bilan-chiffre strong {
+  color: var(--wp--preset--color--principale);
+  font-family: var(--wp--preset--font-family--titre);
+  font-size: var(--wp--preset--font-size--hero);
+  font-weight: var(--wp--custom--carte--graisse-titre);
+  line-height: 1;
+}
+
+.eco-bilan-badge,
+.eco-bilan-etiquette {
+  padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--sm);
+  border-radius: var(--wp--custom--rayon--full);
+  background-color: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+  font-family: var(--wp--preset--font-family--texte);
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: normal;
+}
+
+.eco-bilan-message {
+  font-weight: var(--wp--custom--structure--graisse-navigation);
+  text-align: center;
+}
+
+/* Échelle en trois niveaux : les segments atteints sont verts. */
+.eco-bilan-echelle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--xs);
+  inline-size: 100%;
+  padding: 0;
+  list-style: none;
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-bilan-echelle li {
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+  text-align: center;
+}
+
+.eco-bilan-echelle li:first-child {
+  text-align: start;
+}
+
+.eco-bilan-echelle li:last-child {
+  text-align: end;
+}
+
+.eco-bilan-echelle li::before {
+  content: "";
+  block-size: var(--wp--custom--quiz--progression);
+  border-radius: var(--wp--custom--rayon--full);
+  background-color: var(--wp--preset--color--fond);
+}
+
+.eco-bilan-echelle li.is-atteint::before {
+  background-color: var(--wp--preset--color--principale);
+}
+
+.eco-bilan-echelle li.is-actuel {
+  color: var(--wp--preset--color--principale);
+  font-weight: var(--wp--custom--structure--graisse-navigation);
+}
+
+/* Réponses : libellé avec icône à gauche, réponse en gras à droite. */
+.eco-bilan-details {
+  display: grid;
+  align-content: start;
+  gap: var(--wp--preset--spacing--lg);
+}
+
+.eco-bilan-details > section {
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-bilan-reponses {
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+  padding-block-end: var(--wp--preset--spacing--lg);
+  border-block-end: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+}
+
+.eco-bilan-reponses > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--md);
+}
+
+.eco-bilan-reponses dt {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--sm);
+  color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-bilan-reponses dt img {
+  inline-size: var(--wp--custom--compte--taille-icone);
+  block-size: var(--wp--custom--compte--taille-icone);
+}
+
+.eco-bilan-reponses dd {
+  margin: 0;
+  font-weight: var(--wp--custom--structure--graisse-navigation);
+}
+
+/* Points forts et à explorer, côte à côte sur grand écran. */
+.eco-bilan-pistes {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+}
+
+.eco-bilan-pistes section {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-bilan-pistes ul {
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+  padding-inline-start: var(--wp--preset--spacing--md);
+}
+
+.eco-bilan-pistes li::marker {
+  color: var(--wp--preset--color--principale);
+}
+
+/* « À toi de choisir la suite » et ses deux boutons. */
+.eco-bilan-suite {
+  display: grid;
+  gap: var(--wp--preset--spacing--md);
+  padding-block-start: var(--wp--preset--spacing--lg);
+  border-block-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+}
+
+.eco-bilan-suite-texte {
+  display: grid;
+  gap: var(--wp--preset--spacing--xs);
+}
+
+.eco-bilan-suite-texte > * {
+  margin-block: 0;
+}
+
+.eco-bilan-suite-texte p {
+  color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-bilan-boutons {
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-bilan-boutons .wp-block-button__link {
+  box-sizing: border-box;
+  inline-size: 100%;
+  text-align: center;
+}
+
+.eco-bilan-boutons .eco-bouton-contour .wp-block-button__link {
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--texte);
+  background-color: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-bilan-boutons .eco-bouton-contour .wp-block-button__link:hover {
+  background-color: var(--wp--preset--color--fond);
+}
+
+.eco-bilan-boutons .wp-block-button__link:focus-visible {
+  outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+.eco-bilan .eco-steps-intro {
+  margin-block: 0 var(--wp--preset--spacing--lg);
+  color: var(--wp--preset--color--texte-discret);
+  text-align: center;
+}
+
+@media (width >= 48rem) {
+  .eco-bilan-resultat {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .eco-bilan-details {
+    padding-inline-start: var(--wp--preset--spacing--lg);
+    border-inline-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+  }
+
+  .eco-bilan-pistes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eco-bilan-pistes section + section {
+    padding-inline-start: var(--wp--preset--spacing--lg);
+    border-inline-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+  }
+
+  .eco-bilan-suite {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .eco-bilan-boutons {
+    grid-template-columns: repeat(2, var(--wp--custom--bilan--largeur-bouton));
+  }
+}

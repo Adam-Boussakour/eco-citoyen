@@ -46,8 +46,8 @@
 
 <!-- wp:group {"className":"eco-accueil-grille","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
 <div class="wp-block-group eco-accueil-grille">
-<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
+<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"surface","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-surface-background-color has-background">
 <!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
 <figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/mobilite.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
@@ -70,8 +70,8 @@
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
+<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"surface","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-surface-background-color has-background">
 <!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
 <figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/energie.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
@@ -94,8 +94,8 @@
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
+<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"surface","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-surface-background-color has-background">
 <!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
 <figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/alimentation.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
@@ -118,8 +118,8 @@
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
+<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"surface","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-surface-background-color has-background">
 <!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
 <figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/consommation.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
@@ -142,8 +142,8 @@
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
+<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"surface","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-surface-background-color has-background">
 <!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
 <figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/recyclage.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->
@@ -166,8 +166,8 @@
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"fond","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-fond-background-color has-background">
+<!-- wp:group {"className":"eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre","backgroundColor":"surface","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-card eco-card--info eco-accueil-carte eco-accueil-chiffre has-surface-background-color has-background">
 <!-- wp:image {"width":"32px","height":"32px","linkDestination":"none","className":"eco-accueil-icone"} -->
 <figure class="wp-block-image is-resized eco-accueil-icone"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil/eau.svg' ); ?>" alt="" style="width:32px;height:32px"/></figure>
 <!-- /wp:image -->

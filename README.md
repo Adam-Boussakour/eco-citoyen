@@ -29,7 +29,7 @@ eco-citoyen/
 ├── style.css
 ├── functions.php
 ├── theme.json
-├── inc/                   # Inscription et accès au questionnaire (PHP)
+├── inc/                   # Inscription, connexion, accès au questionnaire et calcul du bilan (PHP)
 ├── parts/                 # En-tête et pied de page
 ├── templates/             # Modèle de la page Accueil
 ├── patterns/              # Compositions (accueil, étapes, contact, questionnaire, inscription)
