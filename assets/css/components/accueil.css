@@ -188,12 +188,13 @@
   }
 }
 
-/* Encadres : meme ombre que le hero, sans bordure. */
+/* Encadres : meme ombre que le hero, sans bordure (questionnaire Mon impact compris). */
 .wp-block-group.eco-surface,
+.eco-surface.eco-quiz,
 .wp-block-group.eco-card.eco-card,
 .eco-zone-contact .eco-contact > .eco-contact-carte {
   border: 0;
-  box-shadow: 0 12px 32px rgb(37 122 75 / 0.30), var(--wp--custom--ombre--survol);
+  box-shadow: var(--wp--custom--ombre--encadre), var(--wp--custom--ombre--survol);
 }
 
 /* Zone contact : feuilles vertes sur fond blanc, carte du formulaire blanche. */

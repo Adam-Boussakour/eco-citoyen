@@ -101,7 +101,13 @@
   mask-image: var(--wp--custom--icones--progres);
 }
 
+.eco-header-inner > .wp-block-buttons,
+.eco-entete .eco-compte {
+  flex-shrink: 0;
+}
+
 .eco-entete .eco-compte .wp-block-button__link {
+  white-space: nowrap;
   border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--surface);
   color: var(--wp--preset--color--surface);
   background: transparent;
