@@ -105,14 +105,14 @@
 
 <!-- wp:pattern {"slug":"eco-citoyen/accueil-sections"} /-->
 
-<!-- wp:group {"tagName":"section","className":"eco-zone-contact","layout":{"type":"default"}} -->
-<section class="wp-block-group eco-zone-contact">
+<!-- wp:group {"className":"eco-zone-contact","backgroundColor":"surface","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-zone-contact has-surface-background-color has-background">
 <!-- wp:group {"className":"eco-contenu-large","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-contenu-large">
 <!-- wp:pattern {"slug":"eco-citoyen/contact"} /-->
 </div>
 <!-- /wp:group -->
-</section>
+</div>
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->

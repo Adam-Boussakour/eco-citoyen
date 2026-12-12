@@ -181,7 +181,7 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
   - Le formulaire est affiché par le shortcode `[eco_inscription]`, défini dans `inc/inscription.php` (chargé par `functions.php`).
   - Le traitement est fait côté serveur, avant l’affichage de la page (`template_redirect`) : jeton de sécurité (nonce), champs obligatoires, adresse e-mail valide et pas déjà utilisée, mot de passe de 8 caractères minimum dont un chiffre, conditions acceptées. Le compte est créé avec `wp_insert_user` (rôle par défaut du site, l’adresse e-mail sert d’identifiant), la personne est connectée puis envoyée au questionnaire.
   - En cas d’erreur, la page se réaffiche avec un résumé des erreurs (annoncé aux lecteurs d’écran et qui reçoit le focus), un message sous chaque champ concerné et les valeurs déjà saisies, sauf le mot de passe.
-  - « J’ai déjà un compte » mène pour l’instant à la connexion WordPress (`wp_login_url`), qui renvoie ensuite au questionnaire. À remplacer par la future page Connexion.
+  - « J’ai déjà un compte » mène à la page Connexion, en gardant l’adresse de retour (`redirect_to`).
   - Styles : `assets/css/components/inscription.css` ; les champs partagent les règles de `form.css` avec le formulaire de contact. Nouvelles valeurs dans `theme.json` sous `settings.custom.compte` : `taille-pastille`, `taille-icone` et `taille-case`. Les icônes des avantages reprennent `impact`, `defis` et `progres` de `settings.custom.icones`. Le fond à feuilles de l’introduction reprend la méthode de l’accueil : classe `eco-motif` et shortcode `[eco_motif]`.
   - La photo vient de la maquette Figma (WebP, 49 Ko). Sur la page, elle est dans la médiathèque avec son texte alternatif, comme les photos de l’accueil : le client peut la remplacer dans le bloc Image. La copie `assets/img/compte/inscription-parc.webp` sert seulement d’image par défaut à la composition. Sur le serveur de l’école, importer la photo dans la médiathèque puis la sélectionner dans le bloc.
   - Les textes du formulaire (libellés, aides et messages d’erreur) sont écrits dans `inc/inscription.php` et ne se modifient pas dans Gutenberg. Ils vont avec la vérification côté serveur : chaque message correspond à une règle contrôlée par le code, et un champ renommé dans l’éditeur ne serait plus reconnu. Le reste de l’encadré (titre, phrase d’introduction, photo, avantages) reste modifiable dans Gutenberg.
@@ -194,3 +194,20 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
 - **Comment.** La fonction `eco_controle_acces` (`inc/inscription.php`, action `template_redirect`) vérifie la session avant l’affichage avec `eco_est_connecte_au_site()` : `is_user_logged_in()` et absence du droit `edit_posts`. Le contrôle est fait sur la page `impact` elle-même et non sur le bouton : il s’applique aussi au lien « Impact » du menu et à une adresse tapée directement. L’adresse de retour (`redirect_to`) est limitée au site (`wp_validate_redirect`).
 - **Pourquoi.** Le contrôle d’accès reste côté serveur (section 6). Les boutons et liens du contenu Gutenberg n’ont pas à être modifiés.
 - **Pages nécessaires.** Les slugs `impact` et `inscription` sont utilisés par le code (constantes `ECO_PAGE_QUESTIONNAIRE` et `ECO_PAGE_INSCRIPTION`). Sur le serveur de l’école, créer la page « Inscription » avec ce slug et y insérer la composition *Éco-citoyen — Inscription*.
+
+## Sprint Week · Connexion
+
+### Page Connexion
+
+- **Quoi.** La page `/connexion/` reprend la maquette « Me connecter » : à gauche la photo et ce que l’on retrouve en se connectant (bilan, défis en cours, progrès), à droite le formulaire (adresse e-mail, mot de passe, case « Rester connecté·e », lien « Mot de passe oublié ? »), le bouton « Me connecter » puis « Créer mon compte ». Dessous viennent les mêmes sections que l’inscription.
+- **Comment.**
+  - La composition `patterns/eco-connexion.php` (*Éco-citoyen — Connexion*) reprend la structure de l’inscription. Elle garde les classes de l’inscription (`eco-inscription-…`) pour partager la mise en page, et ajoute la classe `eco-connexion` pour ce qui lui est propre.
+  - Le formulaire est affiché par le shortcode `[eco_connexion]`, défini dans `inc/connexion.php` (chargé par `functions.php`). Les champs réutilisent la fonction `eco_champ_inscription` avec le contexte `connexion`.
+  - Le traitement est fait côté serveur, avant l’affichage (`template_redirect`) : jeton de sécurité (nonce), adresse e-mail valide, mot de passe rempli, puis connexion avec `wp_signon`. « Rester connecté·e » prolonge la session (`remember`).
+  - Si l’adresse ou le mot de passe est faux, un seul message général s’affiche, pour ne pas révéler si un compte existe avec cette adresse. L’adresse saisie est conservée, pas le mot de passe.
+  - Après la connexion, la personne part vers sa destination (le questionnaire par défaut). Un compte d’équipe (droit `edit_posts`) part vers l’administration. Une personne déjà connectée au site qui ouvre la connexion est envoyée directement au questionnaire.
+  - « Mot de passe oublié ? » utilise la page de réinitialisation de WordPress (`wp_lostpassword_url`).
+  - Styles : `assets/css/components/connexion.css` complète `inscription.css` (séparateurs, ligne des options, « Pas encore de compte ? »), uniquement avec les valeurs de `theme.json`.
+  - La photo vient de la maquette Figma (`assets/img/compte/connexion-maison.webp`, 25 Ko, 574 px de large). Comme pour l’inscription, la remplacer par une image de la médiathèque sur le serveur de l’école.
+  - La branche décorative est aussi chargée sur cette page. Les liens « Créer mon compte » et « Me connecter » du pied de page mènent à `/inscription/` et `/connexion/`.
+- **Pages nécessaires.** Créer la page « Connexion » avec le slug `connexion` (constante `ECO_PAGE_CONNEXION`), le modèle *Accueil Éco-citoyen — sans titre automatique*, et y insérer la composition *Éco-citoyen — Connexion*.
