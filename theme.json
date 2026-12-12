@@ -262,6 +262,11 @@
         "taille-pastille": "2.5rem",
         "taille-icone": "1.25rem",
         "taille-case": "1.25rem"
+      },
+      "bilan": {
+        "taille-anneau": "13.5rem",
+        "epaisseur-anneau": "10px",
+        "largeur-bouton": "15rem"
       }
     },
     "layout": {
@@ -345,6 +350,13 @@
     {
       "name": "eco-accueil",
       "title": "Accueil Éco-citoyen — sans titre automatique",
+      "postTypes": [
+        "page"
+      ]
+    },
+    {
+      "name": "eco-compte",
+      "title": "Compte Éco-citoyen — sections communes",
       "postTypes": [
         "page"
       ]

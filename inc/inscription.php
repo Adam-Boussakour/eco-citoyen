@@ -144,11 +144,13 @@ function eco_traiter_inscription() {
 
 /**
  * Un champ texte du formulaire, avec son libellé, son aide et son éventuelle erreur.
+ * $contexte : « inscription » ou « connexion » (formulaire dont viennent les erreurs et valeurs).
  */
-function eco_champ_inscription( $nom, $libelle, $type, $exemple, $aide, $autocomplete ) {
-	$erreur = $GLOBALS['eco_inscription']['erreurs'][ $nom ] ?? '';
-	$valeur = 'mot_de_passe' === $nom ? '' : ( $GLOBALS['eco_inscription']['valeurs'][ $nom ] ?? '' );
-	$id     = 'eco-inscription-' . str_replace( '_', '-', $nom );
+function eco_champ_inscription( $nom, $libelle, $type, $exemple, $aide, $autocomplete, $contexte = 'inscription' ) {
+	$donnees = $GLOBALS[ 'eco_' . $contexte ] ?? array();
+	$erreur  = $donnees['erreurs'][ $nom ] ?? '';
+	$valeur  = 'mot_de_passe' === $nom ? '' : ( $donnees['valeurs'][ $nom ] ?? '' );
+	$id      = 'eco-' . $contexte . '-' . str_replace( '_', '-', $nom );
 	$decrit = $id . '-aide' . ( $erreur ? ' ' . $id . '-erreur' : '' );
 
 	ob_start();
@@ -158,7 +160,7 @@ function eco_champ_inscription( $nom, $libelle, $type, $exemple, $aide, $autocom
 		<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $nom ); ?>" type="<?php echo esc_attr( $type ); ?>"
 			value="<?php echo esc_attr( $valeur ); ?>" placeholder="<?php echo esc_attr( $exemple ); ?>"
 			autocomplete="<?php echo esc_attr( $autocomplete ); ?>" aria-describedby="<?php echo esc_attr( $decrit ); ?>"
-			required<?php echo $erreur ? ' aria-invalid="true"' : ''; ?><?php echo 'mot_de_passe' === $nom ? ' minlength="8"' : ''; ?>>
+			required<?php echo $erreur ? ' aria-invalid="true"' : ''; ?><?php echo ( 'mot_de_passe' === $nom && 'inscription' === $contexte ) ? ' minlength="8"' : ''; ?>>
 		<span id="<?php echo esc_attr( $id ); ?>-aide" class="eco-form-mention"><?php echo esc_html( $aide ); ?></span>
 		<?php if ( $erreur ) : ?>
 			<span id="<?php echo esc_attr( $id ); ?>-erreur" class="eco-form-erreur"><?php echo esc_html( $erreur ); ?></span>
@@ -175,6 +177,7 @@ function eco_render_inscription() {
 	$erreurs     = $GLOBALS['eco_inscription']['erreurs'];
 	$conditions  = ! empty( $GLOBALS['eco_inscription']['valeurs']['conditions'] );
 	$destination = eco_inscription_destination();
+	$connexion   = add_query_arg( 'redirect_to', rawurlencode( $destination ), eco_url_page( ECO_PAGE_CONNEXION ) );
 
 	ob_start();
 	?>
@@ -207,7 +210,7 @@ function eco_render_inscription() {
 
 		<div class="eco-compte-actions">
 			<button class="wp-element-button" type="submit">Créer mon compte</button>
-			<a class="wp-element-button eco-bouton-contour" href="<?php echo esc_url( wp_login_url( $destination ) ); ?>">J’ai déjà un compte</a>
+			<a class="wp-element-button eco-bouton-contour" href="<?php echo esc_url( $connexion ); ?>">J’ai déjà un compte</a>
 		</div>
 	</form>
 	<?php
