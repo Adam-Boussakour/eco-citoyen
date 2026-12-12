@@ -3,20 +3,12 @@
  * Title: Éco-citoyen — Inscription
  * Slug: eco-citoyen/inscription
  * Categories: featured
- * Description: Page Inscription : encadré « Créer mon compte » (avantages et formulaire), puis les sections de l’accueil et le contact.
- * Keywords: eco, inscription, compte, formulaire
+ * Description: Encadré « Créer mon compte » (avantages et formulaire). À utiliser avec le modèle « Compte Éco-citoyen », qui ajoute les sections communes.
+ * Keywords: eco, compte, formulaire
  */
 ?>
-<!-- wp:group {"align":"full","className":"eco-accueil eco-inscription","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull eco-accueil eco-inscription">
-<!-- wp:group {"className":"eco-accueil-introduction eco-motif","backgroundColor":"fond","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-accueil-introduction eco-motif has-fond-background-color has-background">
-<!-- wp:shortcode -->
-[eco_motif]
-<!-- /wp:shortcode -->
-
-<!-- wp:group {"className":"eco-contenu-large","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-contenu-large">
+<!-- wp:group {"className":"eco-inscription","layout":{"type":"default"}} -->
+<div class="wp-block-group eco-inscription">
 <!-- wp:group {"tagName":"section","className":"eco-surface eco-inscription-encadre","backgroundColor":"surface","layout":{"type":"default"}} -->
 <section class="wp-block-group eco-surface eco-inscription-encadre has-surface-background-color has-background">
 <!-- wp:group {"className":"eco-inscription-entete","layout":{"type":"default"}} -->
@@ -95,24 +87,6 @@
 </div>
 <!-- /wp:group -->
 </section>
-<!-- /wp:group -->
-
-<!-- wp:pattern {"slug":"eco-citoyen/comment-ca-marche"} /-->
-</div>
-<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
-
-<!-- wp:pattern {"slug":"eco-citoyen/accueil-sections"} /-->
-
-<!-- wp:group {"className":"eco-zone-contact","backgroundColor":"surface","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-zone-contact has-surface-background-color has-background">
-<!-- wp:group {"className":"eco-contenu-large","layout":{"type":"default"}} -->
-<div class="wp-block-group eco-contenu-large">
-<!-- wp:pattern {"slug":"eco-citoyen/contact"} /-->
-</div>
-<!-- /wp:group -->
-</div>
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->

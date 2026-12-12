@@ -353,6 +353,13 @@
       "postTypes": [
         "page"
       ]
+    },
+    {
+      "name": "eco-compte",
+      "title": "Compte Éco-citoyen — sections communes",
+      "postTypes": [
+        "page"
+      ]
     }
   ]
 }

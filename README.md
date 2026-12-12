@@ -31,7 +31,7 @@ eco-citoyen/
 ├── theme.json
 ├── inc/                   # Inscription, connexion, accès au questionnaire et calcul du bilan (PHP)
 ├── parts/                 # En-tête et pied de page
-├── templates/             # Modèle de la page Accueil
+├── templates/             # Modèles Accueil et Compte (sections communes)
 ├── patterns/              # Compositions (accueil, étapes, contact, questionnaire, inscription)
 ├── docs/                  # Fiche technique du projet
 └── assets/

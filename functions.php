@@ -202,3 +202,15 @@ function eco_enqueue_bilan_styles() {
     );
 }
 add_action( 'enqueue_block_assets', 'eco_enqueue_bilan_styles', 30 );
+
+/**
+ * Les blocs shortcode du modele Compte sont hors du filtre the_content.
+ * Execute les shortcodes des sections communes lorsqu'ils sont dans ce modele.
+ */
+function eco_render_compte_shortcode( $html ) {
+    if ( is_page_template( 'eco-compte' ) && ( has_shortcode( $html, 'contact-form-7' ) || has_shortcode( $html, 'eco_motif' ) ) ) {
+        return do_shortcode( $html );
+    }
+    return $html;
+}
+add_filter( 'render_block_core/shortcode', 'eco_render_compte_shortcode' );

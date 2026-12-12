@@ -291,3 +291,20 @@ Les quatre pull requests ci-dessous sont ouvertes et non fusionnées au moment d
 | [#24](https://github.com/Adam-Boussakour/eco-citoyen/pull/24) | Mon bilan et enregistrement des réponses | Après #23 |
 
 Les branches fonctionnelles partagent un historique : l’ordre prévu est #22 → #23 → #24, avec « Create a merge commit » pour conserver les liens entre les commits. L’autre membre relit et approuve avant la fusion, conformément aux conventions du README. Cette mise à jour documentaire ne fusionne aucune PR.
+
+## Sprint Week · Sections communes
+
+### Modèle « Compte Éco-citoyen »
+
+- **Quoi.** Les pages Inscription et Connexion utilisent le modèle `templates/eco-compte.html` (*Compte Éco-citoyen — sections communes*). Le modèle place le contenu de la page (l’encadré « Créer mon compte » ou « Me connecter ») dans l’introduction à fond de feuilles, puis ajoute « Comment ça marche ? », les sections de l’accueil (Qui sommes-nous, Pourquoi agir à Bruxelles ?, Pourquoi nous faire confiance ?) et la section contact « Une question ou besoin d’aide ? ».
+- **Pourquoi.** Une composition insérée dans une page y est copiée : chaque page gardait sa propre version des sections du bas, et les copies avaient commencé à diverger (couleur des cartes, titre du contact). Dans un modèle, les compositions sont lues dans les fichiers du thème à chaque affichage : une section commune n’existe plus qu’une fois, est suivie dans Git et se déploie telle quelle sur le serveur de l’école.
+- **Comment.** Le contenu de chaque page ne contient plus que son encadré (compositions *Éco-citoyen — Inscription* et *Éco-citoyen — Connexion*). Les sections communes restent les compositions `eco-citoyen/comment-ca-marche`, `eco-citoyen/accueil-sections` et `eco-citoyen/contact`. Le modèle est déclaré dans `theme.json` (`customTemplates`).
+- **Attention.** Ne pas modifier ce modèle dans l’Éditeur de site : WordPress en enregistrerait une copie dans la base de données, qui remplacerait le fichier du thème. Les sections communes se modifient dans les fichiers `patterns/`.
+
+### Installation et vérifications du modèle Compte
+
+- Inscription et Connexion utilisent en local le modèle `eco-compte`. Leur contenu a été remplacé par le seul encadré correspondant, après sauvegarde. Aucun modèle n’a été créé dans la base par l’Éditeur de site.
+- `eco_render_compte_shortcode` dans `functions.php` exécute les shortcodes Contact Form 7 et `eco_motif` dans les blocs du modèle Compte, hors du filtre `the_content`. Le formulaire Contact reste fonctionnel dans les sections communes.
+- Le bouton « Compte » et son groupe ne rétrécissent plus dans l’en-tête ; son texte reste sur une ligne (`white-space: nowrap`).
+- Sur le serveur de destination, appliquer le modèle Compte aux deux pages et réinsérer uniquement leur composition d’encadré. Cette migration du contenu et du modèle attribué aux pages est en base WordPress et n’est pas transportée par Git.
+- Vérifications locales : Inscription et Connexion contrôlées déconnecté à 375, 768 et 1280 px ; sections communes et formulaire Contact présents une seule fois. Après correction, le bouton Compte reste sur une ligne aux trois largeurs, sans débordement horizontal détecté.
