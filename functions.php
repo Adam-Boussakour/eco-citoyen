@@ -1,6 +1,7 @@
 <?php
 require_once get_stylesheet_directory() . '/inc/inscription.php';
 require_once get_stylesheet_directory() . '/inc/connexion.php';
+require_once get_stylesheet_directory() . '/inc/bilan.php';
 
 add_action( 'init', function () {
     wp_enqueue_block_style( 'core/group', array(
@@ -105,7 +106,7 @@ function eco_enqueue_impact_script() {
 add_action( 'wp_enqueue_scripts', 'eco_enqueue_impact_script' );
 
 /**
- * Zone contact : fond blanc + motif de feuilles vertes (comme l'introduction), sauf sur Mon impact (fond blanc uni).
+ * Zone contact : fond blanc + motif de feuilles vertes (comme l'introduction), sauf sur Mon impact et Mon bilan (fond blanc uni).
  */
 function eco_zone_contact_motif( $html, $block ) {
     $classes = $block['attrs']['className'] ?? '';
@@ -113,8 +114,8 @@ function eco_zone_contact_motif( $html, $block ) {
         return $html;
     }
 
-    // Mon impact : la zone contact garde un fond blanc uni, sans motif.
-    if ( is_page( ECO_PAGE_QUESTIONNAIRE ) ) {
+    // Mon impact et Mon bilan : la zone contact garde un fond blanc uni, sans motif (maquettes).
+    if ( is_page( array( ECO_PAGE_QUESTIONNAIRE, ECO_PAGE_BILAN ) ) ) {
         return $html;
     }
 
@@ -186,3 +187,18 @@ function eco_enqueue_connexion_styles() {
     );
 }
 add_action( 'enqueue_block_assets', 'eco_enqueue_connexion_styles', 30 );
+
+/**
+ * Page Mon bilan : encadré du résultat (voir inc/bilan.php).
+ */
+function eco_enqueue_bilan_styles() {
+    $relative_path = '/assets/css/components/bilan.css';
+
+    wp_enqueue_style(
+        'eco-bilan',
+        get_stylesheet_directory_uri() . $relative_path,
+        array( 'eco-inscription' ),
+        filemtime( get_stylesheet_directory() . $relative_path )
+    );
+}
+add_action( 'enqueue_block_assets', 'eco_enqueue_bilan_styles', 30 );

@@ -211,3 +211,22 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
   - La photo vient de la maquette Figma (`assets/img/compte/connexion-maison.webp`, 25 Ko, 574 px de large). Comme pour l’inscription, la remplacer par une image de la médiathèque sur le serveur de l’école.
   - La branche décorative est aussi chargée sur cette page. Les liens « Créer mon compte » et « Me connecter » du pied de page mènent à `/inscription/` et `/connexion/`.
 - **Pages nécessaires.** Créer la page « Connexion » avec le slug `connexion` (constante `ECO_PAGE_CONNEXION`), le modèle *Accueil Éco-citoyen — sans titre automatique*, et y insérer la composition *Éco-citoyen — Connexion*.
+
+## Sprint Week · Mon bilan
+
+### Page Mon bilan
+
+- **Quoi.** La page `/bilan/` reprend la maquette « Mon bilan » : score sur 100 dans un anneau, niveau (À améliorer, En bonne voie, Exemplaire) et message, rappel des trois réponses, points forts et points à explorer, puis « À toi de choisir la suite » (Refaire le quiz, Voir mes conseils). Dessous : « Comment est calculé ton bilan ? » et « Nous contacter » sur fond blanc uni, comme dans la maquette.
+- **Barème (exemple validé avec l’équipe).**
+  - Chaque réponse vaut 100, 50 ou 0 points selon son impact ; le score est la moyenne des trois réponses, arrondie.
+  - Trajets courts : vélo ou marche 100, transports en commun 50, voiture 0. Jours en voiture : 0 à 1 jour 100, 2 à 3 jours 50, 4 jours ou plus 0. Repas avec viande : 0 à 1 repas 100, 2 à 4 repas 50, 5 repas ou plus 0.
+  - Message : 100 « Excellent résultat ! », à partir de 67 « De très bonnes habitudes ! », à partir de 34 « Tu es sur la bonne voie ! », sinon « Des habitudes à améliorer. ». Niveau de l’échelle : Exemplaire à partir de 67, En bonne voie à partir de 34, sinon À améliorer.
+  - Points forts et points à explorer : un texte prédéfini par réponse (tableau `eco_bilan_questions()` dans `inc/bilan.php`). Sans point fort : « Tu as encore de belles possibilités de progression. » ; avec un score de 100 : « Continue à maintenir tes bonnes habitudes ! ».
+- **Comment.**
+  - À la dernière question, `assets/js/impact.js` envoie les trois réponses au serveur avec un jeton de sécurité (nonce transmis par `wp_localize_script`). Les questions masquées sont réactivées juste avant l’envoi, sinon le navigateur n’envoie pas leurs réponses.
+  - `inc/bilan.php` vérifie chaque réponse (valeur attendue uniquement), calcule le résultat et l’enregistre dans le compte (méta utilisateur `eco_bilan` : réponses, score, date), puis redirige vers Mon bilan. Le bilan est donc conservé d’une visite à l’autre, comme promis sur la page Inscription.
+  - Le résultat est affiché par le shortcode `[eco_bilan]`, inséré dans la composition `patterns/eco-bilan.php` (*Éco-citoyen — Mon bilan*). Le titre, l’introduction, « À toi de choisir la suite » et les cartes restent modifiables dans Gutenberg.
+  - Accès : sans compte du site, `/bilan/` renvoie vers l’inscription ; sans questionnaire rempli, vers Mon impact.
+  - Styles : `assets/css/components/bilan.css`. Nouvelles valeurs dans `theme.json` sous `settings.custom.bilan` : `taille-anneau`, `epaisseur-anneau` et `largeur-bouton`. L’anneau est un SVG dont le cercle vert utilise `pathLength="100"` : sa longueur visible correspond directement au score.
+- **Accessibilité.** Le score est écrit en toutes lettres à côté de l’anneau (décoratif, `aria-hidden`) ; l’échelle est une liste dont le niveau atteint porte `aria-current`. Les réponses forment une liste de définitions.
+- **Pages nécessaires.** La page « Mon bilan » (slug `bilan`, constante `ECO_PAGE_BILAN`) utilise le modèle *Accueil Éco-citoyen — sans titre automatique* et la composition *Éco-citoyen — Mon bilan*.
