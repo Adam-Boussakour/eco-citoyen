@@ -188,8 +188,9 @@
   }
 }
 
-/* Encadres : meme ombre que le hero, sans bordure. */
+/* Encadres : meme ombre que le hero, sans bordure (questionnaire Mon impact compris). */
 .wp-block-group.eco-surface,
+.eco-surface.eco-quiz,
 .wp-block-group.eco-card.eco-card,
 .eco-zone-contact .eco-contact > .eco-contact-carte {
   border: 0;
