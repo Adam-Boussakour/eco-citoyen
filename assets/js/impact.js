@@ -41,6 +41,21 @@ document.querySelectorAll('.eco-quiz').forEach((quiz) => {
       return;
     }
 
+    // Dernière question : envoi des trois réponses au serveur, qui calcule et enregistre le bilan
+    // puis redirige vers Mon bilan (inc/bilan.php). Les questions masquées sont réactivées,
+    // sinon le navigateur n'envoie pas leurs réponses.
+    if (window.ecoQuiz) {
+      questions.forEach((question) => { question.disabled = false; });
+      const nonce = document.createElement('input');
+      nonce.type = 'hidden';
+      nonce.name = 'eco_quiz_nonce';
+      nonce.value = window.ecoQuiz.nonce;
+      form.append(nonce);
+      form.action = window.ecoQuiz.url;
+      form.submit();
+      return;
+    }
+
     window.location.assign(form.dataset.ecoBilanUrl);
   });
 
