@@ -1,5 +1,6 @@
 <?php
 require_once get_stylesheet_directory() . '/inc/inscription.php';
+require_once get_stylesheet_directory() . '/inc/connexion.php';
 
 add_action( 'init', function () {
     wp_enqueue_block_style( 'core/group', array(
@@ -104,11 +105,16 @@ function eco_enqueue_impact_script() {
 add_action( 'wp_enqueue_scripts', 'eco_enqueue_impact_script' );
 
 /**
- * Zone contact de l'accueil : fond blanc + motif de feuilles vertes (comme l'introduction).
+ * Zone contact : fond blanc + motif de feuilles vertes (comme l'introduction), sauf sur Mon impact (fond blanc uni).
  */
 function eco_zone_contact_motif( $html, $block ) {
     $classes = $block['attrs']['className'] ?? '';
     if ( ! preg_match( '/(?:^|\s)eco-zone-contact(?:\s|$)/', $classes ) ) {
+        return $html;
+    }
+
+    // Mon impact : la zone contact garde un fond blanc uni, sans motif.
+    if ( is_page( ECO_PAGE_QUESTIONNAIRE ) ) {
         return $html;
     }
 
@@ -138,11 +144,11 @@ function eco_zone_contact_motif( $html, $block ) {
 add_filter( 'render_block_core/group', 'eco_zone_contact_motif', 10, 2 );
 
 /**
- * Branche animée de l'accueil (section « Qui sommes-nous » / « Pourquoi agir à Bruxelles ? »).
+ * Branche animée de l'accueil, de l'inscription et de la connexion (section « Qui sommes-nous » / « Pourquoi agir à Bruxelles ? »).
  * Pour la retirer : supprimer cette fonction, assets/js/branche.js et le bloc CSS correspondant dans accueil.css.
  */
 function eco_enqueue_branche_script() {
-    if ( ! ( is_front_page() || is_page( 'accueil' ) ) ) {
+    if ( ! ( is_front_page() || is_page( array( 'accueil', ECO_PAGE_INSCRIPTION, ECO_PAGE_CONNEXION ) ) ) ) {
         return;
     }
 
@@ -165,3 +171,18 @@ function eco_enqueue_inscription_styles() {
     );
 }
 add_action( 'enqueue_block_assets', 'eco_enqueue_inscription_styles', 30 );
+
+/**
+ * Page Connexion : compléments propres à l'encadré « Me connecter » (voir inc/connexion.php).
+ */
+function eco_enqueue_connexion_styles() {
+    $relative_path = '/assets/css/components/connexion.css';
+
+    wp_enqueue_style(
+        'eco-connexion',
+        get_stylesheet_directory_uri() . $relative_path,
+        array( 'eco-inscription' ),
+        filemtime( get_stylesheet_directory() . $relative_path )
+    );
+}
+add_action( 'enqueue_block_assets', 'eco_enqueue_connexion_styles', 30 );

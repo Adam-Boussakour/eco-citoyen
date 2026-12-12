@@ -1,0 +1,61 @@
+/* Page Connexion : compléments de l'encadré « Me connecter » (composition eco-citoyen/connexion).
+   La mise en page commune (encadré, colonnes, photo, avantages, champs, boutons) vient de inscription.css. */
+
+/* Séparateur sous le titre et entre les avantages, comme dans la maquette. */
+.eco-connexion .eco-inscription-entete {
+  padding-block-end: var(--wp--preset--spacing--lg);
+  border-block-end: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+}
+
+.eco-connexion .eco-avantage + .eco-avantage {
+  padding-block-start: var(--wp--preset--spacing--md);
+  border-block-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+}
+
+/* « Rester connecté·e » à gauche, « Mot de passe oublié ? » à droite. */
+.eco-connexion-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-connexion-options .eco-case {
+  align-items: center;
+  margin-block: 0;
+}
+
+.eco-connexion-oubli {
+  color: var(--wp--preset--color--principale);
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: var(--wp--custom--structure--graisse-navigation);
+  text-decoration: none;
+}
+
+.eco-connexion-oubli:hover {
+  color: var(--wp--preset--color--principale-survol);
+  text-decoration: underline;
+}
+
+.eco-connexion-oubli:focus-visible {
+  outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+/* « Pas encore de compte ? » entre deux traits. */
+.eco-compte-actions .eco-connexion-separateur {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--sm);
+  margin-block: var(--wp--preset--spacing--sm) 0;
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-connexion-separateur::before,
+.eco-connexion-separateur::after {
+  content: "";
+  flex: 1;
+  border-block-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+}
