@@ -135,14 +135,14 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
 | Sécurité et IA | Protéger les données des utilisateurs, ne pas mettre de mots de passe ou de clés d’API sur GitHub et appeler l’IA depuis le serveur. |
 | Organisation et collaboration | Ranger clairement les fichiers, travailler avec des branches et des Pull Requests, puis mettre le site sur le serveur de l’école. |
 
-### Phase 2 · Compositions et formulaire
+## 10. Phase 2 · Compositions et formulaire
 
 - « Étapes » et « Contact » sont des compositions de thème insérées dans Accueil et Mon impact. Chaque insertion peut être adaptée dans Gutenberg.
 - Installer Contact Form 7 sur le serveur de destination, puis créer ou importer le formulaire sous le titre exact « Contact Éco-citoyen ». La composition recherche le formulaire par son titre, ce qui évite de reprendre son identifiant local. Si un bloc Contact Form 7 est utilisé à la place du shortcode, sélectionner de nouveau le formulaire dans Gutenberg.
 - Les champs obligatoires sont `prenom`, `email`, `objet` et `message`. Configurer le destinataire et l’expéditeur du serveur de destination, puis utiliser `[email]` pour l’en-tête Reply-To. En local, les essais arrivent dans Mailpit.
 - Le visuel des cyclistes et du tram est exporté en WebP et importé dans la médiathèque locale avec un texte alternatif. Sur un autre site, importer le WebP et sélectionner l’image dans le bloc. La provenance du visuel reste à renseigner si une banque d’images a été utilisée.
 
-## Phase 3 · Choix de personnalisation
+## 11. Phase 3 · Choix de personnalisation
 
 - **Styles globaux.** Dans `theme.json`, les réglages partagés définissent la palette, les polices et les espacements. Les styles des titres, boutons et liens s’appliquent aux nouvelles pages et se règlent au même endroit dans **Éditeur › Styles**.
 - **CSS des composants.** Les feuilles de `assets/css/components/` gèrent le survol des cartes, le focus visible, la barre mobile fixe, le motif de feuilles et les accordéons. Elles réutilisent les variables du thème pour les valeurs graphiques.
@@ -157,7 +157,7 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
 - **Quoi.** La zone de contact de l’accueil reprend le motif de feuilles de l’introduction : feuilles vertes sur fond blanc, formulaire dans une carte blanche.
 - **Comment.** Dans `functions.php`, la fonction `eco_zone_contact_motif` (filtre `render_block_core/group`) ajoute à l’affichage le motif existant (`eco_render_motif`) et la classe `eco-motif` au groupe qui porte la classe `eco-zone-contact`. Elle retire aussi le fond blanc de la section `eco-contact` intérieure pour laisser voir le motif. Le style de la carte du formulaire se trouve à la fin de `assets/css/components/accueil.css`.
 - **Pourquoi.** Relier visuellement la fin de la page à l’introduction, sans dupliquer le motif dans le contenu.
-- Le contenu Gutenberg et la composition Contact ne sont pas modifiés : le motif est ajouté au rendu de la page. Toute zone de contact qui garde la classe `eco-zone-contact` reçoit le motif.
+- Le contenu Gutenberg et la composition Contact ne sont pas modifiés : le motif est ajouté au rendu de la page. Les zones de contact portant la classe `eco-zone-contact` reçoivent le motif, sauf celles de Mon impact et de Mon bilan, qui gardent un fond blanc uni.
 
 ### Branche décorative animée
 
@@ -165,7 +165,7 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
 - **Comment.**
   - `assets/js/branche.js` crée un SVG décoratif dans la section `eco-accueil-a-propos`. Le tracé est calculé à partir de la position réelle de la photo (`eco-accueil-potager`) et des six cartes (`eco-accueil-carte`) : il s’adapte à la largeur de l’écran et aux contenus modifiés dans Gutenberg. Les points de passage sont réunis dans la liste `points`, reliée par une courbe lisse.
   - La feuille reprend le dessin de l’icône `feuille` du thème.
-  - `functions.php` charge le script sur l’accueil seulement (`eco_enqueue_branche_script`).
+  - `functions.php` charge le script sur l’accueil, l’inscription et la connexion (`eco_enqueue_branche_script`).
   - Le style se trouve dans `assets/css/components/accueil.css`. Les valeurs graphiques sont déclarées dans `theme.json` sous `settings.custom.branche` : `epaisseur`, `contour-feuille`, `echelle-feuille-depart`, `duree-trace` et `duree-feuille`. La couleur utilise la variable `fond`.
 - **Pourquoi.** Rendre la page plus vivante et guider le regard vers les cartes, sans ajouter de contenu.
 - **Accessibilité et responsive.** Le SVG est décoratif (`aria-hidden`), ne capte pas les clics et passe derrière les contenus. Avec la préférence « réduire les animations », la branche s’affiche sans animation. Sous 48rem (mobile), elle est masquée. Si la photo ou une des six cartes est retirée, la branche ne s’affiche pas.
@@ -228,5 +228,66 @@ La génération de défis par IA reste une possibilité à discuter. Pour prépa
   - Le résultat est affiché par le shortcode `[eco_bilan]`, inséré dans la composition `patterns/eco-bilan.php` (*Éco-citoyen — Mon bilan*). Le titre, l’introduction, « À toi de choisir la suite » et les cartes restent modifiables dans Gutenberg.
   - Accès : sans compte du site, `/bilan/` renvoie vers l’inscription ; sans questionnaire rempli, vers Mon impact.
   - Styles : `assets/css/components/bilan.css`. Nouvelles valeurs dans `theme.json` sous `settings.custom.bilan` : `taille-anneau`, `epaisseur-anneau` et `largeur-bouton`. L’anneau est un SVG dont le cercle vert utilise `pathLength="100"` : sa longueur visible correspond directement au score.
-- **Accessibilité.** Le score est écrit en toutes lettres à côté de l’anneau (décoratif, `aria-hidden`) ; l’échelle est une liste dont le niveau atteint porte `aria-current`. Les réponses forment une liste de définitions.
+- **Accessibilité.** Le score est écrit en chiffres à côté de l’anneau (décoratif, `aria-hidden`) ; l’échelle est une liste dont le niveau atteint porte `aria-current`. Les réponses forment une liste de définitions.
 - **Pages nécessaires.** La page « Mon bilan » (slug `bilan`, constante `ECO_PAGE_BILAN`) utilise le modèle *Accueil Éco-citoyen — sans titre automatique* et la composition *Éco-citoyen — Mon bilan*.
+
+## Suivi des modifications et vérifications · 12 décembre 2026
+
+### Menu et questionnaire Mon impact
+
+- Le menu de l’en-tête utilise désormais « Accueil », « Mon impact », « Mes conseils », « Mes défis » et « Mes progrès ». Les adresses des rubriques et les classes utilisées pour leurs icônes sont conservées dans `parts/header.html`.
+- Le questionnaire comporte trois questions : moyen de transport pour les trajets courts, nombre de jours en voiture par semaine et nombre de repas avec de la viande par semaine.
+- La troisième question est « Combien de repas avec de la viande manges-tu par semaine ? ». Les choix sont « 0 à 1 repas », « 2 à 4 repas » et « 5 repas ou plus » ; le pictogramme est `assets/img/impact/assiette.svg`.
+- `patterns/eco-questionnaire.php` fournit les questions et les conseils. `assets/js/impact.js` calcule la progression à partir du nombre de questions : 33 %, 67 %, puis 100 %. La deuxième question mène à la troisième ; seule la dernière propose « Voir mon bilan ».
+- L’encadré du questionnaire reçoit une ombre comme les autres surfaces, sans bordure. Le contact de Mon impact conserve un fond blanc uni, sans motif de feuilles.
+
+### Compositions du thème et contenu enregistré dans WordPress
+
+Une composition insérée comme des blocs ordinaires est copiée dans le contenu de la page, en base de données. Modifier le fichier PHP de la composition ne met pas automatiquement cette copie à jour. C’était la cause du questionnaire resté à deux questions et de l’ancienne couleur de la page Connexion.
+
+- **Mon impact, en local :** seul l’ancien bloc HTML du questionnaire a été remplacé par `<!-- wp:pattern {"slug":"eco-citoyen/questionnaire"} /-->`. Cette référence reprend la composition du thème au rendu ; les autres sections de la page ont été conservées. Pour modifier directement ses questions dans Gutenberg, il faudrait remplacer cette référence par des blocs indépendants.
+- **Connexion, en local :** la composition corrigée a été réinsérée dans la page. Son encadré principal reste une copie de blocs ; ses sections référencées par `wp:pattern` continuent à lire les compositions du thème. Les six cartes « Pourquoi agir à Bruxelles ? » ont un fond blanc ; la zone « Nous contacter » a un fond blanc avec les feuilles vertes, comme prévu pour Inscription.
+- **Sauvegardes :** le contenu antérieur des pages modifiées a été sauvegardé avant remplacement.
+- **Déploiement :** Git transporte les fichiers du thème, pas les pages ni les réglages enregistrés dans la base WordPress. Sur le serveur de destination, installer les compositions et choisir les modèles ; remplacer les anciennes copies si nécessaire. Pour Mon impact, conserver les autres sections et remplacer uniquement le questionnaire.
+
+### Pages installées dans WordPress local
+
+| Page | Slug | Modèle | Contenu installé |
+| --- | --- | --- | --- |
+| Connexion | `connexion` | `eco-accueil` — Accueil Éco-citoyen, sans titre automatique | Composition « Éco-citoyen — Connexion », avec `[eco_connexion]` et les sections partagées |
+| Mon bilan | `bilan` | `eco-accueil` — Accueil Éco-citoyen, sans titre automatique | Composition « Éco-citoyen — Mon bilan », avec `[eco_bilan]`, les explications du calcul et le contact |
+
+Les détails du formulaire de connexion et du barème du bilan sont décrits dans les sections Sprint Week correspondantes. L’installation des pages est faite ; elle ne suffit pas à valider tout le parcours connecté.
+
+### Vérifications réalisées
+
+| Élément | Vérification | Résultat observé |
+| --- | --- | --- |
+| Fichiers du thème | Syntaxe PHP, JavaScript et JSON des fichiers modifiés ; SVG de l’assiette ; contrôle des différences Git | Contrôles réussis avant les commits concernés |
+| Questionnaire | Rendu WordPress après remplacement du bloc HTML | Trois questions et les trois propositions sur la viande présentes |
+| Connexion | Affichage local de la composition et envoi du formulaire vide | Page affichée ; messages pour l’adresse e-mail et le mot de passe manquants |
+| Connexion | Envoi d’identifiants invalides | Message général « L’adresse e-mail ou le mot de passe est incorrect. » |
+| Couleurs de Connexion | Lecture des styles calculés et contrôle visuel du contact | Six cartes blanches ; contact blanc avec motif de feuilles |
+| Calcul de Mon bilan | Les 27 combinaisons possibles des trois questions | Moyennes arrondies et messages conformes au barème ; listes de points forts et à explorer non vides |
+| Accès à Mon bilan | Ouverture de `/bilan/` sans connexion | Redirection vers l’inscription |
+
+### Vérifications restant à faire
+
+- Avec un compte du site, vérifier une connexion réussie et la redirection vers le questionnaire. Vérifier séparément la destination d’un compte d’équipe vers l’administration et le comportement de « Rester connecté·e ».
+- Terminer le questionnaire dans le navigateur, contrôler l’arrivée sur Mon bilan, le score, les trois réponses et les textes affichés pour plusieurs combinaisons.
+- Vérifier que les réponses et le score sont enregistrés dans le bon compte, puis retrouvés après une nouvelle connexion ; vérifier qu’un compte sans réponses est renvoyé vers Mon impact.
+- Contrôler le rendu de Mon bilan sur mobile et ordinateur, le clavier et les lecteurs d’écran. Le contrôle du calcul ne constitue pas un contrôle visuel de cette page.
+- Vérifier la réinitialisation du mot de passe et les e-mails sur le serveur de destination. Le lien utilise actuellement la page WordPress, qui n’a pas l’habillage du site.
+
+### État des pull requests au 12 décembre 2026
+
+Les quatre pull requests ci-dessous sont ouvertes et non fusionnées au moment de cette mise à jour. Leur publication ne vaut ni approbation par le binôme ni validation complète du parcours.
+
+| Pull request | Objet | Suite prévue |
+| --- | --- | --- |
+| [#21](https://github.com/Adam-Boussakour/eco-citoyen/pull/21) | Restauration des contributions documentaires : rôles, section Atelier DFEF, arborescence et titres numérotés | Relecture de la documentation ; conserver ces corrections lors des fusions suivantes |
+| [#22](https://github.com/Adam-Boussakour/eco-citoyen/pull/22) | Menu, troisième question et ajustements d’affichage | Première des trois PR fonctionnelles à relire puis fusionner |
+| [#23](https://github.com/Adam-Boussakour/eco-citoyen/pull/23) | Connexion et harmonisation des couleurs | Après #22 |
+| [#24](https://github.com/Adam-Boussakour/eco-citoyen/pull/24) | Mon bilan et enregistrement des réponses | Après #23 |
+
+Les branches fonctionnelles partagent un historique : l’ordre prévu est #22 → #23 → #24, avec « Create a merge commit » pour conserver les liens entre les commits. L’autre membre relit et approuve avant la fusion, conformément aux conventions du README. Cette mise à jour documentaire ne fusionne aucune PR.
