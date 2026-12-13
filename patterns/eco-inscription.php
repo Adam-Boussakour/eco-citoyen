@@ -32,7 +32,7 @@
 <!-- wp:group {"className":"eco-inscription-avantages","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-inscription-avantages">
 <!-- wp:image {"className":"eco-inscription-photo","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full eco-inscription-photo"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/compte/inscription-parc.webp' ); ?>" alt="Une jeune femme souriante utilise son téléphone sur un banc, dans un parc de Bruxelles."/></figure>
+<figure class="wp-block-image size-full eco-inscription-photo"><img src="<?php echo esc_url( ( wp_get_attachment_url( 36 ) ?: get_stylesheet_directory_uri() . '/assets/img/compte/inscription-parc.webp' ) ); ?>" alt="Une jeune femme souriante utilise son téléphone sur un banc, dans un parc de Bruxelles."/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"eco-avantages-titre"} -->

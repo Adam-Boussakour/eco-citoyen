@@ -46,7 +46,7 @@
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/accueil-velo.webp' ); ?>" alt="Deux cyclistes et un tram partagent une rue arborée de Bruxelles."/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( ( wp_get_attachment_url( 34 ) ?: get_stylesheet_directory_uri() . '/assets/img/accueil-velo.webp' ) ); ?>" alt="Deux cyclistes et un tram partagent une rue arborée de Bruxelles."/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

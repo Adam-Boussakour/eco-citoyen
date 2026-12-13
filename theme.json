@@ -264,6 +264,10 @@
         "taille-icone": "1.25rem",
         "taille-case": "1.25rem"
       },
+      "defis": {
+        "ratio-photo": "2 / 1",
+        "ratio-carte": "2.2 / 1"
+      },
       "bilan": {
         "taille-anneau": "13.5rem",
         "epaisseur-anneau": "10px",

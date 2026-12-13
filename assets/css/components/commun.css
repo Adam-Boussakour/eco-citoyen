@@ -39,3 +39,22 @@
     padding: var(--wp--preset--spacing--md);
   }
 }
+
+/* Bouton secondaire (contour) hors bloc Bouton : formulaires de compte, Coach (« Afficher mes conseils »).
+   Même hauteur que le bouton plein : la bordure est retirée du padding. */
+.wp-block-button.is-style-outline:not(.eco-compte) > .wp-block-button__link,
+.wp-element-button.eco-bouton-contour {
+  box-sizing: border-box;
+  padding: calc(var(--wp--preset--spacing--sm) - var(--wp--custom--bordure--fine)) calc(var(--wp--preset--spacing--md) - var(--wp--custom--bordure--fine));
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--texte);
+  background-color: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
+  font-size: var(--wp--preset--font-size--normale);
+}
+
+.wp-block-button.is-style-outline:not(.eco-compte) > .wp-block-button__link:hover,
+.wp-element-button.eco-bouton-contour:hover {
+  background-color: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--texte);
+}
+
