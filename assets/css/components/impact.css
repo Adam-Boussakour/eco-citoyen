@@ -454,3 +454,28 @@ a.eco-quiz-retour img { display:block; width:var(--wp--custom--structure--taille
     color: var(--wp--preset--color--texte-discret);
   }
 }
+
+/* Pages d'information (Données personnelles, Comment fonctionne notre Coach, Mentions légales et crédits) :
+   même carte que les pages Défis, intertitres plus petits que le titre et listes resserrées. */
+.eco-page-info .eco-defis-encadre > h2 {
+  font-size: var(--wp--preset--font-size--moyenne);
+  line-height: 1.4;
+  margin-block-start: var(--wp--preset--spacing--sm);
+}
+/* Le texte reste collé à son intertitre : l'écart de la carte (lg) est réduit à sm. */
+.eco-page-info .eco-defis-encadre > h2 + * {
+  margin-block-start: calc(var(--wp--preset--spacing--sm) - var(--wp--preset--spacing--lg));
+}
+.eco-page-info .eco-defis-encadre > :is(p, ul, ol) {
+  max-width: 70ch;
+}
+.eco-page-info .eco-defis-encadre > :is(ul, ol) {
+  margin-block-end: 0;
+  padding-inline-start: var(--wp--preset--spacing--lg);
+}
+.eco-page-info .eco-defis-encadre > :is(ul, ol):not(h2 + *) {
+  margin-block-start: 0;
+}
+.eco-page-info .eco-defis-encadre li + li {
+  margin-block-start: var(--wp--preset--spacing--xs);
+}
