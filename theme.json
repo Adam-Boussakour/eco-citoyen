@@ -262,16 +262,32 @@
       "compte": {
         "taille-pastille": "2.5rem",
         "taille-icone": "1.25rem",
-        "taille-case": "1.25rem"
+        "taille-case": "1.25rem",
+        "largeur-bouton": "17.5rem"
       },
       "defis": {
         "ratio-photo": "2 / 1",
-        "ratio-carte": "2.2 / 1"
+        "ratio-carte": "2.2 / 1",
+        "hauteur-photo-suivi": "10rem"
       },
       "bilan": {
         "taille-anneau": "13.5rem",
         "epaisseur-anneau": "10px",
         "largeur-bouton": "15rem"
+      },
+      "coach": {
+        "taille-picto": "3.125rem",
+        "taille-picto-petit": "2.75rem"
+      },
+      "coche": {
+        "largeur": "0.6875rem",
+        "hauteur": "0.375rem",
+        "grande-largeur": "0.9375rem",
+        "grande-hauteur": "0.5rem"
+      },
+      "progres": {
+        "miniature-largeur": "4.5rem",
+        "miniature-hauteur": "3.25rem"
       }
     },
     "layout": {

@@ -1,0 +1,384 @@
+/* Page Compte : identité, raccourcis, formulaire de profil.
+   Valeurs : variables du design system (theme.json). */
+
+.eco-compte-prive {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+}
+
+.eco-compte-prive>* {
+  margin: 0 !important;
+}
+
+.eco-compte-prive h2,
+.eco-compte-formulaire h2 {
+  font-size: var(--wp--preset--font-size--moyenne);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.eco-compte-profil-chiffres {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  gap: 0;
+}
+
+.eco-compte-profil-chiffres>* {
+  margin: 0 !important;
+  min-width: 0;
+}
+
+.eco-compte-identite {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--md);
+  padding-inline-end: var(--wp--preset--spacing--lg);
+}
+
+.eco-compte-identite>div {
+  min-width: 0;
+  display: grid;
+  gap: var(--wp--preset--spacing--xs);
+}
+
+.eco-compte-identite h2 {
+  overflow-wrap: anywhere;
+}
+
+.eco-compte-avatar {
+  width: var(--wp--preset--spacing--3-xl);
+  height: var(--wp--preset--spacing--3-xl);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--surface);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: var(--wp--preset--font-size--logotype);
+}
+
+.eco-compte-identite .eco-defi-badge {
+  justify-self: start;
+  white-space: normal;
+}
+
+.eco-compte-statistiques {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border-inline-start: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+  padding-inline-start: var(--wp--preset--spacing--md);
+  gap: 0;
+}
+
+.eco-compte-statistiques>.eco-progres-stat {
+  margin: 0 !important;
+  min-width: 0;
+}
+
+.eco-compte-statistiques .eco-progres-chiffre {
+  display: block;
+  font-weight: 700;
+}
+
+.eco-compte-info-ligne,
+.eco-compte-raccourci {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--sm);
+  min-height: var(--wp--custom--carte--taille-icone);
+  padding-block: var(--wp--preset--spacing--sm);
+  margin: 0 !important;
+}
+
+.eco-compte-info-ligne+.eco-compte-info-ligne,
+.eco-compte-raccourci+.eco-compte-raccourci {
+  border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+}
+
+.eco-compte-info-ligne>*,
+.eco-compte-raccourci>* {
+  margin: 0 !important;
+}
+
+.eco-compte-info-ligne>p {
+  flex-shrink: 0;
+}
+
+.eco-compte-valeur {
+  text-align: end;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.eco-compte-raccourci-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--wp--custom--carte--taille-repere);
+  padding-inline-start: calc(var(--wp--custom--carte--taille-repere) + var(--wp--preset--spacing--md));
+  font-weight: 700;
+}
+
+.eco-compte-raccourci-label:before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--wp--custom--carte--taille-repere);
+  height: var(--wp--custom--carte--taille-repere);
+  border-radius: 50%;
+  background: var(--wp--preset--color--principale);
+}
+
+.eco-compte-raccourci-label:after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--wp--preset--spacing--sm);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--wp--custom--compte--taille-icone);
+  height: var(--wp--custom--compte--taille-icone);
+  background: var(--wp--preset--color--surface);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.eco-compte-raccourci--impact:after {
+  mask-image: var(--wp--custom--icones--impact);
+}
+
+.eco-compte-raccourci--defis:after {
+  mask-image: var(--wp--custom--icones--defis);
+}
+
+.eco-compte-raccourci--progres:after {
+  mask-image: var(--wp--custom--icones--progres);
+}
+
+.eco-compte-raccourci .wp-block-buttons {
+  flex-shrink: 0;
+}
+
+.eco-compte-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--md);
+  flex-wrap: wrap;
+}
+
+.eco-compte-bas>* {
+  margin: 0 !important;
+}
+
+.eco-compte-rappel {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-compte-rappel:before {
+  content: "";
+  width: var(--wp--custom--structure--taille-icone);
+  height: var(--wp--custom--structure--taille-icone);
+  flex: 0 0 var(--wp--custom--structure--taille-icone);
+  background: var(--wp--preset--color--principale);
+  mask: var(--wp--custom--icones--feuille) center/contain no-repeat;
+}
+
+.eco-compte-deconnexion,
+.eco-compte-bas button {
+  margin: 0;
+}
+
+.eco-compte-bas .wp-element-button,
+.eco-compte-form-actions .wp-element-button {
+  min-width: var(--wp--custom--compte--largeur-bouton);
+  text-align: center;
+  min-height: var(--wp--preset--spacing--xxl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eco-compte-deconnexion button {
+  cursor: pointer;
+}
+
+.eco-compte-formulaire {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+  margin: 0;
+}
+
+.eco-compte-formulaire .eco-progres-colonne {
+  gap: var(--wp--preset--spacing--md);
+}
+
+.eco-compte-formulaire .eco-champ {
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+  margin: 0;
+  min-width: 0;
+}
+
+.eco-compte-formulaire label {
+  font-weight: 700;
+}
+
+.eco-compte-formulaire input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--wp--preset--spacing--xxl);
+  padding: var(--wp--preset--spacing--sm);
+  border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--texte);
+  border-radius: var(--wp--custom--rayon--sm);
+  background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
+  font: inherit;
+}
+
+.eco-compte-formulaire input:focus-visible {
+  outline: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+.eco-compte-formulaire small {
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-compte-noms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--wp--preset--spacing--md);
+}
+
+.eco-compte-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-compte-erreur {
+  color: var(--wp--preset--color--erreur);
+  font-weight: 600;
+}
+
+.eco-compte-bas .wp-element-button:disabled,
+.eco-compte-form-actions .wp-element-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.eco-compte-prive .eco-defis-separateur {
+  width: 100%;
+  max-width: none;
+}
+
+@media (width < 64rem) {
+  .eco-compte-profil-chiffres {
+    grid-template-columns: 1fr;
+    gap: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-compte-identite {
+    padding: 0;
+  }
+
+  .eco-compte-statistiques {
+    border-inline: 0;
+    border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+    padding-inline-start: 0;
+    padding-top: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-compte-statistiques .eco-progres-stat:nth-child(n) {
+    border-top: 0;
+    padding-top: 0;
+    border-inline-start: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+  }
+
+  .eco-compte-statistiques .eco-progres-stat:first-child {
+    border-inline-start: 0;
+  }
+
+  .eco-compte-statistiques .eco-progres-chiffre {
+    font-size: var(--wp--preset--font-size--moyenne);
+  }
+
+  /* Sur mobile, la valeur passe sous son libellé : alignée à gauche. */
+  .eco-compte-valeur {
+    text-align: start;
+  }
+
+  .eco-compte-bas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .eco-compte-bas .wp-element-button,
+  .eco-compte-form-actions .wp-element-button {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .eco-compte-form-actions {
+    flex-direction: column;
+  }
+
+  .eco-compte-noms {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-compte-info-ligne>p {
+    flex-shrink: 1;
+  }
+
+  .eco-compte-statistiques>.eco-progres-stat {
+    padding-inline: var(--wp--preset--spacing--xs);
+  }
+}
+
+.eco-compte-prive .eco-progres-colonnes>.eco-progres-colonne,
+.eco-compte-formulaire .eco-progres-colonnes>.eco-progres-colonne {
+  margin-block: 0 !important;
+}
+
+.entry-content>.eco-zone-contact {
+  width: 100%;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+.eco-compte-prive .eco-compte-bas .wp-element-button,
+.eco-compte-formulaire .eco-compte-form-actions .wp-element-button {
+  box-sizing: border-box;
+  padding-block: var(--wp--preset--spacing--sm);
+  min-height: var(--wp--preset--spacing--xxl);
+}
+
+.eco-compte-raccourci {
+  min-height: var(--wp--preset--spacing--3-xl);
+}
+
+.eco-compte-info-ligne {
+  min-height: var(--wp--custom--carte--taille-icone);
+}
+
+.eco-compte-prive .eco-progres-colonne .eco-progres-sous-entete>.wp-block-buttons {
+  margin: 0 !important;
+}
+
+.eco-compte-prive .eco-defi-reussi {
+  color: var(--wp--preset--color--principale);
+  background: var(--wp--preset--color--fond);
+  padding: var(--wp--preset--spacing--sm);
+  border-radius: var(--wp--custom--rayon--sm);
+}

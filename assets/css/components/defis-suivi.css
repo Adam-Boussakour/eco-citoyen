@@ -1,0 +1,31 @@
+/* Démarrage d'un défi et état vide : pages Défis, Détail du défi et Défis en cours.
+   Valeurs : variables du design system (theme.json). */
+
+.eco-defi-demarrage {
+  margin: 0;
+}
+
+.eco-defi-demarrage button {
+  cursor: pointer;
+  width: 100%;
+}
+
+.eco-defis-suivi {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+}
+
+.eco-defis-vide {
+  display: grid;
+  justify-items: start;
+  gap: var(--wp--preset--spacing--sm);
+  padding-block: var(--wp--preset--spacing--lg);
+}
+
+.eco-defis-vide>* {
+  margin: 0;
+}
+
+.eco-defi-en-cours .eco-defi-photo-cadre {
+  min-height: 0;
+}

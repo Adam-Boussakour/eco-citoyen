@@ -1,0 +1,276 @@
+/* Coach : présentation des conseils (proposition principale, autres pistes, transparence de l'IA).
+   Valeurs : variables du design system (theme.json). */
+
+#eco-coach-parcours .eco-coach-conseils-entete {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto;
+  align-items: start;
+  gap: var(--wp--preset--spacing--md);
+  padding-bottom: var(--wp--preset--spacing--lg);
+  border-bottom: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+}
+
+#eco-coach-parcours .eco-coach-conseils-entete h1 {
+  font-size: var(--wp--preset--font-size--grande);
+  margin: 0 0 var(--wp--preset--spacing--sm);
+  line-height: 1.2;
+}
+
+#eco-coach-parcours .eco-coach-conseils-entete p {
+  margin: 0;
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--normale);
+}
+
+#eco-coach-parcours .eco-coach-score-puce {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--rayon--full);
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  font-size: var(--wp--preset--font-size--petite);
+  margin-top: var(--wp--preset--spacing--xs);
+}
+
+#eco-coach-parcours [data-coach-ia] .ecologis {
+  margin: 0;
+  max-width: none;
+}
+
+#eco-coach-parcours [data-coach-ia] .ecologis__resultat {
+  margin-top: var(--wp--preset--spacing--lg);
+}
+
+#eco-coach-parcours .eco-coach-conseils-grille {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: start;
+  gap: var(--wp--preset--spacing--xl);
+}
+
+#eco-coach-parcours .eco-coach-conseils-grille .ecologis__carte {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-width: 0;
+}
+
+#eco-coach-parcours .eco-coach-conseil-principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--md);
+}
+
+#eco-coach-parcours .eco-coach-recommande {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--xs);
+  color: var(--wp--preset--color--surface);
+  background: var(--wp--preset--color--principale);
+  padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--md);
+  border-radius: var(--wp--custom--rayon--full);
+  font-size: var(--wp--preset--font-size--petite);
+  font-weight: 600;
+}
+
+#eco-coach-parcours .eco-coach-conseil-titre {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--md);
+}
+
+#eco-coach-parcours .eco-coach-conseil-titre h4 {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--introduction);
+  line-height: 1.35;
+}
+
+#eco-coach-parcours .eco-coach-conseil-picto {
+  background: var(--wp--preset--color--fond);
+  border-radius: 50%;
+  width: var(--wp--custom--coach--taille-picto);
+  height: var(--wp--custom--coach--taille-picto);
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--wp--custom--coach--taille-picto);
+}
+
+#eco-coach-parcours .eco-coach-conseil-picto img {
+  width: var(--wp--custom--structure--taille-icone);
+  height: var(--wp--custom--structure--taille-icone);
+}
+
+#eco-coach-parcours .eco-coach-conseils-grille p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+#eco-coach-parcours .eco-coach-conseil-principal .ecologis__pour-vous {
+  padding: var(--wp--preset--spacing--md) var(--wp--preset--spacing--md);
+  border: 0;
+  border-radius: var(--wp--custom--rayon--sm);
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale-survol);
+  font-size: var(--wp--preset--font-size--normale);
+}
+
+#eco-coach-parcours .eco-coach-conseil-principal .ecologis__pour-vous strong {
+  display: block;
+  margin-bottom: var(--wp--preset--spacing--xs);
+}
+
+#eco-coach-parcours .eco-coach-conseil-principal .ecologis__precaution {
+  font-size: var(--wp--preset--font-size--surtitre);
+  color: var(--wp--preset--color--texte-discret);
+}
+
+#eco-coach-parcours .eco-coach-defis-lien {
+  align-self: flex-start;
+  display: inline-flex;
+  justify-content: center;
+  min-width: min(100%,var(--wp--custom--bilan--largeur-bouton));
+  text-decoration: none;
+  text-align: center;
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes {
+  border-left: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+  padding-left: var(--wp--preset--spacing--xl);
+  min-width: 0;
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes h3 {
+  margin: 0 0 var(--wp--preset--spacing--sm);
+  font-size: var(--wp--preset--font-size--introduction);
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes .ecologis__carte {
+  padding: var(--wp--preset--spacing--md) 0;
+  border-bottom: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes .ecologis__carte:last-child {
+  border-bottom: 0;
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes .eco-coach-conseil-titre {
+  align-items: flex-start;
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes .eco-coach-conseil-picto {
+  width: var(--wp--custom--coach--taille-picto-petit);
+  height: var(--wp--custom--coach--taille-picto-petit);
+  flex-basis: var(--wp--custom--coach--taille-picto-petit);
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes .eco-coach-conseil-picto img {
+  width: var(--wp--custom--compte--taille-icone);
+  height: var(--wp--custom--compte--taille-icone);
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes .eco-coach-resume {
+  margin-left: calc(var(--wp--custom--coach--taille-picto-petit) + var(--wp--preset--spacing--md));
+  margin-top: var(--wp--preset--spacing--xs);
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--normale);
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes .eco-coach-pourquoi {
+  margin: var(--wp--preset--spacing--sm) 0 0 calc(var(--wp--custom--coach--taille-picto-petit) + var(--wp--preset--spacing--md));
+  font-size: var(--wp--preset--font-size--surtitre);
+  color: var(--wp--preset--color--principale);
+}
+
+#eco-coach-parcours .eco-coach-pourquoi summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#eco-coach-parcours .eco-coach-pourquoi .ecologis__pour-vous {
+  margin-top: var(--wp--preset--spacing--sm);
+  border: 0;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border-radius: var(--wp--custom--rayon--sm);
+  background: var(--wp--preset--color--fond);
+}
+
+#eco-coach-parcours .eco-coach-autres-pistes .ecologis__precaution {
+  margin: var(--wp--preset--spacing--sm) 0 0 calc(var(--wp--custom--coach--taille-picto-petit) + var(--wp--preset--spacing--md));
+  font-size: var(--wp--preset--font-size--petite);
+  color: var(--wp--preset--color--texte-discret);
+}
+
+#eco-coach-parcours .eco-coach-transparence {
+  border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+  margin-top: var(--wp--preset--spacing--lg);
+  padding-top: var(--wp--preset--spacing--md);
+  font-size: var(--wp--preset--font-size--surtitre);
+  color: var(--wp--preset--color--texte-discret);
+}
+
+#eco-coach-parcours .eco-coach-transparence p {
+  margin: var(--wp--preset--spacing--xs) 0;
+}
+
+#eco-coach-parcours .eco-coach-transparence .ecologis__encouragement {
+  font-style: normal;
+}
+
+#eco-coach-parcours .eco-coach-demo {
+  margin: var(--wp--preset--spacing--md) 0 0;
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--surtitre);
+}
+
+#eco-coach-parcours .eco-coach-demo summary {
+  cursor: pointer;
+}
+
+#eco-coach-parcours .eco-coach-demo .ecologis__bascule {
+  margin: var(--wp--preset--spacing--sm) 0 0;
+}
+
+#eco-coach-parcours [data-coach-ia] .eco-coach-actions {
+  justify-content: flex-end;
+  margin-top: var(--wp--preset--spacing--md);
+}
+
+@media (width < 64rem) {
+  #eco-coach-parcours .eco-coach-conseils-entete {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: var(--wp--preset--spacing--md);
+  }
+
+  #eco-coach-parcours .eco-coach-score-puce {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    margin: 0;
+    white-space: normal;
+  }
+
+  #eco-coach-parcours .eco-coach-retour-icone {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #eco-coach-parcours .eco-coach-conseils-grille {
+    grid-template-columns: 1fr;
+    gap: var(--wp--preset--spacing--lg);
+  }
+
+  #eco-coach-parcours .eco-coach-autres-pistes {
+    border-left: 0;
+    border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+    padding: var(--wp--preset--spacing--lg) 0 0;
+  }
+
+  #eco-coach-parcours .eco-coach-defis-lien {
+    align-self: stretch;
+  }
+}

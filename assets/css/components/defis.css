@@ -1,0 +1,96 @@
+/* Composants partagés des pages Défis, Détail du défi, Défis en cours, Progrès, Historique et Compte.
+   Valeurs : variables du design system (theme.json). */
+
+.eco-defis-lien-simple .wp-block-button__link {
+  background: transparent;
+  color: var(--wp--preset--color--principale);
+  padding: 0;
+  border: 0;
+  text-align: start;
+}
+
+.eco-defis-lien-simple .wp-block-button__link:hover {
+  text-decoration: underline;
+}
+
+.eco-detail-defi .eco-defi-photo-cadre {
+  min-height: 0;
+}
+
+.eco-detail-defi .eco-defi-details .wp-block-buttons {
+  align-self: start;
+}
+
+.eco-defi-actions .wp-block-buttons .wp-block-button,
+.eco-defi-actions .wp-block-buttons .wp-block-button__link {
+  width: 100%;
+}
+
+.eco-defi-details .eco-defi-detail-ouverture>summary {
+  display: block;
+  list-style: none;
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
+  border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--texte);
+  border-radius: var(--wp--custom--rayon--sm);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-defi-details .eco-defi-detail-ouverture>summary::-webkit-details-marker {
+  display: none;
+}
+
+.eco-defi-details .eco-defi-detail-ouverture>summary::marker {
+  content: "";
+}
+
+.eco-card .eco-defi-badge {
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-defis-grille>.eco-card {
+  padding: var(--wp--preset--spacing--lg);
+}
+
+.eco-defis-grille>.eco-card+.eco-card {
+  border: 0;
+}
+
+.eco-defi-vedette .eco-defi-photo-cadre {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.eco-defi-vedette .eco-defi-details {
+  min-width: 0;
+}
+
+.eco-defis-encadre.is-layout-flow>*,
+.eco-defi-vedette.is-layout-flow>*,
+.eco-defi-details.is-layout-flow>*,
+.eco-defis-grille.is-layout-flow>*,
+.eco-defi-carte.is-layout-flow>*,
+.eco-defi-badges.is-layout-flow>*,
+.eco-defi-actions.is-layout-flow>*,
+.eco-defis-entete.is-layout-flow>* {
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+@media (width < 48rem) {
+  .eco-defi-vedette .eco-defi-photo-cadre {
+    aspect-ratio: var(--wp--custom--defis--ratio-photo);
+  }
+}
+
+.eco-defis-encadre .wp-block-separator {
+  width: 100%;
+  max-width: none;
+}
+
+.eco-defis-encadre .wp-block-buttons {
+  margin: 0;
+}
