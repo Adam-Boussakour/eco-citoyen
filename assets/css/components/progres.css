@@ -1,6 +1,48 @@
 /* Espace membre : statistiques, réussites et historique (Progrès, Historique des défis, Compte).
    Valeurs : variables du design system (theme.json). */
 
+/* Historique des défis sur mobile et ajustements de Progrès : règles déplacées depuis impact.css. */
+
+@media (width < 48rem) {
+  .eco-progres-ligne-titre {
+    overflow-wrap: anywhere;
+  }
+
+  .eco-progres-table-wrap .eco-progres-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .eco-progres-table-wrap .eco-progres-table,
+  .eco-progres-table-wrap .eco-progres-table tbody,
+  .eco-progres-table-wrap .eco-progres-table tr,
+  .eco-progres-table-wrap .eco-progres-table th,
+  .eco-progres-table-wrap .eco-progres-table td {
+    display: block;
+  }
+
+  .eco-progres-table-wrap .eco-progres-table tr {
+    padding-block: var(--wp--preset--spacing--sm);
+    border-block-end: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+  }
+
+  .eco-progres-table-wrap .eco-progres-table :is(th, td) {
+    padding: var(--wp--preset--spacing--xs) 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .eco-progres-table-wrap .eco-progres-table td[data-label]::before {
+    content: attr(data-label) " : ";
+    color: var(--wp--preset--color--texte-discret);
+  }
+}
+
+/* Règles propres à ce fichier. */
+
 .entry-content>.eco-defis.alignfull {
   width: 100%;
   max-width: 100% !important;
