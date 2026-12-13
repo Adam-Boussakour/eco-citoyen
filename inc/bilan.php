@@ -191,23 +191,6 @@ function eco_enregistrer_questionnaire() {
 }
 
 /**
- * Jeton de sécurité et adresse d'envoi transmis au script du questionnaire.
- */
-function eco_bilan_donnees_questionnaire() {
-	if ( is_page( ECO_PAGE_QUESTIONNAIRE ) ) {
-		wp_localize_script(
-			'eco-impact',
-			'ecoQuiz',
-			array(
-				'nonce' => wp_create_nonce( 'eco_quiz' ),
-				'url'   => eco_url_page( ECO_PAGE_QUESTIONNAIRE ),
-			)
-		);
-	}
-}
-add_action( 'wp_enqueue_scripts', 'eco_bilan_donnees_questionnaire', 20 );
-
-/**
  * Shortcode [eco_bilan] : score, échelle, réponses, points forts et points à explorer.
  */
 function eco_render_bilan() {

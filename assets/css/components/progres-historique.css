@@ -3,7 +3,7 @@
 
 .eco-progres-statistiques>.eco-progres-stat,
 .eco-progres-colonnes>.eco-progres-colonne {
-  margin-block: 0 !important;
+  margin-block: 0;
 }
 
 .eco-progres-chiffre,
@@ -14,7 +14,7 @@
 }
 
 .eco-progres-prive .eco-progres-sous-entete>.wp-block-buttons {
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-progres-prive .eco-progres-stat {

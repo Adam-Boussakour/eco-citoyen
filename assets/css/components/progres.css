@@ -45,8 +45,8 @@
 
 .entry-content>.eco-defis.alignfull {
   width: 100%;
-  max-width: 100% !important;
-  margin-inline: 0 !important;
+  max-width: 100%;
+  margin-inline: 0;
 }
 
 .eco-progres-prive {
@@ -55,7 +55,7 @@
 }
 
 .eco-progres-prive>* {
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-progres-statistiques {
@@ -79,7 +79,7 @@
 }
 
 .eco-progres-stat>* {
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-progres-chiffre {
@@ -112,7 +112,7 @@
 }
 
 .eco-progres-colonne>* {
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-progres-sous-entete {
@@ -124,7 +124,7 @@
 }
 
 .eco-progres-sous-entete>* {
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-progres-prive h2 {

@@ -71,10 +71,8 @@ function eco_enqueue_home_styles() {
     $directory = get_stylesheet_directory();
     $uri = get_stylesheet_directory_uri();
 
-    foreach ( array( 'commun', 'impact' ) as $component ) {
-        $component_path = '/assets/css/components/' . $component . '.css';
-        wp_enqueue_style( 'eco-' . $component, $uri . $component_path, array(), filemtime( $directory . $component_path ) );
-    }
+    $commun_path = '/assets/css/components/commun.css';
+    wp_enqueue_style( 'eco-commun', $uri . $commun_path, array(), filemtime( $directory . $commun_path ) );
 
     wp_enqueue_style(
         'eco-home',
@@ -94,16 +92,6 @@ function eco_render_motif() {
     );
 }
 add_shortcode( 'eco_motif', 'eco_render_motif' );
-
-function eco_enqueue_impact_script() {
-    if ( ! is_page( 'impact' ) ) {
-        return;
-    }
-
-    $path = '/assets/js/impact.js';
-    wp_enqueue_script( 'eco-impact', get_stylesheet_directory_uri() . $path, array(), filemtime( get_stylesheet_directory() . $path ), true );
-}
-add_action( 'wp_enqueue_scripts', 'eco_enqueue_impact_script' );
 
 /**
  * Zone contact : fond blanc + motif de feuilles vertes (comme l'introduction), sauf sur Mon impact et Mon bilan (fond blanc uni).
@@ -413,7 +401,7 @@ function eco_enqueue_parcours_styles() {
     );
     $dossier = get_stylesheet_directory();
     $uri     = get_stylesheet_directory_uri();
-    $avant   = array( 'eco-commun', 'eco-impact' );
+    $avant   = array( 'eco-commun' );
 
     foreach ( $fichiers as $fichier => $pages ) {
         if ( ! is_page( $pages ) ) {
@@ -1139,8 +1127,6 @@ add_action( 'template_redirect', 'eco_redirige_ancien_parcours', 1 );
 
 function eco_retire_ancien_parcours() {
 	remove_action( 'template_redirect', 'eco_controle_bilan', 5 );
-	remove_action( 'wp_enqueue_scripts', 'eco_bilan_donnees_questionnaire', 20 );
-	remove_action( 'wp_enqueue_scripts', 'eco_enqueue_impact_script' );
 	remove_shortcode( 'eco_bilan' );
 }
 add_action( 'init', 'eco_retire_ancien_parcours', 20 );
