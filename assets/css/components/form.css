@@ -1,3 +1,6 @@
+/* Formulaire de contact (Contact Form 7) et champs partagés avec les formulaires du compte. Chargée sur toutes les pages.
+   Valeurs : variables du design system (theme.json). */
+
 .eco-contact {
   padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--lg);
   border-radius: var(--wp--custom--rayon--md);

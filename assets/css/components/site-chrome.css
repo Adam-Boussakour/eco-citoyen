@@ -1,3 +1,6 @@
+/* En-tête, navigation (barre fixe en bas sur mobile) et pied de page du site. Chargée sur toutes les pages.
+   Valeurs : variables du design system (theme.json). */
+
 .eco-entete {
   padding-inline: var(--wp--preset--spacing--lg);
 }
@@ -460,7 +463,7 @@
 @media (width < 48rem) {
   .eco-header-inner .eco-logo {max-width:100%;}
   .eco-header-inner .wp-block-navigation-item {min-width:0;}
-  .eco-header-inner .wp-block-navigation-item__content {overflow-wrap:anywhere; line-height:1.2; min-height:48px;}
+  .eco-header-inner .wp-block-navigation-item__content {overflow-wrap:anywhere; line-height:1.2; min-height:var(--wp--preset--spacing--xxl);}
   .eco-pied .eco-pied-liens {row-gap:var(--wp--preset--spacing--sm);}
 }
 

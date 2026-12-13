@@ -26,23 +26,6 @@
   width: 100%;
 }
 
-.eco-defi-details .eco-defi-detail-ouverture>summary {
-  display: block;
-  list-style: none;
-  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);
-  border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--texte);
-  border-radius: var(--wp--custom--rayon--sm);
-  color: var(--wp--preset--color--texte);
-}
-
-.eco-defi-details .eco-defi-detail-ouverture>summary::-webkit-details-marker {
-  display: none;
-}
-
-.eco-defi-details .eco-defi-detail-ouverture>summary::marker {
-  content: "";
-}
-
 .eco-card .eco-defi-badge {
   font-size: var(--wp--preset--font-size--petite);
 }
