@@ -63,6 +63,10 @@ Cette livraison couvre le socle graphique, la page Accueil et le questionnaire d
 - `assets/css/components/accueil.css` organise les sections de la page Accueil.
 - `assets/css/components/form.css` met en forme les champs du formulaire de contact.
 - `assets/css/components/impact.css` met en page le questionnaire et son panneau d’aide.
+- `assets/css/components/parcours.css` et `coach.css` : mise en page du parcours membre et présentation des conseils du Coach.
+- `assets/css/components/defis.css`, `defis-suivi.css` et `defis-en-cours.css` : pages Défis, Détail du défi et Mes défis en cours.
+- `assets/css/components/progres.css`, `progres-historique.css` et `compte.css` : pages Progrès, Historique des défis et Compte.
+- Ces huit feuilles sont chargées par `eco_enqueue_parcours_styles` (`functions.php`), uniquement sur les pages qui les utilisent.
 - `assets/js/impact.js` gère la progression du quiz, le focus et la redirection vers Mon bilan.
 - `functions.php` : chargement des styles des composants et marquage du lien de navigation actif.
 - `patterns/eco-accueil-introduction.php`, `patterns/eco-accueil-sections.php` et `patterns/eco-etapes.php` fournissent les compositions d’introduction, de présentation et d’étapes.

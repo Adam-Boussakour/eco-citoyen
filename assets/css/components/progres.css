@@ -1,0 +1,353 @@
+/* Espace membre : statistiques, réussites et historique (Progrès, Historique des défis, Compte).
+   Valeurs : variables du design system (theme.json). */
+
+.entry-content>.eco-defis.alignfull {
+  width: 100%;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+.eco-progres-prive {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+}
+
+.eco-progres-prive>* {
+  margin: 0 !important;
+}
+
+.eco-progres-statistiques {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 0;
+}
+
+.eco-progres-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: var(--wp--preset--spacing--sm);
+  padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--sm);
+}
+
+.eco-progres-stat+.eco-progres-stat {
+  border-inline-start: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+}
+
+.eco-progres-stat>* {
+  margin: 0 !important;
+}
+
+.eco-progres-chiffre {
+  font-size: var(--wp--preset--font-size--grande);
+  line-height: 1.2;
+  color: var(--wp--preset--color--principale);
+}
+
+.eco-progres-colonnes {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0;
+}
+
+.eco-progres-colonne {
+  min-width: 0;
+  padding-inline: var(--wp--preset--spacing--lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-progres-colonne:first-child {
+  padding-inline-start: 0;
+}
+
+.eco-progres-colonne:last-child {
+  padding-inline-end: 0;
+  border-inline-start: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+}
+
+.eco-progres-colonne>* {
+  margin: 0 !important;
+}
+
+.eco-progres-sous-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--sm);
+  flex-wrap: wrap;
+}
+
+.eco-progres-sous-entete>* {
+  margin: 0 !important;
+}
+
+.eco-progres-prive h2 {
+  font-size: var(--wp--preset--font-size--moyenne);
+  line-height: 1.4;
+}
+
+.eco-progres-sous-entete .wp-block-button__link {
+  background: none !important;
+  color: var(--wp--preset--color--principale) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  text-align: start;
+  font-weight: 600;
+}
+
+.eco-progres-sous-entete .wp-block-button__link:hover {
+  text-decoration: underline;
+}
+
+.eco-progres-liste,
+.eco-progres-badges {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.eco-progres-ligne {
+  padding-block: var(--wp--preset--spacing--sm);
+}
+
+.eco-progres-ligne+.eco-progres-ligne {
+  border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+}
+
+.eco-progres-defi-lien {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--sm);
+  text-decoration: none;
+  color: inherit;
+}
+
+.eco-progres-defi-lien:hover strong {
+  text-decoration: underline;
+  color: var(--wp--preset--color--principale);
+}
+
+.eco-progres-miniature {
+  width: var(--wp--custom--progres--miniature-largeur);
+  height: var(--wp--custom--progres--miniature-hauteur);
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--wp--custom--rayon--sm);
+}
+
+.eco-progres-ligne-contenu {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-progres-ligne-titre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-progres-ligne-titre span,
+.eco-progres-date {
+  font-size: var(--wp--preset--font-size--petite);
+  white-space: nowrap;
+}
+
+.eco-progres-segments {
+  display: flex;
+  gap: var(--wp--preset--spacing--xs);
+}
+
+.eco-progres-segments span {
+  height: var(--wp--custom--quiz--progression);
+  border-radius: var(--wp--custom--rayon--sm);
+  flex: 1;
+  background: var(--wp--preset--color--fond);
+}
+
+.eco-progres-segments .is-valide {
+  background: var(--wp--preset--color--principale);
+}
+
+.eco-progres-termine {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--sm);
+  align-items: center;
+}
+
+.eco-progres-termine>div {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--sm);
+  flex-wrap: wrap;
+}
+
+.eco-progres-badges {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-progres-reussite {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--wp--preset--spacing--sm);
+  text-align: center;
+}
+
+.eco-progres-reussite>span:last-child {
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-progres-pastille {
+  width: var(--wp--custom--carte--taille-icone);
+  height: var(--wp--custom--carte--taille-icone);
+  display: grid;
+  place-items: center;
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+  border: var(--wp--custom--bordure--fine) dashed currentColor;
+  border-radius: 50%;
+}
+
+.eco-progres-reussite.is-obtenu .eco-progres-pastille {
+  background: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--surface);
+  border-color: transparent;
+}
+
+.eco-progres-reussite.is-obtenu>span:last-child {
+  color: var(--wp--preset--color--principale);
+}
+
+.eco-progres-pastille:before {
+  content: "";
+  background: currentColor;
+  width: var(--wp--custom--structure--taille-icone);
+  height: var(--wp--custom--structure--taille-icone);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.eco-progres-pastille--impact:before {
+  mask-image: var(--wp--custom--icones--impact);
+}
+
+.eco-progres-pastille--defis:before {
+  mask-image: var(--wp--custom--icones--defis);
+}
+
+.eco-progres-pastille--progres:before {
+  mask-image: var(--wp--custom--icones--progres);
+}
+
+.eco-progres-pastille--check:before {
+  background: none;
+  width: var(--wp--custom--coche--grande-largeur);
+  height: var(--wp--custom--coche--grande-hauteur);
+  border-left: var(--wp--custom--bordure--focus) solid currentColor;
+  border-bottom: var(--wp--custom--bordure--focus) solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.eco-progres-prive>.wp-block-buttons .wp-block-button__link {
+  min-width: var(--wp--custom--bilan--largeur-bouton);
+  text-align: center;
+}
+
+.eco-progres-table-wrap {
+  overflow-x: auto;
+}
+
+.eco-progres-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.eco-progres-table th,
+.eco-progres-table td {
+  padding: var(--wp--preset--spacing--sm);
+  text-align: start;
+  border-bottom: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+}
+
+.eco-progres-table thead {
+  background: color-mix(in srgb,var(--wp--preset--color--texte) 7%,var(--wp--preset--color--surface));
+}
+
+.eco-progres-table td {
+  white-space: nowrap;
+}
+
+.eco-progres-vide {
+  padding: var(--wp--preset--spacing--sm) 0;
+  margin: 0;
+}
+
+.eco-progres-prive .eco-defis-separateur {
+  width: 100%;
+  max-width: none;
+}
+
+@media (width < 64rem) {
+  .eco-progres-statistiques,
+  .eco-progres-badges {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    row-gap: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-progres-stat:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .eco-progres-stat:nth-child(n+3) {
+    border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+    padding-top: var(--wp--preset--spacing--md);
+  }
+
+  .eco-progres-colonnes {
+    grid-template-columns: 1fr;
+    gap: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-progres-colonne:nth-child(n) {
+    border-inline: 0;
+    padding-inline: 0;
+  }
+
+  .eco-progres-colonne:last-child {
+    border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+    padding-top: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-progres-sous-entete {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .eco-progres-termine {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .eco-progres-ligne-titre {
+    flex-wrap: wrap;
+  }
+
+  .eco-progres-prive>.wp-block-buttons .wp-block-button,
+  .eco-progres-prive>.wp-block-buttons .wp-block-button__link {
+    width: 100%;
+    min-width: 0;
+  }
+}

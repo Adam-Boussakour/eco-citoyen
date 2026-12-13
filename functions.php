@@ -210,7 +210,6 @@ function eco_render_compte_shortcode( $html ) {
 }
 add_filter( 'render_block_core/shortcode', 'eco_render_compte_shortcode' );
 
-
 /** Parcours Coach : réutilise le questionnaire, le bilan et le formulaire Eco IA. */
 function eco_coach_url() {
     return eco_url_page( 'coach' );
@@ -385,35 +384,36 @@ add_filter( 'body_class', function ( $classes ) {
     return $classes;
 } );
 
-add_action( 'wp_head', function () {
-    if ( ! is_page( array( 'coach', 'conseils', 'defis', 'detail-du-defi', 'mes-defis-en-cours', 'progres', 'historique-des-defis', 'compte' ) ) ) { return; }
-    ?>
-    <style>
-    .eco-coach-parcours-page main { margin-top:0 !important; }
-    .eco-coach-parcours-page main > .wp-block-group { padding:0 !important; }
-    .eco-coach-parcours-page main .wp-block-post-title { display:none; }
-    .eco-coach-parcours-page main .entry-content.alignfull { margin-inline:0 !important; width:100% !important; max-width:100% !important; padding-inline:0 !important; }
-    #eco-coach-parcours .eco-coach-panel h1[tabindex="-1"]:focus { outline:none; }
-    #eco-coach-parcours .ecologis { max-width:none; width:100%; }
-    #eco-coach-parcours .ecologis__cartes { display:grid; grid-template-columns:1fr; gap:16px; }
-    #eco-coach-parcours .ecologis__carte { padding:clamp(16px,2.4vw,24px); border:0; border-radius:14px; background:var(--wp--preset--color--surface,#fff); }
-    .eco-coach-parcours-page:not(.eco-coach-team) #eco-coach-parcours .ecologis__bascule { display:none; }
-    #eco-coach-parcours .eco-coach-confidentialite { font-size:0.9rem; }
-    #eco-coach-parcours { width:100%; max-width:none; }
-    #eco-coach-parcours [hidden] { display:none !important; }
-    #eco-coach-parcours .eco-coach-panel { border:0; } /* Rayon, marges intérieures et ombre : composant .eco-surface (commun.css, accueil.css). */
-    #eco-coach-parcours .eco-coach-panel h1 { margin-top:0; }
-    #eco-coach-parcours .eco-coach-actions { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; margin-top:24px; }
-    #eco-coach-parcours .eco-coach-actions button { cursor:pointer; }
-    #eco-coach-parcours .ecologis__formulaire { display:none !important; }
-    #eco-coach-parcours .ecologis__accroche, #eco-coach-parcours .ecologis__titre { display:none; }
-    #eco-coach-parcours [data-coach-error] { padding:12px; color:var(--wp--preset--color--erreur,#B33B36); background:white; border-radius:8px; }
-    #eco-coach-parcours .eco-quiz-instruction:has(+ .eco-quiz-validation:not([hidden])) { margin-block-end:0; }
-    #eco-coach-parcours .eco-quiz-validation { color:var(--wp--preset--color--erreur,#B33B36); margin-block:4px 0; }
-    #eco-coach-parcours .eco-quiz-choix:has(input:checked) { border-color:var(--wp--preset--color--principale,#257A4B); }
-    </style>
-    <?php
-} );
+/**
+ * Styles des pages du parcours membre (Coach, Conseils, Défis, Progrès, Compte).
+ * Chaque fichier n'est chargé que sur les pages qui l'utilisent, après les autres
+ * feuilles du thème, pour garder le même ordre de priorité qu'avant.
+ */
+function eco_enqueue_parcours_styles() {
+    $fichiers = array(
+        'defis'              => array( 'defis', 'detail-du-defi', 'mes-defis-en-cours', 'progres', 'historique-des-defis', 'compte' ),
+        'defis-suivi'        => array( 'defis', 'detail-du-defi', 'mes-defis-en-cours' ),
+        'defis-en-cours'     => array( 'mes-defis-en-cours' ),
+        'progres'            => array( 'progres', 'historique-des-defis', 'compte' ),
+        'progres-historique' => array( 'progres', 'historique-des-defis' ),
+        'compte'             => array( 'compte' ),
+        'parcours'           => array( 'coach', 'conseils', 'defis', 'detail-du-defi', 'mes-defis-en-cours', 'progres', 'historique-des-defis', 'compte' ),
+        'coach'              => array( 'coach', 'conseils' ),
+    );
+    $dossier = get_stylesheet_directory();
+    $uri     = get_stylesheet_directory_uri();
+    $avant   = array( 'eco-commun', 'eco-impact' );
+
+    foreach ( $fichiers as $fichier => $pages ) {
+        if ( ! is_page( $pages ) ) {
+            continue;
+        }
+        $chemin = '/assets/css/components/' . $fichier . '.css';
+        wp_enqueue_style( 'eco-' . $fichier, $uri . $chemin, $avant, filemtime( $dossier . $chemin ) );
+        $avant[] = 'eco-' . $fichier;
+    }
+}
+add_action( 'wp_enqueue_scripts', 'eco_enqueue_parcours_styles', 100 );
 
 add_action( 'wp_footer', function () {
     if ( ! is_page( 'coach' ) || ! ( function_exists('eco_membre_current_id') && eco_membre_current_id() > 0 ) ) { return; }
@@ -510,62 +510,6 @@ add_action( 'wp_footer', function () {
     </script>
     <?php
 }, 99 );
-
-
-/** Présentation des conseils du Coach selon la maquette : une proposition mise en avant, les autres pistes à droite. */
-add_action( 'wp_head', function () {
-    if ( ! is_page( array( 'coach', 'conseils' ) ) ) { return; }
-    ?>
-    <style>
-    #eco-coach-parcours .eco-coach-conseils-entete { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:start; gap:12px 18px; padding-bottom:22px; border-bottom:1px solid #D7E1D9; }
-    #eco-coach-parcours .eco-coach-conseils-entete h1 { font-size:clamp(1.65rem,2.4vw,2.2rem); margin:0 0 8px; line-height:1.2; }
-    #eco-coach-parcours .eco-coach-conseils-entete p { margin:0; color:#526A5A; font-size:1rem; }
-    #eco-coach-parcours .eco-coach-score-puce { display:inline-flex; align-items:center; white-space:nowrap; background:var(--wp--preset--color--fond,#E1F2E8); color:#257A4B; border-radius:100px; padding:6px 12px; font-size:.8rem; margin-top:5px; }
-    #eco-coach-parcours [data-coach-ia] .ecologis { margin:0; max-width:none; }
-    #eco-coach-parcours [data-coach-ia] .ecologis__resultat { margin-top:22px; }
-    #eco-coach-parcours .eco-coach-conseils-grille { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:28px; }
-    #eco-coach-parcours .eco-coach-conseils-grille .ecologis__carte { padding:0; margin:0; border:0; border-radius:0; background:transparent; min-width:0; }
-    #eco-coach-parcours .eco-coach-conseil-principal { display:flex; flex-direction:column; gap:12px; }
-    #eco-coach-parcours .eco-coach-recommande { align-self:flex-start; display:inline-flex; align-items:center; gap:5px; color:#fff; background:#257A4B; padding:4px 12px; border-radius:999px; font-size:.78rem; font-weight:600; }
-    #eco-coach-parcours .eco-coach-conseil-titre { display:flex; align-items:center; gap:14px; }
-    #eco-coach-parcours .eco-coach-conseil-titre h4 { margin:0; font-size:1.12rem; line-height:1.35; }
-    #eco-coach-parcours .eco-coach-conseil-picto { background:#E1F2E8; border-radius:50%; width:50px; height:50px; display:grid; place-items:center; flex:0 0 50px; }
-    #eco-coach-parcours .eco-coach-conseil-picto img { width:24px; height:24px; }
-    #eco-coach-parcours .eco-coach-conseils-grille p { margin:0; line-height:1.5; }
-    #eco-coach-parcours .eco-coach-conseil-principal .ecologis__pour-vous { padding:14px 16px; border:0; border-radius:8px; background:#E1F2E8; color:#246840; font-size:.95rem; }
-    #eco-coach-parcours .eco-coach-conseil-principal .ecologis__pour-vous strong { display:block; margin-bottom:5px; }
-    #eco-coach-parcours .eco-coach-conseil-principal .ecologis__precaution { font-size:.83rem; color:#526A5A; }
-    #eco-coach-parcours .eco-coach-defis-lien { align-self:flex-start; display:inline-flex; justify-content:center; min-width:min(100%,240px); text-decoration:none; text-align:center; }
-    #eco-coach-parcours .eco-coach-autres-pistes { border-left:1px solid #D7E1D9; padding-left:28px; min-width:0; }
-    #eco-coach-parcours .eco-coach-autres-pistes h3 { margin:0 0 8px; font-size:1.12rem; }
-    #eco-coach-parcours .eco-coach-autres-pistes .ecologis__carte { padding:16px 0; border-bottom:1px solid #D7E1D9; }
-    #eco-coach-parcours .eco-coach-autres-pistes .ecologis__carte:last-child { border-bottom:0; }
-    #eco-coach-parcours .eco-coach-autres-pistes .eco-coach-conseil-titre { align-items:flex-start; }
-    #eco-coach-parcours .eco-coach-autres-pistes .eco-coach-conseil-picto { width:44px; height:44px; flex-basis:44px; }
-    #eco-coach-parcours .eco-coach-autres-pistes .eco-coach-conseil-picto img { width:21px; height:21px; }
-    #eco-coach-parcours .eco-coach-autres-pistes .eco-coach-resume { margin-left:58px; margin-top:3px; color:#526A5A; font-size:.94rem; }
-    #eco-coach-parcours .eco-coach-autres-pistes .eco-coach-pourquoi { margin:8px 0 0 58px; font-size:.9rem; color:#257A4B; }
-    #eco-coach-parcours .eco-coach-pourquoi summary { cursor:pointer; font-weight:600; }
-    #eco-coach-parcours .eco-coach-pourquoi .ecologis__pour-vous { margin-top:8px; border:0; padding:10px 12px; border-radius:8px; background:#E1F2E8; }
-    #eco-coach-parcours .eco-coach-autres-pistes .ecologis__precaution { margin:8px 0 0 58px; font-size:.8rem; color:#526A5A; }
-    #eco-coach-parcours .eco-coach-transparence { border-top:1px solid #D7E1D9; margin-top:22px; padding-top:14px; font-size:.83rem; color:#526A5A; }
-    #eco-coach-parcours .eco-coach-transparence p { margin:4px 0; }
-    #eco-coach-parcours .eco-coach-transparence .ecologis__encouragement { font-style:normal; }
-    #eco-coach-parcours .eco-coach-demo { margin:18px 0 0; color:#526A5A; font-size:.84rem; }
-    #eco-coach-parcours .eco-coach-demo summary { cursor:pointer; }
-    #eco-coach-parcours .eco-coach-demo .ecologis__bascule { margin:10px 0 0; }
-    #eco-coach-parcours [data-coach-ia] .eco-coach-actions { justify-content:flex-end; margin-top:15px; }
-    @media (max-width:1023px) {
-        #eco-coach-parcours .eco-coach-conseils-entete { grid-template-columns:minmax(0,1fr) auto; gap:12px; }
-        #eco-coach-parcours .eco-coach-score-puce { grid-column:1; grid-row:2; justify-self:start; margin:0; white-space:normal; }
-        #eco-coach-parcours .eco-coach-retour-icone { grid-column:2; grid-row:1; }
-        #eco-coach-parcours .eco-coach-conseils-grille { grid-template-columns:1fr; gap:22px; }
-        #eco-coach-parcours .eco-coach-autres-pistes { border-left:0; border-top:1px solid #D7E1D9; padding:20px 0 0; }
-        #eco-coach-parcours .eco-coach-defis-lien { align-self:stretch; }
-    }
-    </style>
-    <?php
-}, 101 );
 
 add_action( 'wp_footer', function () {
     if ( ! is_page( 'conseils' ) || ! eco_coach_has_member() ) { return; }
@@ -776,7 +720,6 @@ add_shortcode('eco_choisir_defi','eco_defis_render');
 add_action('init',function(){register_block_pattern('eco-citoyen/choisir-defi',array('title'=>'Éco-citoyen — Choisir un défi','categories'=>array('featured'),'content'=>'<!-- wp:shortcode -->[eco_choisir_defi]<!-- /wp:shortcode -->'));},31);
 add_action('template_redirect',function(){if(is_page('defis'))nocache_headers();});
 
-
 // Défis : le contenu éditorial est constitué de blocs Gutenberg. Seules les actions dynamiques sont traitées ici.
 // Compatibilité avec les anciennes compositions : la frise a été retirée.
 add_shortcode( 'eco_defis_frise', '__return_empty_string' );
@@ -819,10 +762,6 @@ add_filter( 'render_block', function ( $html, $block ) {
     }
     return $html;
 }, 15, 2 );
-add_action( 'wp_enqueue_scripts', function () {
-    if ( ! is_page( array( 'defis', 'detail-du-defi', 'mes-defis-en-cours', 'progres', 'historique-des-defis', 'compte' ) ) ) { return; }
-    wp_add_inline_style( 'eco-card', '.eco-defis-lien-simple .wp-block-button__link{background:transparent;color:var(--wp--preset--color--principale);padding:0;border:0;text-align:start}.eco-defis-lien-simple .wp-block-button__link:hover{text-decoration:underline}.eco-detail-defi .eco-defi-photo-cadre{min-height:0}.eco-detail-defi .eco-defi-details .wp-block-buttons{align-self:start}.eco-defi-actions .wp-block-buttons .wp-block-button,.eco-defi-actions .wp-block-buttons .wp-block-button__link{width:100%}.eco-defi-details .eco-defi-detail-ouverture>summary{display:block;list-style:none;padding:var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md);border:var(--wp--custom--bordure--fine) solid var(--wp--preset--color--texte);border-radius:var(--wp--custom--rayon--sm);color:var(--wp--preset--color--texte)}.eco-defi-details .eco-defi-detail-ouverture>summary::-webkit-details-marker{display:none}.eco-defi-details .eco-defi-detail-ouverture>summary::marker{content:""}.eco-card .eco-defi-badge{font-size:var(--wp--preset--font-size--petite)}.eco-defis-grille>.eco-card{padding:var(--wp--preset--spacing--lg)}.eco-defis-grille>.eco-card+.eco-card{border:0}.eco-defi-vedette .eco-defi-photo-cadre{align-self:stretch;width:100%;max-width:100%;min-width:0;min-height:0;aspect-ratio:auto}.eco-defi-vedette .eco-defi-details{min-width:0}.eco-defis-encadre.is-layout-flow>*,.eco-defi-vedette.is-layout-flow>*,.eco-defi-details.is-layout-flow>*,.eco-defis-grille.is-layout-flow>*,.eco-defi-carte.is-layout-flow>*,.eco-defi-badges.is-layout-flow>*,.eco-defi-actions.is-layout-flow>*,.eco-defis-entete.is-layout-flow>*{margin-block-start:0;margin-block-end:0}@media(max-width:47.99rem){.eco-defi-vedette .eco-defi-photo-cadre{aspect-ratio:var(--wp--custom--defis--ratio-photo)}}.eco-defis-encadre .wp-block-separator{width:100%;max-width:none}.eco-defis-encadre .wp-block-buttons{margin:0}' );
-}, 30 );
 
 add_action( 'template_redirect', function () { if ( is_page( 'detail-du-defi' ) ) { nocache_headers(); } } );
 
@@ -1007,15 +946,6 @@ add_action('wp_footer',function(){if(!is_page('mes-defis-en-cours'))return; ?>
 });})();
 </script>
 <?php });
-add_action('wp_enqueue_scripts',function(){if(!is_page('mes-defis-en-cours'))return;wp_add_inline_style('eco-card', '
-.eco-defis-suivi-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--wp--preset--spacing--lg) 0}.eco-defi-suivi-carte{display:flex;flex-direction:column;gap:var(--wp--preset--spacing--sm);min-width:0;padding-inline:var(--wp--preset--spacing--lg)}.eco-defi-suivi-carte:nth-child(odd){padding-inline-start:0}.eco-defi-suivi-carte:nth-child(even){padding-inline-end:0;border-inline-start:1px solid var(--wp--preset--color--fond)}.eco-defi-suivi-carte:nth-child(n+3){border-top:1px solid var(--wp--preset--color--fond);padding-top:var(--wp--preset--spacing--lg)}.eco-defi-suivi-carte:only-child{padding-inline-end:0;grid-column:1/-1;max-width:100%}.eco-defi-suivi-carte>*{margin:0}.eco-defi-suivi-carte .eco-defi-photo-cadre{width:100%;height:160px;min-height:0;aspect-ratio:auto;overflow:hidden}.eco-defi-suivi-carte .eco-defi-photo{height:100%;width:100%;object-fit:cover}.eco-defi-suivi-meta{display:flex;justify-content:space-between;align-items:center;font-size:var(--wp--preset--font-size--petite)}.eco-defi-suivi-carte h2{font-size:var(--wp--preset--font-size--moyenne,1.25rem);margin-block:var(--wp--preset--spacing--xs,4px)}.eco-defi-progress{display:grid;gap:6px;margin-top:var(--wp--preset--spacing--sm)}.eco-defi-progress p{margin:0;font-size:var(--wp--preset--font-size--petite)}.eco-defi-progress progress{width:100%;height:8px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--wp--preset--color--fond);color:var(--wp--preset--color--principale)}.eco-defi-progress progress::-webkit-progress-bar{background:var(--wp--preset--color--fond)}.eco-defi-progress progress::-webkit-progress-value{background:var(--wp--preset--color--principale);border-radius:20px}.eco-defi-progress progress::-moz-progress-bar{background:var(--wp--preset--color--principale);border-radius:20px}.eco-defi-checklist fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;gap:var(--wp--preset--spacing--sm)}.eco-defi-checklist legend{font-weight:700;margin-bottom:var(--wp--preset--spacing--sm)}.eco-defi-check{display:flex;align-items:flex-start;gap:8px;cursor:pointer}.eco-defi-check input{appearance:none;display:grid;place-content:center;flex:0 0 23px;width:23px;height:23px;margin:0;border:1px solid var(--wp--preset--color--texte);border-radius:4px;background:var(--wp--preset--color--surface);cursor:pointer}.eco-defi-check input:checked{background:var(--wp--preset--color--fond);border-color:var(--wp--preset--color--principale)}.eco-defi-check input:checked:after{content:"";width:11px;height:6px;border-left:2px solid var(--wp--preset--color--principale);border-bottom:2px solid var(--wp--preset--color--principale);transform:rotate(-45deg) translateY(-1px)}.eco-defi-check input:focus-visible{outline:2px solid var(--wp--preset--color--principale);outline-offset:3px}.eco-defi-save-status{font-size:var(--wp--preset--font-size--petite);margin:8px 0 0;min-height:1em}.eco-defi-save[hidden]{display:none!important}.eco-defi-suivi-carte .eco-defis-separateur{width:100%}.eco-suivi-conseils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.eco-suivi-conseils p{display:flex;align-items:center;gap:12px;margin:0;padding-inline:var(--wp--preset--spacing--md)}.eco-suivi-conseils p:first-child{padding-inline-start:0}.eco-suivi-conseils p+p{border-inline-start:1px solid var(--wp--preset--color--fond)}.eco-suivi-conseils strong{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:50%;background:var(--wp--preset--color--fond);color:var(--wp--preset--color--principale);font-size:1.2rem}@media(max-width:1023px){.eco-defis-suivi-grille,.eco-suivi-conseils{grid-template-columns:1fr}.eco-defi-suivi-carte:nth-child(n){border-inline:0;padding-inline:0}.eco-defi-suivi-carte:nth-child(n+2){border-top:1px solid var(--wp--preset--color--fond);padding-top:var(--wp--preset--spacing--lg)}.eco-suivi-conseils p:nth-child(n){padding:8px 0;border-inline:0}.eco-suivi-conseils p+p{border-top:1px solid var(--wp--preset--color--fond)}}');},32);
-add_action('wp_enqueue_scripts',function(){
-    if (is_page(array('defis','detail-du-defi','mes-defis-en-cours'))) wp_add_inline_style('eco-card','.eco-defi-demarrage{margin:0}.eco-defi-demarrage button{cursor:pointer;width:100%}.eco-defis-suivi{display:grid;gap:var(--wp--preset--spacing--lg)}.eco-defis-vide{display:grid;justify-items:start;gap:var(--wp--preset--spacing--sm);padding-block:var(--wp--preset--spacing--lg)}.eco-defis-vide>*{margin:0}.eco-defi-en-cours .eco-defi-photo-cadre{min-height:0}');
-},31);
-
-add_action('wp_enqueue_scripts',function(){if(is_page('mes-defis-en-cours'))wp_add_inline_style('eco-card','.entry-content>.eco-defis.alignfull{width:100%;max-width:100%!important;margin-inline:0!important}.eco-defis-encadre .eco-defis-retour .wp-block-button__link{display:grid;place-items:center;min-width:0;width:48px;height:48px;padding:0!important}.eco-defis-encadre>h2{font-size:var(--wp--preset--font-size--moyenne,1.25rem)}.eco-defis-encadre>.wp-block-buttons{gap:var(--wp--preset--spacing--sm)}.eco-defis-encadre>.wp-block-buttons .wp-block-button__link{min-width:220px;text-align:center}@media(max-width:1023px){.eco-defis-encadre>.wp-block-buttons .wp-block-button{width:100%}.eco-defis-encadre>.wp-block-buttons .wp-block-button__link{min-width:0;width:100%}}');},33);
-
-add_action('wp_enqueue_scripts',function(){if(is_page('mes-defis-en-cours'))wp_add_inline_style('eco-card','.eco-defi-reussi{color:var(--wp--preset--color--principale);background:var(--wp--preset--color--fond);padding:var(--wp--preset--spacing--sm);border-radius:var(--wp--custom--rayon--sm);font-weight:600}.eco-defi-check input:disabled{cursor:default;opacity:1}');},34);
 
 // Mes progrès : lecture exclusive des données du membre courant ; aucune écriture.
 function eco_progres_contexte(){
@@ -1110,13 +1040,9 @@ add_filter('render_block',function($html,$block){
     if($ctx['preview'])return '<p class="eco-defis-note">Aperçu de la maquette : exemples non enregistrés.</p>'.str_replace(array('href="/historique-des-defis/"','href="/progres/"','href="/mes-defis-en-cours/"'),array('href="/historique-des-defis/?apercu=1"','href="/progres/?apercu=1"','href="/mes-defis-en-cours/?apercu=1"'),$html);
     return $html;
 },20,2);
-add_action('wp_enqueue_scripts',function(){if(!is_page(array('progres','historique-des-defis','compte')))return;wp_add_inline_style('eco-card','
-.entry-content>.eco-defis.alignfull{width:100%;max-width:100%!important;margin-inline:0!important}.eco-progres-prive{display:grid;gap:var(--wp--preset--spacing--lg)}.eco-progres-prive>*{margin:0!important}.eco-defis-encadre .eco-defis-retour .wp-block-button__link{display:grid;place-items:center;min-width:0;width:48px;height:48px;padding:0!important}.eco-progres-statistiques{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.eco-progres-stat{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:var(--wp--preset--spacing--sm);padding:4px var(--wp--preset--spacing--sm)}.eco-progres-stat+.eco-progres-stat{border-inline-start:1px solid var(--wp--preset--color--fond)}.eco-progres-stat>*{margin:0!important}.eco-progres-chiffre{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;color:var(--wp--preset--color--principale)}.eco-progres-colonnes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.eco-progres-colonne{min-width:0;padding-inline:var(--wp--preset--spacing--lg);display:flex;flex-direction:column;gap:var(--wp--preset--spacing--sm)}.eco-progres-colonne:first-child{padding-inline-start:0}.eco-progres-colonne:last-child{padding-inline-end:0;border-inline-start:1px solid var(--wp--preset--color--fond)}.eco-progres-colonne>*{margin:0!important}.eco-progres-sous-entete{display:flex;align-items:center;justify-content:space-between;gap:var(--wp--preset--spacing--sm);flex-wrap:wrap}.eco-progres-sous-entete>*{margin:0!important}.eco-progres-prive h2{font-size:var(--wp--preset--font-size--moyenne,1.25rem);line-height:1.4}.eco-progres-sous-entete .wp-block-button__link{background:none!important;color:var(--wp--preset--color--principale)!important;border:0!important;box-shadow:none!important;padding:0!important;text-align:start;font-weight:600}.eco-progres-sous-entete .wp-block-button__link:hover{text-decoration:underline}.eco-progres-liste,.eco-progres-badges{list-style:none;padding:0;margin:0}.eco-progres-ligne{padding-block:var(--wp--preset--spacing--sm)}.eco-progres-ligne+.eco-progres-ligne{border-top:1px solid var(--wp--preset--color--fond)}.eco-progres-defi-lien{display:flex;align-items:center;gap:var(--wp--preset--spacing--sm);text-decoration:none;color:inherit}.eco-progres-defi-lien:hover strong{text-decoration:underline;color:var(--wp--preset--color--principale)}.eco-progres-miniature{width:72px;height:52px;flex-shrink:0;object-fit:cover;border-radius:var(--wp--custom--rayon--sm)}.eco-progres-ligne-contenu{flex:1;min-width:0;display:grid;gap:8px}.eco-progres-ligne-titre{display:flex;align-items:center;justify-content:space-between;gap:8px}.eco-progres-ligne-titre span,.eco-progres-date{font-size:var(--wp--preset--font-size--petite);white-space:nowrap}.eco-progres-segments{display:flex;gap:4px}.eco-progres-segments span{height:8px;border-radius:6px;flex:1;background:var(--wp--preset--color--fond)}.eco-progres-segments .is-valide{background:var(--wp--preset--color--principale)}.eco-progres-termine{display:flex;justify-content:space-between;gap:8px;align-items:center}.eco-progres-termine>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.eco-progres-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--wp--preset--spacing--sm)}.eco-progres-reussite{display:grid;justify-items:center;align-content:start;gap:8px;text-align:center}.eco-progres-reussite>span:last-child{font-size:var(--wp--preset--font-size--petite)}.eco-progres-pastille{width:56px;height:56px;display:grid;place-items:center;background:var(--wp--preset--color--fond);color:var(--wp--preset--color--principale);border:1px dashed currentColor;border-radius:50%}.eco-progres-reussite.is-obtenu .eco-progres-pastille{background:var(--wp--preset--color--principale);color:var(--wp--preset--color--surface);border-color:transparent}.eco-progres-reussite.is-obtenu>span:last-child{color:var(--wp--preset--color--principale)}.eco-progres-pastille:before{content:"";background:currentColor;width:24px;height:24px;mask-size:contain;mask-repeat:no-repeat;mask-position:center}.eco-progres-pastille--impact:before{mask-image:var(--wp--custom--icones--impact)}.eco-progres-pastille--defis:before{mask-image:var(--wp--custom--icones--defis)}.eco-progres-pastille--progres:before{mask-image:var(--wp--custom--icones--progres)}.eco-progres-pastille--check:before{background:none;width:15px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}.eco-progres-prive>.wp-block-buttons .wp-block-button__link{min-width:240px;text-align:center}.eco-progres-table-wrap{overflow-x:auto}.eco-progres-table{width:100%;border-collapse:collapse;text-align:start}.eco-progres-table th,.eco-progres-table td{padding:var(--wp--preset--spacing--sm);text-align:start;border-bottom:1px solid var(--wp--preset--color--fond)}.eco-progres-table thead{background:color-mix(in srgb,var(--wp--preset--color--texte) 7%,var(--wp--preset--color--surface))}.eco-progres-table td{white-space:nowrap}.eco-progres-vide{padding:var(--wp--preset--spacing--sm) 0;margin:0}.eco-progres-prive .eco-defis-separateur{width:100%;max-width:none}@media(max-width:1023px){.eco-progres-statistiques,.eco-progres-badges{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--wp--preset--spacing--lg)}.eco-progres-stat:nth-child(odd){border-inline-start:0}.eco-progres-stat:nth-child(n+3){border-top:1px solid var(--wp--preset--color--fond);padding-top:var(--wp--preset--spacing--md)}.eco-progres-colonnes{grid-template-columns:1fr;gap:var(--wp--preset--spacing--lg)}.eco-progres-colonne:nth-child(n){border-inline:0;padding-inline:0}.eco-progres-colonne:last-child{border-top:1px solid var(--wp--preset--color--fond);padding-top:var(--wp--preset--spacing--lg)}.eco-progres-sous-entete{align-items:flex-start;flex-direction:column}.eco-progres-termine{align-items:flex-start;flex-direction:column}.eco-progres-ligne-titre{flex-wrap:wrap}.eco-progres-prive>.wp-block-buttons .wp-block-button,.eco-progres-prive>.wp-block-buttons .wp-block-button__link{width:100%;min-width:0}}');},35);
 
 add_shortcode('eco_progres_frise', '__return_empty_string');
 add_shortcode('eco_progres_contact',function(){ return eco_coach_render_contact(); });
-
-add_action('wp_enqueue_scripts',function(){if(is_page(array('progres','historique-des-defis')))wp_add_inline_style('eco-card','.eco-progres-statistiques>.eco-progres-stat,.eco-progres-colonnes>.eco-progres-colonne{margin-block:0!important}.eco-progres-chiffre,.eco-progres-ligne strong,.eco-progres-reussite strong,.eco-progres-table th{font-weight:700}.eco-progres-prive .eco-progres-sous-entete>.wp-block-buttons{margin:0!important}.eco-progres-prive .eco-progres-stat{line-height:1.55}.eco-progres-prive .eco-progres-miniature{display:block}.eco-progres-prive .eco-progres-statistiques .eco-progres-chiffre{display:block}');},36);
 
 add_filter('render_block',function($html,$block){if(is_admin()||!is_page(array('progres','historique-des-defis'))||!current_user_can('edit_posts')||($_GET['apercu']??'')!=='1')return $html;$classes=preg_split('/\s+/',$block['attrs']['className']??'');if(in_array('eco-defis-retour',$classes,true)){$tag=new WP_HTML_Tag_Processor($html);if($tag->next_tag('a')){$tag->set_attribute('href',add_query_arg('apercu','1',$tag->get_attribute('href')));return $tag->get_updated_html();}}return $html;},25,2);
 
@@ -1182,10 +1108,6 @@ add_filter('render_block',function($html,$block){
     }
     return $html;
 },24,2);
-add_action('wp_enqueue_scripts',function(){if(!is_page('compte'))return;wp_add_inline_style('eco-card','
-.eco-compte-prive{display:grid;gap:var(--wp--preset--spacing--lg)}.eco-compte-prive>*{margin:0!important}.eco-compte-prive h2,.eco-compte-formulaire h2{font-size:var(--wp--preset--font-size--moyenne,1.25rem);line-height:1.4;margin:0}.eco-compte-profil-chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:0}.eco-compte-profil-chiffres>*{margin:0!important;min-width:0}.eco-compte-identite{display:flex;align-items:center;gap:var(--wp--preset--spacing--md);padding-inline-end:var(--wp--preset--spacing--lg)}.eco-compte-identite>div{min-width:0;display:grid;gap:4px}.eco-compte-identite h2{overflow-wrap:anywhere}.eco-compte-avatar{width:64px;height:64px;flex-shrink:0;display:grid;place-items:center;background:var(--wp--preset--color--principale);color:var(--wp--preset--color--surface);border-radius:50%;font-weight:700;font-size:1.75rem}.eco-compte-identite .eco-defi-badge{justify-self:start;white-space:normal}.eco-compte-statistiques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-inline-start:1px solid var(--wp--preset--color--fond);padding-inline-start:var(--wp--preset--spacing--md);gap:0}.eco-compte-statistiques>.eco-progres-stat{margin:0!important;min-width:0}.eco-compte-statistiques .eco-progres-chiffre{display:block;font-weight:700}.eco-compte-info-ligne,.eco-compte-raccourci{display:flex;align-items:center;justify-content:space-between;gap:var(--wp--preset--spacing--sm);min-height:56px;padding-block:var(--wp--preset--spacing--sm);margin:0!important}.eco-compte-info-ligne+.eco-compte-info-ligne,.eco-compte-raccourci+.eco-compte-raccourci{border-top:1px solid var(--wp--preset--color--fond)}.eco-compte-info-ligne>*,.eco-compte-raccourci>*{margin:0!important}.eco-compte-info-ligne>p{flex-shrink:0}.eco-compte-valeur{text-align:end;font-weight:700;overflow-wrap:anywhere;min-width:0}.eco-compte-raccourci-label{position:relative;display:flex;align-items:center;min-height:40px;padding-inline-start:56px;font-weight:700}.eco-compte-raccourci-label:before{content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:var(--wp--preset--color--principale)}.eco-compte-raccourci-label:after{content:"";position:absolute;inset-inline-start:9px;top:50%;transform:translateY(-50%);width:22px;height:22px;background:var(--wp--preset--color--surface);mask-size:contain;mask-repeat:no-repeat;mask-position:center}.eco-compte-raccourci--impact:after{mask-image:var(--wp--custom--icones--impact)}.eco-compte-raccourci--defis:after{mask-image:var(--wp--custom--icones--defis)}.eco-compte-raccourci--progres:after{mask-image:var(--wp--custom--icones--progres)}.eco-compte-raccourci .wp-block-buttons{flex-shrink:0}.eco-compte-bas{display:flex;align-items:center;justify-content:space-between;gap:var(--wp--preset--spacing--md);flex-wrap:wrap}.eco-compte-bas>*{margin:0!important}.eco-compte-rappel{display:flex;align-items:center;gap:8px}.eco-compte-rappel:before{content:"";width:24px;height:24px;flex:0 0 24px;background:var(--wp--preset--color--principale);mask:var(--wp--custom--icones--feuille) center/contain no-repeat}.eco-compte-deconnexion,.eco-compte-bas button{margin:0}.eco-compte-bas .wp-element-button,.eco-compte-form-actions .wp-element-button{min-width:280px;text-align:center;min-height:48px;display:inline-flex;align-items:center;justify-content:center}.eco-compte-deconnexion button{cursor:pointer}.eco-compte-formulaire{display:grid;gap:var(--wp--preset--spacing--lg);margin:0}.eco-compte-formulaire .eco-progres-colonne{gap:var(--wp--preset--spacing--md)}.eco-compte-formulaire .eco-champ{display:grid;gap:8px;margin:0;min-width:0}.eco-compte-formulaire label{font-weight:700}.eco-compte-formulaire input{box-sizing:border-box;width:100%;min-width:0;min-height:48px;padding:var(--wp--preset--spacing--sm);border:1px solid var(--wp--preset--color--texte);border-radius:var(--wp--custom--rayon--sm);background:var(--wp--preset--color--surface);color:var(--wp--preset--color--texte);font:inherit}.eco-compte-formulaire input:focus-visible{outline:2px solid var(--wp--preset--color--principale);outline-offset:2px}.eco-compte-formulaire small{font-size:var(--wp--preset--font-size--petite)}.eco-compte-noms{display:grid;grid-template-columns:1fr 1fr;gap:var(--wp--preset--spacing--md)}.eco-compte-form-actions{display:flex;justify-content:flex-end;gap:var(--wp--preset--spacing--sm)}.eco-compte-erreur{color:var(--wp--preset--color--erreur);font-weight:600}.eco-compte-bas .wp-element-button:disabled,.eco-compte-form-actions .wp-element-button:disabled{opacity:.55;cursor:not-allowed}.eco-compte-prive .eco-defis-separateur{width:100%;max-width:none}@media(max-width:1023px){.eco-compte-profil-chiffres{grid-template-columns:1fr;gap:var(--wp--preset--spacing--lg)}.eco-compte-identite{padding:0}.eco-compte-statistiques{border-inline:0;border-top:1px solid var(--wp--preset--color--fond);padding-inline-start:0;padding-top:var(--wp--preset--spacing--lg)}.eco-compte-statistiques .eco-progres-stat:nth-child(n){border-top:0;padding-top:0;border-inline-start:1px solid var(--wp--preset--color--fond)}.eco-compte-statistiques .eco-progres-stat:first-child{border-inline-start:0}.eco-compte-statistiques .eco-progres-chiffre{font-size:clamp(1.2rem,4vw,1.65rem)}.eco-compte-bas{flex-direction:column;align-items:stretch}.eco-compte-bas .wp-element-button,.eco-compte-form-actions .wp-element-button{min-width:0;width:100%}.eco-compte-form-actions{flex-direction:column}.eco-compte-noms{grid-template-columns:1fr}.eco-compte-info-ligne>p{flex-shrink:1}.eco-compte-statistiques>.eco-progres-stat{padding-inline:4px}}');},37);
-
-add_action('wp_enqueue_scripts',function(){if(is_page('compte'))wp_add_inline_style('eco-card','.eco-compte-prive .eco-progres-colonnes>.eco-progres-colonne,.eco-compte-formulaire .eco-progres-colonnes>.eco-progres-colonne{margin-block:0!important}.entry-content>.eco-zone-contact{width:100%;max-width:100%!important;margin-inline:0!important}.eco-compte-prive .eco-compte-bas .wp-element-button,.eco-compte-formulaire .eco-compte-form-actions .wp-element-button{box-sizing:border-box;padding-block:var(--wp--preset--spacing--sm);min-height:48px}.eco-compte-raccourci{min-height:64px}.eco-compte-info-ligne{min-height:56px}.eco-compte-prive .eco-progres-colonne .eco-progres-sous-entete>.wp-block-buttons{margin:0!important}.eco-compte-prive .eco-defi-reussi{color:var(--wp--preset--color--principale);background:var(--wp--preset--color--fond);padding:var(--wp--preset--spacing--sm);border-radius:var(--wp--custom--rayon--sm)}');},38);
 
 /**
  * Ancienne version du questionnaire et du bilan (pages « Mon impact » et « Mon bilan ») : remplacée par le Coach.

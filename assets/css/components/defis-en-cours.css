@@ -1,0 +1,272 @@
+/* Page Mes défis en cours : cartes de suivi, cases des étapes, progression.
+   Valeurs : variables du design system (theme.json). */
+
+.eco-defis-suivi-grille {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--wp--preset--spacing--lg) 0;
+}
+
+.eco-defi-suivi-carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--sm);
+  min-width: 0;
+  padding-inline: var(--wp--preset--spacing--lg);
+}
+
+.eco-defi-suivi-carte:nth-child(odd) {
+  padding-inline-start: 0;
+}
+
+.eco-defi-suivi-carte:nth-child(even) {
+  padding-inline-end: 0;
+  border-inline-start: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+}
+
+.eco-defi-suivi-carte:nth-child(n+3) {
+  border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+  padding-top: var(--wp--preset--spacing--lg);
+}
+
+.eco-defi-suivi-carte:only-child {
+  padding-inline-end: 0;
+  grid-column: 1/-1;
+  max-width: 100%;
+}
+
+.eco-defi-suivi-carte>* {
+  margin: 0;
+}
+
+.eco-defi-suivi-carte .eco-defi-photo-cadre {
+  width: 100%;
+  height: var(--wp--custom--defis--hauteur-photo-suivi);
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+
+.eco-defi-suivi-carte .eco-defi-photo {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.eco-defi-suivi-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-defi-suivi-carte h2 {
+  font-size: var(--wp--preset--font-size--moyenne);
+  margin-block: var(--wp--preset--spacing--xs);
+}
+
+.eco-defi-progress {
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+  margin-top: var(--wp--preset--spacing--sm);
+}
+
+.eco-defi-progress p {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-defi-progress progress {
+  width: 100%;
+  height: var(--wp--custom--quiz--progression);
+  appearance: none;
+  border: 0;
+  border-radius: var(--wp--custom--rayon--md);
+  overflow: hidden;
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+}
+
+.eco-defi-progress progress::-webkit-progress-bar {
+  background: var(--wp--preset--color--fond);
+}
+
+.eco-defi-progress progress::-webkit-progress-value {
+  background: var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+.eco-defi-progress progress::-moz-progress-bar {
+  background: var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+.eco-defi-checklist fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-defi-checklist legend {
+  font-weight: 700;
+  margin-bottom: var(--wp--preset--spacing--sm);
+}
+
+.eco-defi-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wp--preset--spacing--sm);
+  cursor: pointer;
+}
+
+.eco-defi-check input {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: 0 0 var(--wp--custom--compte--taille-case);
+  width: var(--wp--custom--compte--taille-case);
+  height: var(--wp--custom--compte--taille-case);
+  margin: 0;
+  border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--texte);
+  border-radius: var(--wp--custom--rayon--sm);
+  background: var(--wp--preset--color--surface);
+  cursor: pointer;
+}
+
+.eco-defi-check input:checked {
+  background: var(--wp--preset--color--fond);
+  border-color: var(--wp--preset--color--principale);
+}
+
+.eco-defi-check input:checked:after {
+  content: "";
+  width: var(--wp--custom--coche--largeur);
+  height: var(--wp--custom--coche--hauteur);
+  border-left: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--principale);
+  border-bottom: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--principale);
+  transform: rotate(-45deg) translateY(calc(var(--wp--custom--bordure--fine) * -1));
+}
+
+.eco-defi-check input:focus-visible {
+  outline: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+.eco-defi-save-status {
+  font-size: var(--wp--preset--font-size--petite);
+  margin: var(--wp--preset--spacing--sm) 0 0;
+  min-height: 1em;
+}
+
+.eco-defi-save[hidden] {
+  display: none !important;
+}
+
+.eco-defi-suivi-carte .eco-defis-separateur {
+  width: 100%;
+}
+
+.eco-suivi-conseils {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 0;
+}
+
+.eco-suivi-conseils p {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--md);
+  margin: 0;
+  padding-inline: var(--wp--preset--spacing--md);
+}
+
+.eco-suivi-conseils p:first-child {
+  padding-inline-start: 0;
+}
+
+.eco-suivi-conseils p+p {
+  border-inline-start: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+}
+
+.eco-suivi-conseils strong {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--wp--custom--carte--taille-repere);
+  height: var(--wp--custom--carte--taille-repere);
+  border-radius: 50%;
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+  font-size: var(--wp--preset--font-size--moyenne);
+}
+
+@media (width < 64rem) {
+  .eco-defis-suivi-grille,
+  .eco-suivi-conseils {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-defi-suivi-carte:nth-child(n) {
+    border-inline: 0;
+    padding-inline: 0;
+  }
+
+  .eco-defi-suivi-carte:nth-child(n+2) {
+    border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+    padding-top: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-suivi-conseils p:nth-child(n) {
+    padding: var(--wp--preset--spacing--sm) 0;
+    border-inline: 0;
+  }
+
+  .eco-suivi-conseils p+p {
+    border-top: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--fond);
+  }
+}
+
+.entry-content>.eco-defis.alignfull {
+  width: 100%;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+.eco-defis-encadre>h2 {
+  font-size: var(--wp--preset--font-size--moyenne);
+}
+
+.eco-defis-encadre>.wp-block-buttons {
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-defis-encadre>.wp-block-buttons .wp-block-button__link {
+  min-width: var(--wp--custom--bilan--largeur-bouton);
+  text-align: center;
+}
+
+@media (width < 64rem) {
+  .eco-defis-encadre>.wp-block-buttons .wp-block-button {
+    width: 100%;
+  }
+
+  .eco-defis-encadre>.wp-block-buttons .wp-block-button__link {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+.eco-defi-reussi {
+  color: var(--wp--preset--color--principale);
+  background: var(--wp--preset--color--fond);
+  padding: var(--wp--preset--spacing--sm);
+  border-radius: var(--wp--custom--rayon--sm);
+  font-weight: 600;
+}
+
+.eco-defi-check input:disabled {
+  cursor: default;
+  opacity: 1;
+}

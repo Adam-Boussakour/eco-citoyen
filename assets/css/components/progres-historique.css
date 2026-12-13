@@ -1,0 +1,30 @@
+/* Ajustements propres aux pages Progrès et Historique des défis.
+   Valeurs : variables du design system (theme.json). */
+
+.eco-progres-statistiques>.eco-progres-stat,
+.eco-progres-colonnes>.eco-progres-colonne {
+  margin-block: 0 !important;
+}
+
+.eco-progres-chiffre,
+.eco-progres-ligne strong,
+.eco-progres-reussite strong,
+.eco-progres-table th {
+  font-weight: 700;
+}
+
+.eco-progres-prive .eco-progres-sous-entete>.wp-block-buttons {
+  margin: 0 !important;
+}
+
+.eco-progres-prive .eco-progres-stat {
+  line-height: 1.55;
+}
+
+.eco-progres-prive .eco-progres-miniature {
+  display: block;
+}
+
+.eco-progres-prive .eco-progres-statistiques .eco-progres-chiffre {
+  display: block;
+}
