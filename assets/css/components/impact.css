@@ -413,6 +413,12 @@ a.eco-quiz-retour img { display:block; width:var(--wp--custom--structure--taille
   .eco-defis-grille > .eco-defi-carte {position:relative; border-inline-start:0; padding-inline:0;}
   .eco-defis-grille > .eco-defi-carte:nth-child(even)::before {content:'';position:absolute;inset-block:0;inset-inline-start:calc(-1 * var(--wp--preset--spacing--lg)/2);width:var(--wp--custom--bordure--fine);background:var(--wp--preset--color--fond);}
 }
+/* Ordinateur : les 3 cartes gardent la même largeur d'image. Le séparateur est dessiné au milieu de l'écart,
+   au lieu d'une bordure et d'une marge intérieure qui rétrécissaient la 2e et la 3e carte. */
+@media (width >= 64rem) {
+  .eco-defis-grille > .eco-defi-carte {position:relative; border-inline-start:0; padding-inline-start:0;}
+  .eco-defis-grille > .eco-defi-carte + .eco-defi-carte::before {content:'';position:absolute;inset-block:0;inset-inline-start:calc(-1 * var(--wp--preset--spacing--xl)/2);width:var(--wp--custom--bordure--fine);background:var(--wp--preset--color--fond);}
+}
 
 /* Historique des défis sur mobile : chaque ligne du tableau devient une carte, avec le libellé de chaque colonne. */
 @media (width < 48rem) {
