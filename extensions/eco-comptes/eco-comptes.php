@@ -70,13 +70,19 @@ add_action('eco_membre_cleanup', function () {
     }
 });
 function eco_membre_token() { return bin2hex(random_bytes(32)); }
+// Le préfixe __Host- exige HTTPS : sur un site local en http, le cookie garde le même nom sans ce préfixe.
+function eco_membre_cookie_nom($name) {
+    return is_ssl() ? $name : preg_replace('/^__Host-/', '', $name);
+}
 function eco_membre_cookie_read($name) {
+    $name = eco_membre_cookie_nom($name);
     $value = $_COOKIE[$name] ?? '';
     return is_string($value) && preg_match('/^[a-f0-9]{64}$/D', $value) ? $value : '';
 }
 function eco_membre_cookie($name, $value, $expiry = 0) {
     if (headers_sent()) return false;
-    $ok = setcookie($name, $value, array('expires'=>$expiry, 'path'=>'/', 'secure'=>true, 'httponly'=>true, 'samesite'=>'Lax'));
+    $name = eco_membre_cookie_nom($name);
+    $ok = setcookie($name, $value, array('expires'=>$expiry, 'path'=>'/', 'secure'=>is_ssl(), 'httponly'=>true, 'samesite'=>'Lax'));
     if ($ok) {
         if ($expiry && $expiry < time()) unset($_COOKIE[$name]);
         else $_COOKIE[$name] = $value;
