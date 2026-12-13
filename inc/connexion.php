@@ -42,7 +42,7 @@ function eco_controle_connexion() {
 add_action( 'template_redirect', 'eco_controle_connexion' );
 
 /**
- * Vérifie les champs puis connecte la personne avec wp_signon.
+ * Vérifie les champs puis connecte la personne avec les comptes Éco-citoyen.
  * En cas d'erreur, la page s'affiche de nouveau avec les messages et l'adresse e-mail saisie.
  */
 function eco_traiter_connexion() {
@@ -67,23 +67,11 @@ function eco_traiter_connexion() {
 	}
 
 	if ( ! $erreurs ) {
-		$utilisateur = wp_signon(
-			array(
-				'user_login'    => $valeurs['email'],
-				'user_password' => $mot_de_passe,
-				'remember'      => $valeurs['rester_connecte'],
-			),
-			is_ssl()
-		);
-
-		if ( is_wp_error( $utilisateur ) ) {
-			// Même message que l'adresse soit inconnue ou le mot de passe faux : on ne révèle pas
-			// si un compte existe pour cette adresse.
-			$erreurs['formulaire'] = 'L’adresse e-mail ou le mot de passe est incorrect.';
+		$resultat = function_exists( 'eco_membre_login' ) ? eco_membre_login( $valeurs['email'], $mot_de_passe, $valeurs['rester_connecte'] ) : new WP_Error( 'indisponible', 'Connexion momentanément indisponible.' );
+		if ( is_wp_error( $resultat ) ) {
+			$erreurs['formulaire'] = $resultat->get_error_message();
 		} else {
-			// Un compte d'équipe (admin, éditeur…) part vers l'administration, pas vers le questionnaire.
-			$destination = user_can( $utilisateur, 'edit_posts' ) ? admin_url() : eco_inscription_destination();
-			wp_safe_redirect( $destination );
+			wp_safe_redirect( eco_inscription_destination() );
 			exit;
 		}
 	}
@@ -98,6 +86,7 @@ function eco_traiter_connexion() {
  * Shortcode [eco_connexion] : formulaire de connexion.
  */
 function eco_render_connexion() {
+	if ( isset( $_GET['eco_reset'] ) && function_exists( 'eco_membre_reset_form' ) ) { return eco_membre_reset_form(); }
 	$erreurs         = $GLOBALS['eco_connexion']['erreurs'];
 	$rester_connecte = ! empty( $GLOBALS['eco_connexion']['valeurs']['rester_connecte'] );
 	$destination     = eco_inscription_destination();
@@ -123,7 +112,7 @@ function eco_render_connexion() {
 				<input id="eco-connexion-rester-connecte" name="rester_connecte" type="checkbox" value="1"<?php checked( $rester_connecte ); ?>>
 				<label for="eco-connexion-rester-connecte">Rester connecté·e</label>
 			</p>
-			<a class="eco-connexion-oubli" href="<?php echo esc_url( wp_lostpassword_url( eco_url_page( ECO_PAGE_CONNEXION ) ) ); ?>">Mot de passe oublié ?</a>
+			<a class="eco-connexion-oubli" href="<?php echo esc_url( function_exists( 'eco_membre_reset_url' ) ? eco_membre_reset_url() : eco_url_page( ECO_PAGE_CONNEXION ) ); ?>">Mot de passe oublié ?</a>
 		</div>
 
 		<input type="hidden" name="redirect_to" value="<?php echo esc_url( $destination ); ?>">

@@ -51,13 +51,13 @@
         </label>
         <label class="eco-quiz-choix">
           <input type="radio" name="frequence" value="2-3"/>
-
+          
           <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/impact/calendrier.svg' ); ?>" alt=""/>
           <span>2 à 3 jours</span>
         </label>
         <label class="eco-quiz-choix">
           <input type="radio" name="frequence" value="4-plus"/>
-
+          
           <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/impact/calendrier.svg' ); ?>" alt=""/>
           <span>4 jours ou plus</span>
         </label>

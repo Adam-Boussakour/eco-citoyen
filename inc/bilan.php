@@ -4,7 +4,7 @@
  *
  * - À la fin du questionnaire (page `impact`), le formulaire est envoyé au serveur.
  *   Les réponses sont vérifiées puis enregistrées dans le compte de la personne
- *   (méta utilisateur `eco_bilan`), et la personne est redirigée vers la page `bilan`.
+ *   (table des membres Éco-citoyen), et la personne est redirigée vers la page `bilan`.
  * - La page « Mon bilan » affiche le résultat avec le shortcode [eco_bilan] :
  *   score sur 100, niveau, rappel des réponses, points forts et points à explorer.
  * - Le barème et les textes viennent de l'exemple validé avec l'équipe : chaque réponse
@@ -76,7 +76,7 @@ function eco_bilan_questions() {
 /**
  * Score sur 100, niveau sur l'échelle (1 à 3), message, points forts et points à explorer.
  */
-function eco_bilan_resultat( $reponses ) {
+function eco_bilan_resultat( $reponses, $bonus = 0 ) {
 	$questions = eco_bilan_questions();
 	$total     = 0;
 	$forts     = array();
@@ -93,7 +93,9 @@ function eco_bilan_resultat( $reponses ) {
 		}
 	}
 
-	$score = (int) round( $total / count( $questions ) );
+	$score_initial = (int) round( $total / count( $questions ) );
+	$bonus = max(0, (int) $bonus);
+	$score = min(100, $score_initial + $bonus);
 
 	if ( 100 === $score ) {
 		$message = 'Excellent résultat !';
@@ -107,6 +109,8 @@ function eco_bilan_resultat( $reponses ) {
 
 	return array(
 		'score'    => $score,
+		'score_initial' => $score_initial,
+		'points_defis' => $bonus,
 		'niveau'   => $score >= 67 ? 3 : ( $score >= 34 ? 2 : 1 ),
 		'message'  => $message,
 		'forts'    => $forts ? $forts : array( 'Tu as encore de belles possibilités de progression.' ),
@@ -118,8 +122,14 @@ function eco_bilan_resultat( $reponses ) {
  * Réponses enregistrées dans le compte, ou null si la personne n'a pas encore fait le questionnaire.
  */
 function eco_bilan_reponses_enregistrees() {
-	$bilan = get_user_meta( get_current_user_id(), 'eco_bilan', true );
-	return is_array( $bilan ) && ! empty( $bilan['reponses'] ) ? $bilan['reponses'] : null;
+	if ( ! function_exists( 'eco_membre_bilan' ) ) { return null; }
+	$bilan = eco_membre_bilan();
+	if ( ! is_array( $bilan ) || ! is_array( $bilan['reponses'] ?? null ) ) { return null; }
+	foreach ( eco_bilan_questions() as $nom => $question ) {
+		$choix = $bilan['reponses'][ $nom ] ?? '';
+		if ( ! is_string( $choix ) || ! isset( $question['reponses'][ $choix ] ) ) { return null; }
+	}
+	return $bilan['reponses'];
 }
 
 /**
@@ -168,9 +178,7 @@ function eco_enregistrer_questionnaire() {
 	}
 
 	$resultat = eco_bilan_resultat( $reponses );
-	update_user_meta(
-		get_current_user_id(),
-		'eco_bilan',
+	eco_membre_save_bilan(
 		array(
 			'reponses' => $reponses,
 			'score'    => $resultat['score'],
@@ -209,7 +217,7 @@ function eco_render_bilan() {
 	}
 
 	$questions = eco_bilan_questions();
-	$resultat  = eco_bilan_resultat( $reponses );
+	$resultat  = eco_bilan_resultat( $reponses, function_exists('eco_defis_points_membre') ? eco_defis_points_membre() : 0 );
 	$niveaux   = array( 1 => 'À améliorer', 2 => 'En bonne voie', 3 => 'Exemplaire' );
 	$icones    = get_stylesheet_directory_uri() . '/assets/img/impact/';
 
@@ -226,6 +234,9 @@ function eco_render_bilan() {
 				</svg>
 				<p class="eco-bilan-chiffre"><strong><?php echo esc_html( $resultat['score'] ); ?></strong> <span>/ 100</span></p>
 			</div>
+			<?php if ( $resultat['points_defis'] > 0 ) : ?>
+				<p class="eco-defis-note"><?php echo esc_html( 'Score du questionnaire : ' . $resultat['score_initial'] . '/100 · +' . $resultat['points_defis'] . ' points de défis (maximum 100).' ); ?></p>
+			<?php endif; ?>
 			<p class="eco-bilan-badge"><?php echo esc_html( $niveaux[ $resultat['niveau'] ] ); ?></p>
 			<p class="eco-bilan-message"><?php echo esc_html( $resultat['message'] ); ?></p>
 			<ol class="eco-bilan-echelle" aria-label="<?php echo esc_attr( 'Échelle : niveau ' . $niveaux[ $resultat['niveau'] ] ); ?>">

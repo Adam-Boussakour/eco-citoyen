@@ -446,3 +446,46 @@
     outline-color: var(--wp--preset--color--surface);
   }
 }
+
+/* Tablette : logo et compte sur une ligne, navigation sur une ligne dédiée. */
+@media (48rem <= width < 64rem) {
+  .eco-entete .wp-block-group.eco-header-inner {display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'logo compte' 'navigation navigation'; padding-block:var(--wp--preset--spacing--sm); gap:var(--wp--preset--spacing--sm);}
+  .eco-header-inner > .eco-logo {grid-area:logo; justify-self:start;}
+  .eco-header-inner > .wp-block-buttons {grid-area:compte; justify-self:end;}
+  .eco-header-inner > .eco-navigation {grid-area:navigation; width:100%; min-width:0;}
+  .eco-header-inner .eco-navigation .wp-block-navigation__container {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); width:100%; justify-content:space-between; gap:var(--wp--preset--spacing--xs);}
+  .eco-header-inner .eco-navigation .wp-block-navigation-item__content {justify-content:center; width:100%; box-sizing:border-box; white-space:normal; text-align:center;}
+  .eco-pied .eco-pied-colonnes {grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--wp--preset--spacing--lg);}
+}
+@media (width < 48rem) {
+  .eco-header-inner .eco-logo {max-width:100%;}
+  .eco-header-inner .wp-block-navigation-item {min-width:0;}
+  .eco-header-inner .wp-block-navigation-item__content {overflow-wrap:anywhere; line-height:1.2; min-height:48px;}
+  .eco-pied .eco-pied-liens {row-gap:var(--wp--preset--spacing--sm);}
+}
+
+/* Ordinateur étroit et tablette en paysage (64rem à 75rem) : menu resserré pour tenir sur une ligne. */
+@media (64rem <= width < 75rem) {
+  .eco-entete {
+    padding-inline: var(--wp--preset--spacing--md);
+  }
+
+  .wp-block-group.eco-header-inner {
+    gap: var(--wp--preset--spacing--sm);
+  }
+
+  .eco-navigation .wp-block-navigation__container {
+    gap: var(--wp--preset--spacing--xs);
+    flex-wrap: nowrap;
+  }
+
+  .eco-navigation .wp-block-navigation-item__content {
+    gap: var(--wp--preset--spacing--xs);
+    padding-inline: var(--wp--preset--spacing--sm);
+    white-space: nowrap;
+  }
+
+  .eco-entete .eco-compte .wp-block-button__link {
+    padding-inline: var(--wp--preset--spacing--md);
+  }
+}
