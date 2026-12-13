@@ -423,14 +423,22 @@
   .eco-navigation .wp-block-navigation__container {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
     gap: 0;
     inline-size: 100%;
   }
 
+  /* Icônes et libellés alignés en haut, que le libellé tienne sur une ou deux lignes. */
+  .eco-navigation .wp-block-navigation-item {
+    align-self: stretch;
+  }
+
   .eco-navigation .wp-block-navigation-item__content {
     inline-size: 100%;
+    block-size: 100%;
     box-sizing: border-box;
     flex-direction: column;
+    justify-content: flex-start;
     gap: var(--wp--preset--spacing--xs);
     padding-inline: var(--wp--preset--spacing--xs);
     font-size: var(--wp--preset--font-size--petite);
@@ -529,5 +537,12 @@
 
   .eco-entete .eco-compte .wp-block-button__link {
     padding-inline: var(--wp--preset--spacing--md);
+  }
+}
+
+/* Très petits écrans (320 à 383 px) : bouton Compte plus étroit pour qu'il ne dépasse pas de l'en-tête. */
+@media (width < 24rem) {
+  .eco-entete .eco-compte .wp-block-button__link {
+    padding-inline: var(--wp--preset--spacing--sm);
   }
 }

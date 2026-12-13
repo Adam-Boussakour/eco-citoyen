@@ -1181,6 +1181,27 @@ function eco_icone_et_description() {
 	}
 	$description = 'Évalue l’impact de tes habitudes et relève des défis écologiques adaptés à ton quotidien, à Bruxelles.';
 	echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
+
+	// Aperçu quand un lien du site est partagé (réseaux sociaux, messageries).
+	$url   = is_404() ? home_url( '/' ) : home_url( strtok( add_query_arg( array() ), '?' ) );
+	$image = get_stylesheet_directory_uri() . '/assets/img/accueil-velo.webp';
+	$og    = array(
+		'og:type'        => 'website',
+		'og:locale'      => 'fr_BE',
+		'og:site_name'   => get_bloginfo( 'name' ),
+		'og:title'       => wp_get_document_title(),
+		'og:description' => $description,
+		'og:url'         => $url,
+		'og:image'       => $image,
+		'og:image:type'  => 'image/webp',
+		'og:image:width' => '1229',
+		'og:image:height'=> '728',
+		'og:image:alt'   => 'Deux cyclistes et un tram partagent une rue arborée de Bruxelles.',
+	);
+	foreach ( $og as $propriete => $valeur ) {
+		echo '<meta property="' . esc_attr( $propriete ) . '" content="' . esc_attr( $valeur ) . '">' . "\n";
+	}
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 }
 add_action( 'wp_head', 'eco_icone_et_description', 1 );
 
