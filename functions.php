@@ -157,6 +157,10 @@ add_action( 'wp_enqueue_scripts', 'eco_enqueue_branche_script' );
  * Page Inscription : styles de l'encadré « Créer mon compte » (voir inc/inscription.php).
  */
 function eco_enqueue_inscription_styles() {
+    // Formulaires du compte : Inscription, Connexion (et mot de passe oublié) et modification du profil.
+    if ( ! is_admin() && ! is_page( array( 'inscription', 'connexion', 'compte' ) ) ) {
+        return;
+    }
     $relative_path = '/assets/css/components/inscription.css';
 
     wp_enqueue_style(
@@ -172,6 +176,9 @@ add_action( 'enqueue_block_assets', 'eco_enqueue_inscription_styles', 30 );
  * Page Connexion : compléments propres à l'encadré « Me connecter » (voir inc/connexion.php).
  */
 function eco_enqueue_connexion_styles() {
+    if ( ! is_admin() && ! is_page( array( 'inscription', 'connexion' ) ) ) {
+        return;
+    }
     $relative_path = '/assets/css/components/connexion.css';
 
     wp_enqueue_style(
@@ -187,12 +194,16 @@ add_action( 'enqueue_block_assets', 'eco_enqueue_connexion_styles', 30 );
  * Page Mon bilan : encadré du résultat (voir inc/bilan.php).
  */
 function eco_enqueue_bilan_styles() {
+    // Le bilan s'affiche dans le Coach (l'ancienne page Mon bilan redirige vers le Coach).
+    if ( ! is_admin() && ! is_page( 'coach' ) ) {
+        return;
+    }
     $relative_path = '/assets/css/components/bilan.css';
 
     wp_enqueue_style(
         'eco-bilan',
         get_stylesheet_directory_uri() . $relative_path,
-        array( 'eco-inscription' ),
+        array( 'eco-home' ),
         filemtime( get_stylesheet_directory() . $relative_path )
     );
 }
