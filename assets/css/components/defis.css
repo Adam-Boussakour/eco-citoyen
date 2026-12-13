@@ -1,6 +1,403 @@
 /* Composants partagés des pages Défis, Détail du défi, Défis en cours, Progrès, Historique et Compte.
    Valeurs : variables du design system (theme.json). */
 
+/* Cartes, encadré vedette, étapes et actions des Défis : règles déplacées depuis impact.css. */
+
+.eco-defis-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp--preset--spacing--lg);
+}
+
+.eco-defis-filtres a {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+}
+
+.eco-defis-encadre .eco-defi-contour,
+.eco-defis-filtres a:not([aria-current]) {
+  background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--texte);
+}
+
+.eco-defis-filtres a:not([aria-current]):hover,
+.eco-defis-encadre .eco-defi-contour:hover {
+  background: var(--wp--preset--color--fond);
+}
+
+.eco-defis-encadre :is(button:disabled, a[aria-disabled=true]) {
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--texte-discret);
+  cursor: not-allowed;
+}
+
+.eco-defi-vedette {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--wp--preset--spacing--xl);
+  align-items: stretch;
+}
+
+.eco-defi-photo-cadre {
+  position: relative;
+  border-radius: var(--wp--custom--rayon--md);
+  background: var(--wp--preset--color--fond);
+  overflow: hidden;
+  aspect-ratio: var(--wp--custom--defis--ratio-carte);
+}
+
+.eco-defi-photo-cadre img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eco-defi-photo-cadre:has(.eco-defi-photo-attente) {
+  display: grid;
+  place-items: center;
+}
+
+.eco-defi-photo-attente {
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-defi-badge-recommande {
+  position: absolute;
+  inset-block-start: var(--wp--preset--spacing--md);
+  inset-inline-start: var(--wp--preset--spacing--md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--xs);
+  background: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--surface);
+  padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--md);
+  border-radius: var(--wp--custom--rayon--full);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-defi-badge-recommande::before {
+  content: "";
+  width: var(--wp--preset--spacing--md);
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: var(--wp--custom--icones--feuille) center/contain no-repeat;
+}
+
+.eco-defi-details,
+.eco-defi-carte {
+  display: grid;
+  align-content: start;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-defi-details {
+  gap: var(--wp--preset--spacing--md);
+}
+
+.eco-defi-details h2,
+.eco-defi-carte h3,
+.eco-defis-liste-titre {
+  font-size: var(--wp--preset--font-size--moyenne);
+}
+
+.eco-defi-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-defi-badge {
+  border-radius: var(--wp--custom--rayon--full);
+  padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--sm);
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-defi-etapes {
+  list-style: none;
+  counter-reset: defi-etape;
+  display: grid;
+  gap: var(--wp--preset--spacing--sm);
+  padding: 0;
+}
+
+.eco-defi-etapes li::before {
+  content: counter(defi-etape);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--wp--preset--spacing--lg);
+  aspect-ratio: 1;
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--rayon--full);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-defi-actions {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: var(--wp--preset--spacing--md);
+}
+
+.eco-defi-actions > * {
+  flex: 1;
+  text-align: center;
+}
+
+.eco-defi-carte details summary,
+.eco-defi-details details summary {
+  color: var(--wp--preset--color--principale);
+  cursor: pointer;
+  font-weight: var(--wp--custom--hero--graisse-action);
+}
+
+.eco-defi-details details summary.wp-element-button {
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-defi-carte details[open] > * + *,
+.eco-defi-details details[open] > * + * {
+  margin-block-start: var(--wp--preset--spacing--sm);
+  text-align: start;
+}
+
+.eco-defis-grille {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--wp--preset--spacing--xl);
+}
+
+.eco-defi-carte {
+  min-width: 0;
+}
+
+.eco-defi-carte + .eco-defi-carte {
+  border-inline-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+  padding-inline-start: var(--wp--preset--spacing--lg);
+}
+
+.eco-defi-carte p,
+.eco-defis-note {
+  color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-defis-note {
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-defis-entete .eco-defi-retour img {
+  display: block;
+  width: var(--wp--custom--structure--taille-icone);
+  height: var(--wp--custom--structure--taille-icone);
+}
+
+.eco-defis-encadre .wp-block-button.is-style-outline .eco-defi-contour:not(.eco-defi-retour) {
+  padding: calc(var(--wp--preset--spacing--sm) - var(--wp--custom--bordure--fine)) calc(var(--wp--preset--spacing--md) - var(--wp--custom--bordure--fine)) !important;
+}
+
+.eco-defi-actions .wp-block-buttons:has(> .wp-block-button:nth-child(2)) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-defi-vedette .eco-defi-photo-cadre {
+  aspect-ratio: var(--wp--custom--defis--ratio-photo);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+}
+
+.eco-defi-vedette .eco-defi-photo-cadre img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.eco-defis-entete > .wp-block-buttons {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.eco-defi-etapes li {
+  counter-increment: defi-etape;
+  display: flex;
+  gap: var(--wp--preset--spacing--sm);
+  align-items: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.eco-defi-actions .wp-block-buttons .wp-block-button__link {
+  min-width: 0;
+  white-space: normal;
+}
+
+@media (width < 64rem) {
+  .eco-defis-entete > .wp-block-buttons {
+    grid-column: 2;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .eco-defis-entete:has(.wp-block-buttons > .wp-block-button:nth-child(2)) h1 {
+    grid-column: 1/-1;
+  }
+
+  .eco-defis-entete:has(.wp-block-buttons > .wp-block-button:nth-child(2)) > .wp-block-buttons {
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+
+  .eco-defi-vedette {
+    grid-template-columns: minmax(0,1fr);
+    gap: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-defis-encadre .eco-defi-vedette .eco-defi-photo-cadre {
+    min-height: 0 !important;
+    aspect-ratio: var(--wp--custom--defis--ratio-photo) !important;
+  }
+
+  .eco-defi-vedette .eco-defi-photo-cadre img {
+    height: 100%;
+  }
+
+  .eco-defi-details {
+    min-width: 0;
+  }
+
+  .eco-defi-actions .wp-block-buttons:has(> .wp-block-button:nth-child(2)) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+.eco-defis-encadre :is(.eco-defis-grille,.eco-defi-vedette,.eco-defi-details,.eco-defi-carte,.eco-defi-badges) > * {
+  margin-block: 0 !important;
+}
+
+.eco-defis-encadre .eco-defis-detail-lien .wp-block-button__link {
+  box-sizing: border-box;
+  padding: calc(var(--wp--preset--spacing--sm) - var(--wp--custom--bordure--fine)) calc(var(--wp--preset--spacing--md) - var(--wp--custom--bordure--fine)) !important;
+}
+
+.eco-defis-lien-simple .wp-block-button__link {
+  background: transparent;
+  color: var(--wp--preset--color--principale);
+  padding: 0;
+  border: 0;
+  text-align: start;
+}
+
+.eco-defis-lien-simple .wp-block-button__link:hover {
+  text-decoration: underline;
+}
+
+@media (48rem <= width < 64rem) {
+  .eco-defis-grille {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-defis-grille > .eco-defi-carte:nth-child(odd) {
+    border-inline: 0;
+    padding-inline-start: 0;
+  }
+
+  .eco-defis-grille > .eco-defi-carte:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: calc((100% - var(--wp--preset--spacing--lg))/2);
+    padding-inline: 0;
+  }
+
+  .eco-defis-grille > .eco-defi-carte {
+    position: relative;
+    border-inline-start: 0;
+    padding-inline: 0;
+  }
+
+  .eco-defis-grille > .eco-defi-carte:nth-child(even)::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-1 * var(--wp--preset--spacing--lg)/2);
+    width: var(--wp--custom--bordure--fine);
+    background: var(--wp--preset--color--fond);
+  }
+}
+
+@media (width >= 64rem) {
+  .eco-defis-grille > .eco-defi-carte {
+    position: relative;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .eco-defis-grille > .eco-defi-carte + .eco-defi-carte::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-1 * var(--wp--preset--spacing--xl)/2);
+    width: var(--wp--custom--bordure--fine);
+    background: var(--wp--preset--color--fond);
+  }
+}
+
+@media (width < 48rem) {
+  .eco-defi-vedette,
+  .eco-defis-grille {
+    grid-template-columns: minmax(0,1fr);
+    gap: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-defi-vedette .eco-defi-photo-cadre {
+    min-height: 0;
+  }
+
+  .eco-defis-filtres {
+    gap: var(--wp--preset--spacing--sm);
+  }
+
+  .eco-defis-filtres a {
+    flex: auto;
+  }
+
+  .eco-defi-carte + .eco-defi-carte {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-block-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--fond);
+    padding-block-start: var(--wp--preset--spacing--lg);
+  }
+
+  .eco-defi-actions .wp-block-buttons:has(> .wp-block-button:nth-child(2)) {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .eco-defis-grille > .eco-defi-carte {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .eco-defis-entete .wp-block-buttons .wp-block-button:not(.eco-defis-retour) {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Règles propres à ce fichier. */
+
 .eco-defis-lien-simple .wp-block-button__link {
   background: transparent;
   color: var(--wp--preset--color--principale);

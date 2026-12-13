@@ -1,6 +1,257 @@
 /* Coach : présentation des conseils (proposition principale, autres pistes, transparence de l'IA).
    Valeurs : variables du design system (theme.json). */
 
+/* Questionnaire du Coach (.eco-quiz) : règles déplacées depuis impact.css. */
+
+.eco-impact .eco-how-it-works {
+  margin-block-start: var(--wp--preset--spacing--xl);
+}
+
+.eco-quiz [hidden] {
+  display: none;
+}
+
+.eco-quiz-entete {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-quiz :is(h1, p) {
+  margin-block: 0;
+}
+
+.eco-quiz-entete > p {
+  grid-column: 1 / -1;
+  color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-quiz-avancement {
+  margin-block: var(--wp--preset--spacing--lg);
+}
+
+.eco-quiz-avancement > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--sm);
+}
+
+.eco-quiz-avancement span {
+  color: var(--wp--preset--color--principale);
+}
+
+.eco-quiz progress {
+  display: block;
+  width: 100%;
+  height: var(--wp--custom--quiz--progression);
+  margin-block-start: var(--wp--preset--spacing--sm);
+  border: 0;
+  border-radius: var(--wp--custom--rayon--full);
+  background: var(--wp--preset--color--fond);
+  accent-color: var(--wp--preset--color--principale);
+  overflow: hidden;
+}
+
+.eco-quiz progress::-webkit-progress-bar {
+  background: var(--wp--preset--color--fond);
+}
+
+.eco-quiz progress::-webkit-progress-value {
+  background: var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--rayon--full);
+}
+
+.eco-quiz-corps {
+  display: grid;
+  gap: var(--wp--preset--spacing--lg);
+  border-block-start: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--principale);
+  padding-block-start: var(--wp--preset--spacing--lg);
+}
+
+.eco-quiz fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.eco-quiz legend {
+  margin-block-end: var(--wp--preset--spacing--md);
+  padding: 0;
+  font-family: var(--wp--preset--font-family--titre);
+  font-size: var(--wp--preset--font-size--grande);
+  font-weight: var(--wp--custom--carte--graisse-titre);
+}
+
+.eco-quiz legend:focus {
+  outline: none;
+}
+
+.eco-quiz-choix {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--sm);
+  margin-block-end: var(--wp--preset--spacing--md);
+  padding: var(--wp--preset--spacing--md);
+  border: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--texte);
+  border-radius: var(--wp--custom--rayon--sm);
+  cursor: pointer;
+}
+
+.eco-quiz-choix:has(input:checked) {
+  border-color: var(--wp--preset--color--principale);
+  background: var(--wp--preset--color--fond);
+  color: var(--wp--preset--color--principale);
+}
+
+.eco-quiz-choix input {
+  position: absolute;
+  opacity: 0;
+}
+
+.eco-quiz :is(a, button, summary):focus-visible,
+.eco-quiz-choix:has(input:focus-visible) {
+  outline: var(--wp--custom--bordure--focus) solid var(--wp--preset--color--principale);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+.eco-quiz .eco-quiz-instruction {
+  color: var(--wp--preset--color--texte-discret);
+  font-size: var(--wp--preset--font-size--petite);
+}
+
+.eco-quiz-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, var(--wp--custom--quiz--bouton)));
+  justify-content: end;
+  gap: var(--wp--preset--spacing--sm);
+  margin-block-start: var(--wp--preset--spacing--md);
+}
+
+.eco-quiz-actions button {
+  min-block-size: var(--wp--preset--spacing--xxl);
+  cursor: pointer;
+}
+
+.eco-quiz-actions button:only-child {
+  grid-column: -2 / -1;
+}
+
+.eco-quiz-actions .eco-quiz-precedent,
+.eco-quiz-actions .eco-quiz-precedent:hover {
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--texte);
+  background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--texte);
+}
+
+.eco-quiz-aide {
+  display: grid;
+  align-content: start;
+  gap: var(--wp--preset--spacing--md);
+  text-align: center;
+}
+
+.eco-quiz-picto {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: var(--wp--custom--carte--taille-cercle);
+  height: var(--wp--custom--carte--taille-cercle);
+  border-radius: var(--wp--custom--rayon--full);
+  background: var(--wp--preset--color--fond);
+}
+
+.eco-quiz-aide-titre,
+.eco-quiz summary {
+  color: var(--wp--preset--color--principale);
+}
+
+.eco-quiz summary {
+  cursor: pointer;
+  font-weight: var(--wp--custom--hero--graisse-action);
+}
+
+.eco-quiz-explication {
+  display: none;
+}
+
+.eco-quiz-explication,
+.eco-quiz details {
+  text-align: start;
+}
+
+.eco-quiz-explication > p + p,
+.eco-quiz details > p {
+  margin-block-start: var(--wp--preset--spacing--sm);
+}
+
+.eco-quiz-rappel {
+  padding: var(--wp--preset--spacing--sm);
+  background: var(--wp--preset--color--fond);
+  border-radius: var(--wp--custom--rayon--sm);
+}
+
+.eco-parcours-cartes .wp-block-group.eco-card.eco-card--step {
+  border-color: var(--wp--preset--color--principale);
+  border-width: var(--wp--custom--bordure--focus);
+}
+
+.eco-parcours-cartes .eco-card--step p:not(.eco-step-number) {
+  color: var(--wp--preset--color--texte-discret);
+}
+
+.eco-parcours-cartes .eco-steps-intro {
+  text-align: center;
+  color: var(--wp--preset--color--texte-discret);
+  margin-block: 0 var(--wp--preset--spacing--xl);
+}
+
+.eco-parcours-cartes:has(.eco-steps-intro) .eco-steps-title {
+  margin-block-end: var(--wp--preset--spacing--sm);
+}
+
+@media (width < 64rem) {
+  .eco-quiz-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eco-quiz legend {
+    font-size: var(--wp--preset--font-size--moyenne);
+  }
+}
+
+@media (width >= 64rem) {
+  .eco-quiz-corps {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .eco-quiz-aide {
+    padding-inline-start: var(--wp--preset--spacing--lg);
+    border-inline-start: var(--wp--custom--bordure--fine) solid var(--wp--preset--color--principale);
+  }
+
+  .eco-quiz-explication {
+    display: block;
+  }
+
+  .eco-quiz-explication-mobile,
+  .eco-quiz-rappel {
+    display: none;
+  }
+}
+
+@media (width < 48rem) {
+  #eco-coach-parcours .eco-coach-actions > .wp-element-button {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+}
+
+/* Règles propres à ce fichier. */
+
 #eco-coach-parcours .eco-coach-conseils-entete {
   display: grid;
   grid-template-columns: minmax(0,1fr) auto auto;

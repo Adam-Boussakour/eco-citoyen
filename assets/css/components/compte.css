@@ -1,6 +1,40 @@
 /* Page Compte : identité, raccourcis, formulaire de profil.
    Valeurs : variables du design system (theme.json). */
 
+/* Ajustements de la page Compte : règles déplacées depuis impact.css. */
+
+.eco-compte-prive .eco-compte-bas .wp-element-button,
+.eco-compte-formulaire .eco-compte-form-actions .wp-element-button {
+  min-height: 0 !important;
+}
+
+.eco-compte-prive .eco-compte-bas .wp-element-button:not(.eco-defi-contour),
+.eco-compte-formulaire .eco-compte-form-actions .wp-element-button:not(.eco-defi-contour) {
+  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--md) !important;
+}
+
+.eco-compte-prive .eco-compte-bas .wp-element-button.eco-defi-contour,
+.eco-compte-formulaire .eco-compte-form-actions .wp-element-button.eco-defi-contour {
+  padding: calc(var(--wp--preset--spacing--sm) - var(--wp--custom--bordure--fine)) calc(var(--wp--preset--spacing--md) - var(--wp--custom--bordure--fine)) !important;
+}
+
+@media (width < 48rem) {
+  .eco-compte-raccourci-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .eco-compte-info-ligne {
+    flex-wrap: wrap;
+  }
+
+  .eco-compte-valeur {
+    text-align: start;
+  }
+}
+
+/* Règles propres à ce fichier. */
+
 .eco-compte-prive {
   display: grid;
   gap: var(--wp--preset--spacing--lg);
