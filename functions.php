@@ -94,11 +94,15 @@ function eco_render_motif() {
 add_shortcode( 'eco_motif', 'eco_render_motif' );
 
 /**
- * Zone contact : fond blanc + motif de feuilles vertes (comme l'introduction), sauf sur Mon impact et Mon bilan (fond blanc uni).
+ * Zone contact : motif de feuilles vertes sur fond blanc, seulement sur l'accueil, Inscription et Connexion.
+ * Sur les autres pages, elle garde son fond blanc uni.
  */
 function eco_zone_contact_motif( $html, $block ) {
     $classes = $block['attrs']['className'] ?? '';
     if ( ! preg_match( '/(?:^|\s)eco-zone-contact(?:\s|$)/', $classes ) ) {
+        return $html;
+    }
+    if ( ! is_front_page() && ! is_page( array( 'inscription', 'connexion' ) ) ) {
         return $html;
     }
 
