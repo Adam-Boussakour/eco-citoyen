@@ -3,9 +3,6 @@
 
 .eco-entete {
   padding-inline: var(--wp--preset--spacing--lg);
-}
-
-.eco-entete {
   background: var(--wp--preset--color--principale);
   color: var(--wp--preset--color--surface);
 }
@@ -29,9 +26,6 @@
   background: var(--wp--preset--color--surface);
   border-radius: var(--wp--custom--rayon--sm);
   padding: var(--wp--preset--spacing--sm);
-}
-
-.eco-logo a {
   display: inline-flex;
   align-items: center;
   gap: var(--wp--preset--spacing--sm);
@@ -140,74 +134,6 @@
 .wp-block-group.eco-page-main {
   padding: var(--wp--preset--spacing--md) var(--wp--preset--spacing--lg) var(--wp--preset--spacing--xxl);
   margin-block: 0;
-}
-
-@media (48rem <= width < 64rem) {
-  .eco-entete {
-    padding-inline: var(--wp--preset--spacing--md);
-  }
-
-  .eco-entete .eco-logo {
-    font-size: var(--wp--preset--font-size--moyenne);
-  }
-
-  .eco-navigation .wp-block-navigation__container,
-  .eco-navigation .wp-block-navigation-item__content {
-    gap: var(--wp--preset--spacing--xs);
-  }
-
-  .eco-navigation .wp-block-navigation-item__content {
-    padding-inline: var(--wp--preset--spacing--xs);
-  }
-
-  .eco-navigation .wp-block-navigation-item__content::before {
-    width: var(--wp--preset--spacing--md);
-    height: var(--wp--preset--spacing--md);
-  }
-}
-
-@media (width < 48rem) {
-  .wp-site-blocks:has(.eco-entete) {
-    padding-block-end: calc(var(--wp--custom--structure--hauteur-barre) + env(safe-area-inset-bottom));
-  }
-
-  .eco-entete .eco-navigation {
-    min-block-size: var(--wp--custom--structure--hauteur-barre);
-    box-sizing: border-box;
-    background: var(--wp--preset--color--surface);
-    color: var(--wp--preset--color--texte);
-    border-block-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--texte-discret);
-  }
-
-  .wp-site-blocks .eco-entete .eco-navigation {
-    position: fixed;
-    inset-inline: 0;
-    inset-block-end: 0;
-    z-index: var(--wp--custom--plan--barre);
-    padding-block-end: env(safe-area-inset-bottom);
-  }
-
-  .eco-navigation .wp-block-navigation__container {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0;
-    inline-size: 100%;
-  }
-
-  .eco-navigation .wp-block-navigation-item__content {
-    inline-size: 100%;
-    box-sizing: border-box;
-    flex-direction: column;
-    gap: var(--wp--preset--spacing--xs);
-    padding-inline: var(--wp--preset--spacing--xs);
-    font-size: var(--wp--preset--font-size--petite);
-    text-align: center;
-  }
-
-  .eco-entete .eco-navigation a:focus-visible {
-    outline-color: var(--wp--preset--color--principale);
-    outline-offset: calc(-1 * var(--wp--preset--spacing--xs));
-  }
 }
 
 .eco-pied {
@@ -403,7 +329,119 @@
   }
 }
 
+@media (48rem <= width < 64rem) {
+  .eco-entete {
+    padding-inline: var(--wp--preset--spacing--md);
+  }
+
+  .eco-entete .eco-logo {
+    font-size: var(--wp--preset--font-size--moyenne);
+  }
+
+  .eco-navigation .wp-block-navigation__container,
+  .eco-navigation .wp-block-navigation-item__content {
+    gap: var(--wp--preset--spacing--xs);
+  }
+
+  .eco-navigation .wp-block-navigation-item__content {
+    padding-inline: var(--wp--preset--spacing--xs);
+  }
+
+  .eco-navigation .wp-block-navigation-item__content::before {
+    width: var(--wp--preset--spacing--md);
+    height: var(--wp--preset--spacing--md);
+  }
+
+  /* Tablette : logo et compte sur une ligne, navigation sur une ligne dédiée. */
+  .eco-entete .wp-block-group.eco-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "logo compte" "navigation navigation";
+    padding-block: var(--wp--preset--spacing--sm);
+    gap: var(--wp--preset--spacing--sm);
+  }
+
+  .eco-header-inner > .eco-logo {
+    grid-area: logo;
+    justify-self: start;
+  }
+
+  .eco-header-inner > .wp-block-buttons {
+    grid-area: compte;
+    justify-self: end;
+  }
+
+  .eco-header-inner > .eco-navigation {
+    grid-area: navigation;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .eco-header-inner .eco-navigation .wp-block-navigation__container {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--wp--preset--spacing--xs);
+  }
+
+  .eco-header-inner .eco-navigation .wp-block-navigation-item__content {
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .eco-pied .eco-pied-colonnes {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: var(--wp--preset--spacing--lg);
+  }
+}
+
 @media (width < 48rem) {
+  .wp-site-blocks:has(.eco-entete) {
+    padding-block-end: calc(var(--wp--custom--structure--hauteur-barre) + env(safe-area-inset-bottom));
+  }
+
+  .eco-entete .eco-navigation {
+    min-block-size: var(--wp--custom--structure--hauteur-barre);
+    box-sizing: border-box;
+    background: var(--wp--preset--color--surface);
+    color: var(--wp--preset--color--texte);
+    border-block-start: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--texte-discret);
+  }
+
+  .wp-site-blocks .eco-entete .eco-navigation {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--wp--custom--plan--barre);
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+
+  .eco-navigation .wp-block-navigation__container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    inline-size: 100%;
+  }
+
+  .eco-navigation .wp-block-navigation-item__content {
+    inline-size: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: var(--wp--preset--spacing--xs);
+    padding-inline: var(--wp--preset--spacing--xs);
+    font-size: var(--wp--preset--font-size--petite);
+    text-align: center;
+  }
+
+  .eco-entete .eco-navigation a:focus-visible {
+    outline-color: var(--wp--preset--color--principale);
+    outline-offset: calc(-1 * var(--wp--preset--spacing--xs));
+  }
+
   .eco-pied-identite {
     text-align: center;
   }
@@ -448,27 +486,28 @@
   .eco-pied-contact .wp-block-button__link:focus-visible {
     outline-color: var(--wp--preset--color--surface);
   }
+
+  .eco-header-inner .eco-logo {
+    max-width: 100%;
+  }
+
+  .eco-header-inner .wp-block-navigation-item {
+    min-width: 0;
+  }
+
+  .eco-header-inner .wp-block-navigation-item__content {
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+    min-height: var(--wp--preset--spacing--xxl);
+  }
+
+  .eco-pied .eco-pied-liens {
+    row-gap: var(--wp--preset--spacing--sm);
+  }
 }
 
-/* Tablette : logo et compte sur une ligne, navigation sur une ligne dédiée. */
-@media (48rem <= width < 64rem) {
-  .eco-entete .wp-block-group.eco-header-inner {display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'logo compte' 'navigation navigation'; padding-block:var(--wp--preset--spacing--sm); gap:var(--wp--preset--spacing--sm);}
-  .eco-header-inner > .eco-logo {grid-area:logo; justify-self:start;}
-  .eco-header-inner > .wp-block-buttons {grid-area:compte; justify-self:end;}
-  .eco-header-inner > .eco-navigation {grid-area:navigation; width:100%; min-width:0;}
-  .eco-header-inner .eco-navigation .wp-block-navigation__container {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); width:100%; justify-content:space-between; gap:var(--wp--preset--spacing--xs);}
-  .eco-header-inner .eco-navigation .wp-block-navigation-item__content {justify-content:center; width:100%; box-sizing:border-box; white-space:normal; text-align:center;}
-  .eco-pied .eco-pied-colonnes {grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--wp--preset--spacing--lg);}
-}
-@media (width < 48rem) {
-  .eco-header-inner .eco-logo {max-width:100%;}
-  .eco-header-inner .wp-block-navigation-item {min-width:0;}
-  .eco-header-inner .wp-block-navigation-item__content {overflow-wrap:anywhere; line-height:1.2; min-height:var(--wp--preset--spacing--xxl);}
-  .eco-pied .eco-pied-liens {row-gap:var(--wp--preset--spacing--sm);}
-}
-
-/* Ordinateur étroit et tablette en paysage (64rem à 75rem) : menu resserré pour tenir sur une ligne. */
 @media (64rem <= width < 75rem) {
+  /* Ordinateur étroit et tablette en paysage (64rem à 75rem) : menu resserré pour tenir sur une ligne. */
   .eco-entete {
     padding-inline: var(--wp--preset--spacing--md);
   }
