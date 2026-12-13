@@ -1,3 +1,6 @@
+/* Composants communs : motif de feuilles (.eco-motif), surtitre, carte blanche (.eco-surface) et bouton contour. Chargée sur toutes les pages.
+   Valeurs : variables du design system (theme.json). */
+
 .eco-motif {
   position: relative;
   isolation: isolate;

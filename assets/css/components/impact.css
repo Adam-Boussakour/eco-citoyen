@@ -1,3 +1,6 @@
+/* Parcours membre partagé : questionnaire du Coach (.eco-quiz), encadrés et cartes des Défis, bouton retour, zone de contact, pages d'information. Chargée sur toutes les pages. Le nom vient de l'ancienne page « Mon impact ».
+   Valeurs : variables du design system (theme.json). */
+
 .eco-impact {
   margin-block: 0;
 }
