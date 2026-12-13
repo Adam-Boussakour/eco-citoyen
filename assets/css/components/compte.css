@@ -41,7 +41,7 @@
 }
 
 .eco-compte-prive>* {
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-compte-prive h2,
@@ -59,7 +59,7 @@
 }
 
 .eco-compte-profil-chiffres>* {
-  margin: 0 !important;
+  margin: 0;
   min-width: 0;
 }
 
@@ -107,7 +107,7 @@
 }
 
 .eco-compte-statistiques>.eco-progres-stat {
-  margin: 0 !important;
+  margin: 0;
   min-width: 0;
 }
 
@@ -124,7 +124,7 @@
   gap: var(--wp--preset--spacing--sm);
   min-height: var(--wp--custom--carte--taille-icone);
   padding-block: var(--wp--preset--spacing--sm);
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-compte-info-ligne+.eco-compte-info-ligne,
@@ -134,7 +134,7 @@
 
 .eco-compte-info-ligne>*,
 .eco-compte-raccourci>* {
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-compte-info-ligne>p {
@@ -208,7 +208,7 @@
 }
 
 .eco-compte-bas>* {
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-compte-rappel {
@@ -382,13 +382,13 @@
 
 .eco-compte-prive .eco-progres-colonnes>.eco-progres-colonne,
 .eco-compte-formulaire .eco-progres-colonnes>.eco-progres-colonne {
-  margin-block: 0 !important;
+  margin-block: 0;
 }
 
 .entry-content>.eco-zone-contact {
   width: 100%;
   max-width: 100% !important;
-  margin-inline: 0 !important;
+  margin-inline: 0;
 }
 
 .eco-compte-prive .eco-compte-bas .wp-element-button,
@@ -407,7 +407,7 @@
 }
 
 .eco-compte-prive .eco-progres-colonne .eco-progres-sous-entete>.wp-block-buttons {
-  margin: 0 !important;
+  margin: 0;
 }
 
 .eco-compte-prive .eco-defi-reussi {

@@ -266,8 +266,8 @@
   }
 
   .eco-defis-encadre .eco-defi-vedette .eco-defi-photo-cadre {
-    min-height: 0 !important;
-    aspect-ratio: var(--wp--custom--defis--ratio-photo) !important;
+    min-height: 0;
+    aspect-ratio: var(--wp--custom--defis--ratio-photo);
   }
 
   .eco-defi-vedette .eco-defi-photo-cadre img {

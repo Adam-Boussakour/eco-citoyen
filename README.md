@@ -59,15 +59,13 @@ Cette livraison couvre le socle graphique, la page Accueil et le questionnaire d
 - `assets/css/components/card.css` : cartes, grille, survol, focus et centrage de la dernière carte en tablette.
 - `assets/css/components/hero.css` : introduction, bouton principal et image responsive.
 - `assets/css/components/site-chrome.css` : en-tête, barre de navigation fixe en bas sur mobile et pied de page.
-- `assets/css/components/commun.css` regroupe le motif, le surtitre et la carte blanche.
+- `assets/css/components/commun.css` regroupe les composants communs : motif, surtitre, carte blanche, bouton contour, encadré et en-tête des pages, bouton retour, zone de contact et pages d’information.
 - `assets/css/components/accueil.css` organise les sections de la page Accueil.
 - `assets/css/components/form.css` met en forme les champs du formulaire de contact.
-- `assets/css/components/impact.css` met en page le questionnaire et son panneau d’aide.
 - `assets/css/components/parcours.css` et `coach.css` : mise en page du parcours membre et présentation des conseils du Coach.
 - `assets/css/components/defis.css`, `defis-suivi.css` et `defis-en-cours.css` : pages Défis, Détail du défi et Mes défis en cours.
 - `assets/css/components/progres.css`, `progres-historique.css` et `compte.css` : pages Progrès, Historique des défis et Compte.
 - Ces huit feuilles sont chargées par `eco_enqueue_parcours_styles` (`functions.php`), uniquement sur les pages qui les utilisent.
-- `assets/js/impact.js` gère la progression du quiz, le focus et la redirection vers Mon bilan.
 - `functions.php` : chargement des styles des composants et marquage du lien de navigation actif.
 - `patterns/eco-accueil-introduction.php`, `patterns/eco-accueil-sections.php` et `patterns/eco-etapes.php` fournissent les compositions d’introduction, de présentation et d’étapes.
 - `patterns/eco-contact.php` et `patterns/eco-questionnaire.php` fournissent le formulaire de contact et le questionnaire de Mon impact.
