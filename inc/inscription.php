@@ -31,7 +31,7 @@ $GLOBALS['eco_inscription'] = array(
  * qui peut modifier le contenu dans WordPress).
  */
 function eco_est_connecte_au_site() {
-	return function_exists( 'eco_membre_current_id' ) && eco_membre_current_id() > 0;
+	return eco_membre_current_id() > 0;
 }
 
 function eco_url_page( $slug ) {
@@ -49,7 +49,7 @@ function eco_destination_privee( $slug, $params = array() ) {
 	if ( 'impact' === $slug ) { $slug = 'coach'; }
 	$url = eco_url_page( $slug );
 	$args = array();
-	if ( 'detail-du-defi' === $slug && isset( $params['defi'] ) && is_string( $params['defi'] ) && in_array( $params['defi'], array( 'vegetal', 'portions', 'bouger', 'proteines' ), true ) ) {
+	if ( 'detail-du-defi' === $slug && isset( $params['defi'] ) && is_string( $params['defi'] ) && in_array( $params['defi'], eco_defis_ids_actifs(), true ) ) {
 		$args['defi'] = $params['defi'];
 	}
 	if ( 'compte' === $slug && ( $params['modifier'] ?? '' ) === '1' ) { $args['modifier'] = '1'; }
