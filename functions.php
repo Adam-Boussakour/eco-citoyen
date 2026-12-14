@@ -1177,8 +1177,9 @@ add_action( 'init', 'eco_retire_ancien_parcours', 20 );
  * Accord des compteurs (Compte, Progrès) : « 1 défi terminé », « 0 défi en cours », « 1 étape réalisée au total ».
  */
 function eco_progres_stat_accord( $html, $block ) {
-	$classes = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
-	if ( false === strpos( $classes, 'eco-progres-stat' ) ) {
+	// Classe exacte : le conteneur « eco-progres-statistiques » ne doit pas être accordé avec le premier nombre.
+	$classes = preg_split( '/\s+/', $block['attrs']['className'] ?? '' );
+	if ( ! in_array( 'eco-progres-stat', $classes, true ) ) {
 		return $html;
 	}
 	$html = do_shortcode( $html ); // Le compteur est un code court : on le calcule ici pour connaître le nombre.

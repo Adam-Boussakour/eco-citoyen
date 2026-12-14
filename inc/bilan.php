@@ -113,7 +113,7 @@ function eco_bilan_resultat( $reponses, $bonus = 0 ) {
 		'points_defis' => $bonus,
 		'niveau'   => $score >= 67 ? 3 : ( $score >= 34 ? 2 : 1 ),
 		'message'  => $message,
-		'forts'    => $forts ? $forts : array( 'Tu as encore de belles possibilités de progression.' ),
+		'forts'    => $forts ? $forts : array( 'Tu as fait le premier pas : ton bilan est réalisé.' ),
 		'explorer' => $explorer ? $explorer : array( 'Continue à maintenir tes bonnes habitudes !' ),
 	);
 }
