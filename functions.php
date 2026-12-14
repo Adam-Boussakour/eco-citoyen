@@ -925,9 +925,27 @@ add_shortcode('eco_defis_en_cours',function(){
         $html.='<article class="eco-defi-suivi-carte" id="eco-suivi-'.esc_attr($key).'"><figure class="eco-defi-photo-cadre">'.wp_get_attachment_image($photos[$key],'large',false,array('class'=>'eco-defi-photo','alt'=>$defi['photo_alt']??'')).'</figure><div class="eco-defi-suivi-meta"><span class="eco-defi-badge">En cours</span><span>Durée : '.esc_html($defi['duration']).'</span></div><h2>'.esc_html($defi['title']).'</h2><p class="eco-defi-suivi-description">'.esc_html($defi['description']).'</p>'.eco_defis_checklist($key,$defi,$record,$preview).'</article>';
     }
     $message=(!$preview&&isset($_GET['termine'])&&eco_defis_stats_membre($id)['defis_termines']>0)?'<p class="eco-defi-reussi" role="status">Bravo ! Défi terminé : +10 points gagnés.</p>':'';
-    if(!$html)return $message.'<div class="eco-defis-vide"><h2>Aucun défi en cours</h2><p>'.( $id && eco_defis_stats_membre( $id )['defis_termines'] > 0 ? 'Choisis ton prochain défi et continue à améliorer ton score.' : 'Choisis un premier défi et commence à améliorer ton score.' ).'</p><a class="wp-element-button" href="'.esc_url(home_url('/defis/')).'">Découvrir les défis</a></div>';
+    if (!$html) return '<div class="eco-defis-vide eco-defis-suivi-vide">'.$message.'<h1 class="wp-block-heading">Aucun défi en cours</h1><p>Choisis ton prochain défi et continue à améliorer ton score.</p><a class="wp-element-button" href="'.esc_url(home_url('/defis/')).'">Découvrir les défis</a></div>';
     return $message.($preview?'<p class="eco-defis-note">Aperçu de la maquette : exemples non enregistrés.</p>':'').'<div class="eco-defis-suivi"><div class="eco-defis-suivi-grille">'.$html.'</div></div>';
 });
+// En l'absence de défi, ne conserver que l'état vide dans l'encadré Gutenberg de suivi.
+// Le marqueur est produit exclusivement par le shortcode du membre, jamais par l'aperçu ni la vue visiteur.
+add_filter( 'render_block', function ( $html, $block ) {
+    if ( is_admin() || ! is_page( 'mes-defis-en-cours' ) || 'core/group' !== ( $block['blockName'] ?? '' ) ) {
+        return $html;
+    }
+    $classes = preg_split( '/\s+/', $block['attrs']['className'] ?? '' );
+    if ( ! in_array( 'eco-defis-encadre', $classes, true ) || false === strpos( $html, 'eco-defis-suivi-vide' ) ) {
+        return $html;
+    }
+    // Garder les attributs de l'encadré (layout, fond et styles) et le retour du shortcode.
+    if ( preg_match( '~^(\s*<(section|div)\b[^>]*>).*?(</\2>\s*)$~s', $html, $wrapper )
+        && preg_match( '~<div class="eco-defis-vide eco-defis-suivi-vide">.*?</div>~s', $html, $empty ) ) {
+        return $wrapper[1] . $empty[0] . $wrapper[3];
+    }
+    return $html;
+}, 20, 2 );
+
 add_action('wp_footer',function(){if(!is_page('mes-defis-en-cours'))return; ?>
 <script>
 (function(){document.querySelectorAll('.eco-defi-checklist').forEach(function(form){

@@ -270,3 +270,8 @@
   cursor: default;
   opacity: 1;
 }
+
+/* L'état vide remplace le titre et les actions de suivi de la page. */
+.eco-defis-suivi-vide h1 {
+  font-size: var(--wp--preset--font-size--grande);
+}
