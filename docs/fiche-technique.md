@@ -123,7 +123,7 @@ Le calcul devra être documenté et reproductible. Tant qu'aucune méthode adapt
 
 L'IA ne sera pas responsable du calcul du score : celui-ci reposera sur le barème à définir. Les données envoyées seront limitées aux informations utiles, sans transmettre inutilement l'identité ou l'adresse e-mail du compte. En cas d'indisponibilité, un message clair et des conseils généraux préparés à l'avance sont proposés comme solution de repli.
 
-La génération de défis par IA reste une possibilité à discuter. Pour préparer une première version réalisable, un catalogue de défis rédigés par l'équipe est proposé, mais ce choix n'est pas encore confirmé.
+**Choix des défis (décision de l'équipe).** Les défis ne sont pas générés par l'IA : ils viennent d'un catalogue rédigé par l'équipe. Ils sont communs à tous les membres et ne dépendent pas du bilan. Chaque défi terminé ajoute 10 points au score. La personnalisation se fait dans le bilan et dans les conseils du coach.
 
 ## 9. Contraintes
 
