@@ -13,7 +13,7 @@
 <!-- wp:group {"tagName":"section","className":"eco-accueil-presentation","layout":{"type":"default"}} -->
 <section class="wp-block-group eco-accueil-presentation">
 <!-- wp:image {"className":"eco-accueil-potager","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full eco-accueil-potager"><img src="<?php echo esc_url( ( wp_get_attachment_url( 35 ) ?: get_stylesheet_directory_uri() . '/assets/img/accueil/potager.webp' ) ); ?>" alt="Des jeunes cultivent un potager collectif entouré d’immeubles."/></figure>
+<figure class="wp-block-image size-full eco-accueil-potager"><img src="<?php echo esc_url( ( wp_get_attachment_url( 35 ) ?: get_stylesheet_directory_uri() . '/assets/img/accueil/potager.webp' ) ); ?>" alt="Des jeunes cultivent un potager collectif entouré d’immeubles."/><figcaption class="wp-element-caption">Illustration générée par IA (ChatGPT), décembre 2026</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"className":"eco-accueil-mission","layout":{"type":"default"}} -->
