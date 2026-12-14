@@ -258,14 +258,6 @@
   }
 }
 
-.eco-defi-reussi {
-  color: var(--wp--preset--color--principale);
-  background: var(--wp--preset--color--fond);
-  padding: var(--wp--preset--spacing--sm);
-  border-radius: var(--wp--custom--rayon--sm);
-  font-weight: 600;
-}
-
 .eco-defi-check input:disabled {
   cursor: default;
   opacity: 1;

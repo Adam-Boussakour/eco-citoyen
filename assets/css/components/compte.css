@@ -410,13 +410,6 @@
   margin: 0;
 }
 
-.eco-compte-prive .eco-defi-reussi {
-  color: var(--wp--preset--color--principale);
-  background: var(--wp--preset--color--fond);
-  padding: var(--wp--preset--spacing--sm);
-  border-radius: var(--wp--custom--rayon--sm);
-}
-
 /* Suppression du compte : zone séparée sous le formulaire de profil, puis écran de confirmation. */
 .eco-compte-danger {
   display: grid;

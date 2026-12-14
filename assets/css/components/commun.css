@@ -270,3 +270,30 @@ a.eco-quiz-retour img {
   background: rgb(0 0 0 / 55%);
   border-radius: 0 0 var(--wp--custom--rayon--md) var(--wp--custom--rayon--md);
 }
+
+/* Messages vides et confirmations (Défis, Progrès, Compte) : chargés partout pour éviter un bloc sans style. */
+.eco-defis-vide {
+  display: grid;
+  justify-items: start;
+  gap: var(--wp--preset--spacing--sm);
+  padding-block: var(--wp--preset--spacing--lg);
+}
+
+.eco-defis-vide>* {
+  margin: 0;
+}
+
+.eco-defis-vide .wp-block-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp--preset--spacing--sm);
+  margin-block-start: var(--wp--preset--spacing--sm);
+}
+
+.eco-defi-reussi {
+  color: var(--wp--preset--color--principale);
+  background: var(--wp--preset--color--fond);
+  padding: var(--wp--preset--spacing--sm);
+  border-radius: var(--wp--custom--rayon--sm);
+  font-weight: 600;
+}
