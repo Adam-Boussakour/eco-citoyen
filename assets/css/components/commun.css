@@ -252,3 +252,21 @@ a.eco-quiz-retour img {
 .eco-page-info .eco-defis-encadre li + li {
   margin-block-start: var(--wp--preset--spacing--xs);
 }
+
+/* Légende IA des images (Accueil, Inscription, Connexion) : posée en bas de l'image, comme sur les défis. */
+.wp-block-image:has(> .wp-element-caption) {
+  position: relative;
+}
+
+.wp-block-image > .wp-element-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #fff;
+  text-align: start;
+  background: rgb(0 0 0 / 55%);
+  border-radius: 0 0 var(--wp--custom--rayon--md) var(--wp--custom--rayon--md);
+}
