@@ -158,7 +158,7 @@ function eco_traiter_inscription() {
 		$erreurs['mot_de_passe'] = 'Ton mot de passe doit contenir au moins 12 caractères, dont un chiffre.';
 	}
 	if ( ! $valeurs['conditions'] ) {
-		$erreurs['conditions'] = 'Accepte les conditions d’utilisation pour créer ton compte.';
+		$erreurs['conditions'] = 'Coche la case pour confirmer que tu as lu la page Données personnelles.';
 	}
 
 	if ( ! $erreurs ) {
@@ -234,7 +234,7 @@ function eco_render_inscription() {
 		<p class="eco-case<?php echo isset( $erreurs['conditions'] ) ? ' eco-champ--erreur' : ''; ?>">
 			<input id="eco-inscription-conditions" name="conditions" type="checkbox" value="1" required<?php checked( $conditions ); ?>
 				<?php echo isset( $erreurs['conditions'] ) ? ' aria-invalid="true" aria-describedby="eco-inscription-conditions-erreur"' : ''; ?>>
-			<label for="eco-inscription-conditions">J’accepte les conditions d’utilisation et la politique de confidentialité.</label>
+			<label for="eco-inscription-conditions">J’ai lu la page <a href="<?php echo esc_url( eco_url_page( 'donnees-personnelles' ) ); ?>">Données personnelles</a>.</label>
 			<?php if ( isset( $erreurs['conditions'] ) ) : ?>
 				<span id="eco-inscription-conditions-erreur" class="eco-form-erreur"><?php echo esc_html( $erreurs['conditions'] ); ?></span>
 			<?php endif; ?>
