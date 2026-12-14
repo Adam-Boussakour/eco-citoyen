@@ -137,7 +137,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"eco-accueil-source"} -->
-<p class="eco-accueil-source">Source : <a href="https://www.europarl.europa.eu/pdfs/news/expert/2020/12/story/20201208STO93327/20201208STO93327_fr.pdf#page=3">Parlement européen</a></p>
+<p class="eco-accueil-source">Source : <a href="https://www.europarl.europa.eu/pdfs/news/expert/2020/12/story/20201208STO93327/20201208STO93327_fr.pdf#page=2">Parlement européen</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
