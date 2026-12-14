@@ -13,7 +13,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>N’hésite pas à nous contacter. Nous sommes là pour t’accompagner !</p>
+<p>N’hésite pas à nous contacter, pour une question sur le site, une erreur à signaler ou une demande sur tes données. Nous sommes là pour t’accompagner !</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"eco-contact-carte","layout":{"type":"default"}} -->
