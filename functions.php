@@ -708,6 +708,17 @@ add_action( 'template_redirect', function () { if ( is_page( 'detail-du-defi' ) 
 
 // Mes défis en cours : données privées, enregistrées dans la progression du membre.
 function eco_defis_ids_actifs() { return array('vegetal','portions','bouger','proteines'); }
+/** Photo d'un défi retrouvée par son nom dans la médiathèque (photo_slug du catalogue), sans numéro écrit en dur. */
+function eco_defis_photo_id( $key ) {
+    static $ids = array();
+    if ( ! array_key_exists( $key, $ids ) ) {
+        $slug  = eco_defis_catalogue()[ $key ]['photo_slug'] ?? '';
+        // Recherche par nom seul : get_page_by_path() échoue si l'image est rattachée à une page.
+        $found = $slug ? get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'name' => $slug, 'numberposts' => 1, 'fields' => 'ids' ) ) : array();
+        $ids[ $key ] = $found ? (int) $found[0] : 0;
+    }
+    return $ids[ $key ];
+}
 function eco_defis_membre_progression( $id ) {
     if ( ! $id || ! function_exists('eco_membre_progression_brute') ) { return array(); }
     $raw = eco_membre_progression_brute( $id );
@@ -847,12 +858,12 @@ add_shortcode('eco_defis_en_cours',function(){
     $preview=current_user_can('edit_posts')&&isset($_GET['apercu'])&&$_GET['apercu']==='1';
     if(!$id&&!$preview)return '<div class="eco-defis-vide"><h2>Connecte-toi pour retrouver tes défis</h2><p>Tes défis en cours sont enregistrés dans ton compte personnel.</p><a class="wp-element-button" href="'.esc_url(add_query_arg('redirect_to',home_url('/mes-defis-en-cours/'),home_url('/connexion/'))).'">Me connecter</a></div>';
     $data=$preview?array('defis'=>array('bouger'=>array('statut'=>'en_cours','etapes'=>array(0,1)),'proteines'=>array('statut'=>'en_cours','etapes'=>array(0)))):eco_defis_membre_progression($id);
-    $defis=eco_defis_catalogue();$photos=array('vegetal'=>1079,'portions'=>1078,'bouger'=>1080,'proteines'=>1077);$html='';
+    $defis=eco_defis_catalogue();$html='';
     foreach(eco_defis_ids_actifs() as $key){
         $record=$data['defis'][$key]??null;
         if(!is_array($record)||($record['statut']??'')!=='en_cours') continue;
         $defi=$defis[$key];
-        $html.='<article class="eco-defi-suivi-carte" id="eco-suivi-'.esc_attr($key).'"><figure class="eco-defi-photo-cadre">'.wp_get_attachment_image($photos[$key],'large',false,array('class'=>'eco-defi-photo','alt'=>$defi['photo_alt']??'')).'</figure><div class="eco-defi-suivi-meta"><span class="eco-defi-badge">En cours</span><span>Durée : '.esc_html($defi['duration']).'</span></div><h2>'.esc_html($defi['title']).'</h2><p class="eco-defi-suivi-description">'.esc_html($defi['description']).'</p>'.eco_defis_checklist($key,$defi,$record,$preview).'</article>';
+        $html.='<article class="eco-defi-suivi-carte" id="eco-suivi-'.esc_attr($key).'"><figure class="eco-defi-photo-cadre">'.wp_get_attachment_image(eco_defis_photo_id($key),'large',false,array('class'=>'eco-defi-photo','alt'=>$defi['photo_alt']??'')).'</figure><div class="eco-defi-suivi-meta"><span class="eco-defi-badge">En cours</span><span>Durée : '.esc_html($defi['duration']).'</span></div><h2>'.esc_html($defi['title']).'</h2><p class="eco-defi-suivi-description">'.esc_html($defi['description']).'</p>'.eco_defis_checklist($key,$defi,$record,$preview).'</article>';
     }
     $message=(!$preview&&isset($_GET['termine'])&&eco_defis_stats_membre($id)['defis_termines']>0)?'<p class="eco-defi-reussi" role="status">Bravo ! Défi terminé : +10 points gagnés.</p>':'';
     if (!$html) return '<div class="eco-defis-vide eco-defis-suivi-vide">'.$message.'<h1 class="wp-block-heading">Aucun défi en cours</h1><p>Choisis ton prochain défi et continue à améliorer ton score.</p><a class="wp-element-button" href="'.esc_url(home_url('/defis/')).'">Découvrir les défis</a></div>';
@@ -948,14 +959,14 @@ add_shortcode('eco_progres_stat',function($atts){
 add_shortcode('eco_progres_liste',function($atts){
     $ctx=eco_progres_contexte();if(!$ctx['id']&&!$ctx['preview'])return '';
     $a=shortcode_atts(array('statut'=>'en_cours'),$atts);$status=$a['statut']==='termine'?'termine':'en_cours';
-    $list=eco_progres_defis_par_statut($status,$ctx);$html='';$photos=array('vegetal'=>1079,'portions'=>1078,'bouger'=>1080,'proteines'=>1077);
+    $list=eco_progres_defis_par_statut($status,$ctx);$html='';
     if(!$list)return '<p class="eco-progres-vide">'.($status==='en_cours'?'Tu n’as aucun défi en cours.':'Tu n’as pas encore terminé de défi.').'</p>';
     if($status==='termine')$list=array_slice($list,0,3,true);
     foreach($list as $key=>$row){
         $d=$row['defi'];$r=$row['record'];$total=count($d['steps']);$done=count(eco_defis_etapes_enregistrees($r,$total));
         if($status==='en_cours'){
             $bars='';for($i=0;$i<$total;$i++)$bars.='<span'.($i<$done?' class="is-valide"':'').'></span>';
-            $html.='<li class="eco-progres-ligne eco-progres-actif"><a class="eco-progres-defi-lien" href="'.esc_url(eco_progres_lien('mes-defis-en-cours',$ctx).'#eco-suivi-'.$key).'">'.wp_get_attachment_image($photos[$key],'thumbnail',false,array('class'=>'eco-progres-miniature','alt'=>'')).'<div class="eco-progres-ligne-contenu"><div class="eco-progres-ligne-titre"><strong>'.esc_html($d['title']).'</strong><span>'.esc_html($done.' / '.$total.' étapes').'</span></div><div class="eco-progres-segments" role="img" aria-label="'.esc_attr($done.' étapes validées sur '.$total).'">'.$bars.'</div></div></a></li>';
+            $html.='<li class="eco-progres-ligne eco-progres-actif"><a class="eco-progres-defi-lien" href="'.esc_url(eco_progres_lien('mes-defis-en-cours',$ctx).'#eco-suivi-'.$key).'">'.wp_get_attachment_image(eco_defis_photo_id($key),'thumbnail',false,array('class'=>'eco-progres-miniature','alt'=>'')).'<div class="eco-progres-ligne-contenu"><div class="eco-progres-ligne-titre"><strong>'.esc_html($d['title']).'</strong><span>'.esc_html($done.' / '.$total.' étapes').'</span></div><div class="eco-progres-segments" role="img" aria-label="'.esc_attr($done.' étapes validées sur '.$total).'">'.$bars.'</div></div></a></li>';
         }else{
             $html.='<li class="eco-progres-ligne eco-progres-termine"><strong>'.esc_html($d['title']).'</strong><div><span class="eco-progres-date">'.esc_html(eco_progres_date($r)).'</span><span class="eco-defi-badge">Terminé</span></div></li>';
         }
