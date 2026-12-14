@@ -275,3 +275,8 @@
 .eco-defis-suivi-vide h1 {
   font-size: var(--wp--preset--font-size--grande);
 }
+
+/* Ne garder que l’état vide dans l’encadré, même si les blocs Gutenberg restent présents. */
+.eco-defis-encadre:has(.eco-defis-suivi-vide) > :not(.eco-defis-suivi-vide):not(:has(.eco-defis-suivi-vide)) {
+  display: none !important;
+}
