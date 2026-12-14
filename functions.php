@@ -333,8 +333,8 @@ function eco_coach_bilan_url() { return add_query_arg( 'bilan', '1', eco_coach_u
 function eco_coach_initial_bilan() { return (bool) eco_bilan_reponses_enregistrees(); } // Un membre qui a déjà un bilan le retrouve directement.
 function eco_coach_render_questionnaire() {
     if ( ! eco_est_connecte_au_site() ) { return ''; }
-    $page = get_page_by_path( 'impact' );
-    $quiz = $page ? eco_coach_quiz_block( parse_blocks( $page->post_content ) ) : '';
+    // Le questionnaire vient de la composition du thème (versionnée dans GitHub), et non du contenu d'une page.
+    $quiz = eco_coach_quiz_block( parse_blocks( eco_coach_pattern_source( 'eco-citoyen/questionnaire' ) ) );
     if ( ! $quiz ) { return '<p>Le questionnaire est momentanément indisponible.</p>'; }
     $saved = eco_coach_initial_bilan();
     $conseils = esc_url( add_query_arg( array( 'generer' => wp_create_nonce( 'eco_coach_bilan' ), 'ecologis_mode' => 'ia' ), eco_url_page( 'conseils' ) ) );

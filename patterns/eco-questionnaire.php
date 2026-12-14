@@ -11,7 +11,8 @@
   <header class="eco-quiz-entete">
     <h1 id="eco-quiz-titre">Découvrir mon impact</h1>
     <a class="eco-quiz-retour" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Retour à l’accueil"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/impact/retour.svg' ); ?>" alt=""/></a>
-    <p>Comprends tes habitudes et découvre comment agir à ton échelle.</p>
+    <p>Réponds à 3 questions : notre coach t’aide à comprendre tes habitudes et te propose des conseils personnalisés pour réduire progressivement ton impact écologique. <a href="<?php echo esc_url( home_url( '/comment-fonctionne-notre-coach/' ) ); ?>">Comment fonctionne notre coach ?</a></p>
+    <p>Si tu demandes tes conseils personnalisés, tes trois réponses seront transmises à Claude (Anthropic), sans ton nom ni ton adresse e-mail.</p>
   </header>
 
   <div class="eco-quiz-avancement">
