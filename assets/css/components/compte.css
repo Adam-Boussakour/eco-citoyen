@@ -416,3 +416,67 @@
   padding: var(--wp--preset--spacing--sm);
   border-radius: var(--wp--custom--rayon--sm);
 }
+
+/* Suppression du compte : zone séparée sous le formulaire de profil, puis écran de confirmation. */
+.eco-compte-danger {
+  display: grid;
+  justify-items: start;
+  gap: var(--wp--preset--spacing--sm);
+  margin-block-start: var(--wp--preset--spacing--xl);
+  padding: var(--wp--preset--spacing--lg);
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--erreur);
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+.eco-compte-danger > h2,
+.eco-compte-danger > p {
+  margin: 0;
+}
+
+.eco-compte-danger > h2 {
+  font-size: var(--wp--preset--font-size--moyenne);
+}
+
+.wp-element-button.eco-bouton-danger {
+  border: var(--wp--custom--bordure--fine) var(--wp--custom--bordure--style) var(--wp--preset--color--erreur);
+  background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--erreur);
+}
+
+.wp-element-button.eco-bouton-danger:hover,
+.wp-element-button.eco-bouton-danger--plein {
+  background: var(--wp--preset--color--erreur);
+  color: var(--wp--preset--color--surface);
+}
+
+.wp-element-button.eco-bouton-danger--plein:hover {
+  background: var(--wp--preset--color--texte);
+  border-color: var(--wp--preset--color--texte);
+}
+
+.wp-element-button.eco-bouton-danger:focus-visible {
+  outline: var(--wp--custom--bordure--focus) var(--wp--custom--bordure--style) var(--wp--preset--color--erreur);
+  outline-offset: var(--wp--preset--spacing--xs);
+}
+
+.eco-compte-suppression ul {
+  margin: 0;
+  padding-inline-start: var(--wp--preset--spacing--lg);
+}
+
+/* La case de confirmation garde sa taille (la règle des champs du formulaire l'élargirait). */
+.eco-compte-formulaire .eco-case input {
+  inline-size: var(--wp--custom--compte--taille-case);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.eco-compte-suppression .eco-case {
+  font-size: var(--wp--preset--font-size--normale);
+}
+
+.eco-compte-avertissement {
+  color: var(--wp--preset--color--erreur);
+  font-weight: 700;
+}

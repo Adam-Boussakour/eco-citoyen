@@ -1051,7 +1051,8 @@ add_filter('render_block',function($html,$block){if(is_admin()||!is_page(array('
 
 // Mon compte : les shortcodes n’affichent que les informations du membre courant.
 function eco_compte_apercu(){return current_user_can('edit_posts')&&($_GET['apercu']??'')==='1';}
-function eco_compte_modifier(){return ($_GET['modifier']??'')==='1'||isset($_POST['eco_membre_profil']);}
+function eco_compte_supprimer(){return ($_GET['supprimer']??'')==='1'||isset($_POST['eco_membre_suppression']);}
+function eco_compte_modifier(){return ($_GET['modifier']??'')==='1'||isset($_POST['eco_membre_profil'])||eco_compte_supprimer();}
 function eco_compte_membre(){
     if(eco_compte_apercu())return (object)array('id'=>0,'prenom'=>'Lina','nom'=>'Dupont','email'=>'nom@exemple.be','created_at'=>'2026-09-10 12:00:00');
     return function_exists('eco_membre_current')?eco_membre_current():null;
@@ -1074,14 +1075,29 @@ add_shortcode('eco_compte_deconnexion',function(){
 });
 add_shortcode('eco_compte_profil_formulaire',function(){
     $m=eco_compte_membre();if(!$m)return '';
+    if(eco_compte_supprimer())return eco_compte_suppression_formulaire();
     $demo=eco_compte_apercu();$error=$GLOBALS['eco_membre_profil_error']??'';
     $action=home_url('/compte/?modifier=1');
     $html=$error?'<p role="alert" class="eco-compte-erreur">'.esc_html($error).'</p>':'';
     $html.='<form class="eco-compte-formulaire" method="post" action="'.esc_url($action).'">';
     if(!$demo)$html.=wp_nonce_field(eco_membre_profil_nonce_action(),'eco_membre_profil',false,false);
     $html.='<div class="eco-progres-colonnes"><section class="eco-progres-colonne"><h2>Mes informations</h2><div class="eco-compte-noms"><div class="eco-champ"><label for="eco-profil-prenom">Prénom</label><input id="eco-profil-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="100" required value="'.esc_attr($m->prenom).'"><small>Il s’affiche sur ton espace.</small></div><div class="eco-champ"><label for="eco-profil-nom">Nom</label><input id="eco-profil-nom" name="nom" type="text" autocomplete="family-name" maxlength="100" required value="'.esc_attr($m->nom).'"><small>Visible uniquement sur ton compte.</small></div></div><div class="eco-champ"><label for="eco-profil-email">Adresse e-mail</label><input id="eco-profil-email" name="email" type="email" autocomplete="email" maxlength="190" required value="'.esc_attr($m->email).'"><small>Utilisée pour te connecter.</small></div></section><section class="eco-progres-colonne"><h2>Mon mot de passe</h2><div class="eco-champ"><label for="eco-profil-actuel">Mot de passe actuel</label><input id="eco-profil-actuel" name="mot_de_passe_actuel" type="password" autocomplete="current-password" maxlength="4096" required><small>Confirme ton mot de passe actuel pour enregistrer.</small></div><div class="eco-champ"><label for="eco-profil-nouveau">Nouveau mot de passe</label><input id="eco-profil-nouveau" name="nouveau_mot_de_passe" type="password" autocomplete="new-password" minlength="12" maxlength="256"><small>Facultatif : 12 caractères minimum, dont un chiffre.</small></div></section></div><hr class="eco-defis-separateur"><div class="eco-compte-form-actions"><a class="wp-element-button eco-defi-contour" href="'.esc_url($demo?home_url('/compte/?apercu=1'):home_url('/compte/')).'">Annuler</a><button type="'.($demo?'button':'submit').'" class="wp-element-button"'.($demo?' disabled':'').'>Enregistrer mes modifications</button></div></form>';
+    $html.='<section class="eco-compte-danger" aria-labelledby="eco-compte-danger-titre"><h2 id="eco-compte-danger-titre">Supprimer mon compte</h2><p>Ton profil, ton bilan et tes défis seront effacés définitivement.</p><a class="wp-element-button eco-bouton-danger" href="'.esc_url($demo?home_url('/compte/?supprimer=1&apercu=1'):home_url('/compte/?supprimer=1')).'">Supprimer mon compte</a></section>';
     return $html;
 });
+
+// Écran de confirmation de la suppression (le traitement est dans l'extension Comptes).
+function eco_compte_suppression_formulaire(){
+    $demo=eco_compte_apercu();$error=$GLOBALS['eco_membre_suppression_error']??'';
+    $html=$error?'<p role="alert" class="eco-compte-erreur">'.esc_html($error).'</p>':'';
+    $html.='<form class="eco-compte-formulaire eco-compte-suppression" method="post" action="'.esc_url(home_url('/compte/?supprimer=1')).'">';
+    if(!$demo&&function_exists('eco_membre_suppression_nonce_action'))$html.=wp_nonce_field(eco_membre_suppression_nonce_action(),'eco_membre_suppression',false,false);
+    $html.='<section class="eco-progres-colonne"><h2>Ce qui sera effacé</h2><ul><li>ton prénom, ton nom et ton adresse e-mail ;</li><li>ton bilan du Coach ;</li><li>tes défis et tes points.</li></ul><p class="eco-compte-avertissement">C’est définitif : nous ne pourrons pas récupérer ces données.</p>'
+        .'<div class="eco-champ"><label for="eco-suppression-mdp">Mot de passe</label><input id="eco-suppression-mdp" name="mot_de_passe_actuel" type="password" autocomplete="current-password" maxlength="4096" required><small>Confirme ton mot de passe pour supprimer ton compte.</small></div>'
+        .'<p class="eco-case"><input id="eco-suppression-confirmation" name="confirmation" type="checkbox" value="1" required><label for="eco-suppression-confirmation">Je comprends que la suppression de mon compte est définitive.</label></p></section>'
+        .'<hr class="eco-defis-separateur"><div class="eco-compte-form-actions"><a class="wp-element-button eco-defi-contour" href="'.esc_url($demo?home_url('/compte/?modifier=1&apercu=1'):home_url('/compte/?modifier=1')).'">Annuler</a><button type="'.($demo?'button':'submit').'" class="wp-element-button eco-bouton-danger eco-bouton-danger--plein"'.($demo?' disabled':'').'>Supprimer définitivement</button></div></form>';
+    return $html;
+}
 add_shortcode('eco_compte_message',function(){
     if(!eco_compte_apercu()&&eco_compte_membre()&&($_GET['modifications']??'')==='ok')return '<p class="eco-defi-reussi" role="status">Ton profil a bien été mis à jour.</p>';
     return '';
@@ -1091,9 +1107,11 @@ add_filter('render_block',function($html,$block){
     $classes=preg_split('/\s+/',$block['attrs']['className']??'');$editing=eco_compte_modifier();$preview=eco_compte_apercu();
     if(in_array('eco-compte-vue',$classes,true)&&$editing)return '';
     if(in_array('eco-compte-edition',$classes,true)&&!$editing)return '';
+    if(in_array('eco-compte-edition',$classes,true)&&eco_compte_supprimer())$html=str_replace(array('>Modifier mon profil<','>Mets à jour tes informations quand tu veux.<'),array('>Supprimer mon compte<','>Avant de confirmer, vérifie ce qui sera effacé.<'),$html);
     if(in_array('eco-compte-prive',$classes,true)){
         if(!eco_compte_membre()){
             $url=home_url($editing?'/compte/?modifier=1':'/compte/');
+            if(($_GET['suppression']??'')==='ok')return '<div class="eco-defis-vide"><p class="eco-defi-reussi" role="status">Ton compte et tes données ont bien été supprimés.</p><h2>Merci d’avoir utilisé Éco-citoyen</h2><p>Tu peux créer un nouveau compte quand tu veux.</p><div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="'.esc_url(home_url('/')).'">Retour à l’accueil</a></div><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button eco-defi-contour" href="'.esc_url(home_url('/inscription/')).'">Créer un compte</a></div></div></div>';
             return '<div class="eco-defis-vide"><h2>Connecte-toi à ton espace Éco-citoyen</h2><p>Retrouve tes informations, ton bilan et tes progrès dans ton compte personnel.</p><div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="'.esc_url(add_query_arg('redirect_to',$url,home_url('/connexion/'))).'">Me connecter</a></div><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button eco-defi-contour" href="'.esc_url(add_query_arg('redirect_to',$url,home_url('/inscription/'))).'">Créer mon compte</a></div></div></div>';
         }
         if($preview)return '<p class="eco-defis-note">Aperçu de la maquette : exemples non enregistrés.</p>'.str_replace(array('href="/compte/?modifier=1"','href="/progres/"','href="/mes-defis-en-cours/"'),array('href="/compte/?modifier=1&amp;apercu=1"','href="/progres/?apercu=1"','href="/mes-defis-en-cours/?apercu=1"'),$html);
@@ -1102,7 +1120,8 @@ add_filter('render_block',function($html,$block){
         $tag=new WP_HTML_Tag_Processor($html);
         if($tag->next_tag('a')){
             if(in_array('eco-defis-retour',$classes,true)){
-                $tag->set_attribute('aria-label',$editing?'Retour à mon compte':'Retour à l’accueil');
+                $tag->set_attribute('aria-label',eco_compte_supprimer()?'Retour à la modification du profil':($editing?'Retour à mon compte':'Retour à l’accueil'));
+                if(eco_compte_supprimer())$tag->set_attribute('href',home_url($preview?'/compte/?modifier=1&apercu=1':'/compte/?modifier=1'));
                 if($preview&&$editing)$tag->set_attribute('href',home_url('/compte/?apercu=1'));
             }
             foreach(array('eco-compte-voir-bilan'=>'Voir mon bilan','eco-compte-voir-defis'=>'Voir mes défis en cours','eco-compte-voir-progres'=>'Voir mes progrès') as $cl=>$label)if(in_array($cl,$classes,true))$tag->set_attribute('aria-label',$label);
