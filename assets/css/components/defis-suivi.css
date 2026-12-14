@@ -15,13 +15,3 @@
   gap: var(--wp--preset--spacing--lg);
 }
 
-.eco-defis-vide {
-  display: grid;
-  justify-items: start;
-  gap: var(--wp--preset--spacing--sm);
-  padding-block: var(--wp--preset--spacing--lg);
-}
-
-.eco-defis-vide>* {
-  margin: 0;
-}
