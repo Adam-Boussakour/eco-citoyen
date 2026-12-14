@@ -90,6 +90,8 @@ function eco_proteger_espace_membre() {
 	$destination = eco_destination_privee( $slug, wp_unslash( $_GET ) );
 	$apercu = ( $_GET['apercu'] ?? '' ) === '1' && current_user_can( 'manage_options' ) && in_array( $slug, array( 'defis', 'detail-du-defi', 'mes-defis-en-cours', 'historique-des-defis', 'progres', 'compte' ), true );
 	if ( $lecture && $apercu ) { return; }
+	// Juste après une suppression de compte : la page Compte affiche seulement le message de confirmation.
+	if ( $lecture && 'compte' === $slug && ( $_GET['suppression'] ?? '' ) === 'ok' && ! eco_est_connecte_au_site() ) { return; }
 	if ( eco_est_connecte_au_site() ) {
 		if ( $lecture && ( isset( $_GET['apercu'] ) || 'impact' === $slug ) ) { wp_safe_redirect( $destination ); exit; }
 		return;

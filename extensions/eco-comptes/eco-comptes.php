@@ -386,3 +386,45 @@ function eco_membre_modifier_profil(){
     wp_safe_redirect(home_url('/compte/?modifications=ok'));exit;
 }
 add_action('template_redirect','eco_membre_modifier_profil',1);
+
+// Suppression du compte par le membre lui-même (droit à l'effacement, RGPD art. 17).
+// Revalidation du mot de passe et case de confirmation ; tout est effacé : profil, bilan, défis, sessions, liens de récupération.
+function eco_membre_suppression_nonce_action(){return 'eco_membre_suppression_'.hash('sha256',eco_membre_cookie_read('__Host-eco_session'));}
+function eco_membre_supprimer($id){
+    global $wpdb;
+    $id=(int)$id;
+    if($id<=0)return false;
+    $legacy=(int)$wpdb->get_var($wpdb->prepare('SELECT legacy_id FROM '.eco_membre_table().' WHERE id=%d',$id));
+    $wpdb->delete(eco_membre_table('sessions'),array('member_id'=>$id));
+    $wpdb->delete(eco_membre_table('recuperation'),array('member_id'=>$id));
+    if(1!==$wpdb->delete(eco_membre_table(),array('id'=>$id)))return false;
+    // Ancien abonné WordPress migré : son compte d'origine est aussi supprimé, sinon il pourrait recréer le compte en se reconnectant.
+    if($legacy){
+        $user=get_user_by('id',$legacy);
+        if($user&&array_values($user->roles)===array('subscriber')&&!user_can($user,'edit_posts')){
+            require_once ABSPATH.'wp-admin/includes/user.php';
+            wp_delete_user($legacy);
+        }
+    }
+    $GLOBALS['eco_membre_cache']=array();
+    return true;
+}
+function eco_membre_supprimer_compte(){
+    if(!is_page('compte')||($_SERVER['REQUEST_METHOD']??'')!=='POST'||!isset($_POST['eco_membre_suppression']))return;
+    nocache_headers();
+    $member=eco_membre_current();
+    if(!$member){wp_safe_redirect(add_query_arg('redirect_to',home_url('/compte/?modifier=1'),home_url('/connexion/')));exit;}
+    if(!wp_verify_nonce(eco_membre_post('eco_membre_suppression'),eco_membre_suppression_nonce_action()))wp_die('Session expirée. Recharge la page.','',array('response'=>403));
+    $error=function($message){$GLOBALS['eco_membre_suppression_error']=$message;};
+    $actuel=eco_membre_post('mot_de_passe_actuel');
+    if(eco_membre_post('confirmation')!=='1'){$error('Coche la case pour confirmer que tu comprends que la suppression est définitive.');return;}
+    if(!$actuel||strlen($actuel)>4096){$error('Indique ton mot de passe pour confirmer la suppression.');return;}
+    if(!eco_membre_limit('suppression',$member->email)){$error('Trop de tentatives. Réessaie dans 15 minutes.');return;}
+    global $wpdb;
+    $hash=$wpdb->get_var($wpdb->prepare('SELECT password_hash FROM '.eco_membre_table().' WHERE id=%d LIMIT 1',(int)$member->id));
+    if(!$hash||!wp_check_password($actuel,$hash)){$error('Le mot de passe est incorrect.');return;}
+    if(!eco_membre_supprimer((int)$member->id)){$error('Ton compte n’a pas pu être supprimé. Réessaie ou écris-nous via le formulaire de contact.');return;}
+    eco_membre_cookie('__Host-eco_session','',time()-3600);
+    wp_safe_redirect(home_url('/compte/?suppression=ok'));exit;
+}
+add_action('template_redirect','eco_membre_supprimer_compte',1);
