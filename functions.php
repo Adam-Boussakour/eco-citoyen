@@ -1293,6 +1293,9 @@ function eco_conseils_tutoiement() {
 			}
 			racine.querySelectorAll( 'p' ).forEach( function ( p ) {
 				if ( ! p.hidden && 0 === p.textContent.trim().indexOf( 'Vos réponses' ) ) {
+					var lien = p.querySelector( 'a.eco-ia-lien-donnees' ); // Le lien « En savoir plus sur vos données » reste visible.
+					var cible = document.querySelector( '.eco-coach-confidentialite' );
+					if ( lien && cible ) { cible.append( ' ', lien ); }
 					p.hidden = true;
 				}
 			} );
