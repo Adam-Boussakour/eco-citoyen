@@ -1,4 +1,13 @@
 <?php
+// Comptes du site : de vrais utilisateurs WordPress (rôle Abonné). Si l'ancienne extension
+// « Éco-citoyen — Comptes » est encore active, on ne charge rien pour éviter un conflit.
+if ( function_exists( 'eco_membre_install' ) ) {
+	add_action( 'admin_notices', function () {
+		echo '<div class="notice notice-error"><p>Désactivez l’extension « Éco-citoyen — Comptes » : les comptes utilisent maintenant les utilisateurs WordPress.</p></div>';
+	} );
+} else {
+	require_once get_stylesheet_directory() . '/inc/comptes.php';
+}
 require_once get_stylesheet_directory() . '/inc/inscription.php';
 require_once get_stylesheet_directory() . '/inc/connexion.php';
 require_once get_stylesheet_directory() . '/inc/bilan.php';
@@ -771,23 +780,18 @@ add_action( 'template_redirect', function () { if ( is_page( 'detail-du-defi' ) 
 // Mes défis en cours : données privées, enregistrées dans la progression du membre.
 function eco_defis_ids_actifs() { return array('vegetal','portions','bouger','proteines'); }
 function eco_defis_membre_progression( $id ) {
-    global $wpdb;
-    if ( ! $id || ! function_exists('eco_membre_table') ) { return array(); }
-    $raw = $wpdb->get_var($wpdb->prepare('SELECT progression FROM '.eco_membre_table().' WHERE id=%d', $id));
+    if ( ! $id || ! function_exists('eco_membre_progression_brute') ) { return array(); }
+    $raw = eco_membre_progression_brute( $id );
     $data = json_decode((string) $raw, true);
     return is_array($data) ? $data : array();
 }
 function eco_defis_nonce_action( $key ) {
-    return 'eco_defi_start_'.$key.'_'.hash('sha256', eco_membre_cookie_read('__Host-eco_session'));
+    return 'eco_defi_start_'.$key; // Les jetons WordPress sont déjà liés à la session de l'utilisateur.
 }
 function eco_defis_demarrer( $id, $key ) {
-    global $wpdb;
-    if (!$id || !in_array($key,eco_defis_ids_actifs(),true)) return false;
-    $table = eco_membre_table();
+    if (!$id || !in_array($key,eco_defis_ids_actifs(),true) || !get_userdata($id)) return false;
     for ($i=0; $i<3; $i++) {
-        $row = $wpdb->get_row($wpdb->prepare("SELECT progression FROM $table WHERE id=%d", $id));
-        if (!$row) return false;
-        $raw = $row->progression;
+        $raw = eco_membre_progression_brute($id);
         $data = $raw === null || $raw === '' ? array() : json_decode($raw,true);
         if (!is_array($data)) return false;
         if (isset($data['defis'][$key])) return true;
@@ -795,8 +799,7 @@ function eco_defis_demarrer( $id, $key ) {
         $data['defis'][$key] = array('statut'=>'en_cours','debut'=>current_time('mysql',true),'etapes'=>array());
         $data['statistiques']=eco_defis_statistiques($data);
         $json = wp_json_encode($data);
-        $sql = $raw === null ? $wpdb->prepare("UPDATE $table SET progression=%s WHERE id=%d AND progression IS NULL", $json,$id) : $wpdb->prepare("UPDATE $table SET progression=%s WHERE id=%d AND BINARY progression=%s", $json,$id,$raw);
-        $resultat = $wpdb->query($sql);
+        $resultat = eco_membre_progression_remplacer($id,$raw,$json);
         if ($resultat===1) return true;
         if ($resultat===false) return false;
     }
@@ -856,13 +859,11 @@ function eco_defis_points_membre($id=0){return eco_defis_stats_membre($id)['poin
 function eco_defis_score_actuel($score_initial,$id=0){return min(100,max(0,(int)$score_initial)+eco_defis_points_membre($id));}
 // Transition atomique : une seule récompense de 10 points par défi, même en cas de requêtes concurrentes.
 function eco_defis_enregistrer_etapes($id,$key,$etapes) {
-    global $wpdb;
     if (!$id || !in_array($key,eco_defis_ids_actifs(),true)) return false;
     $catalogue=eco_defis_catalogue();$total=count($catalogue[$key]['steps']);
     $etapes=eco_defis_etapes_enregistrees(array('etapes'=>$etapes),$total);
-    $table=eco_membre_table();
     for($i=0;$i<5;$i++){
-        $raw=$wpdb->get_var($wpdb->prepare("SELECT progression FROM $table WHERE id=%d",$id));
+        $raw=eco_membre_progression_brute($id);
         $data=json_decode((string)$raw,true);
         if(!is_array($data)||!is_array($data['defis'][$key]??null)) return false;
         $record=$data['defis'][$key];$statut=$record['statut']??'';
@@ -876,7 +877,7 @@ function eco_defis_enregistrer_etapes($id,$key,$etapes) {
         $json=wp_json_encode($data);
         $reponse=array('termine'=>$termine,'count'=>count($etapes),'total'=>$total,'stats'=>$stats);
         if($json===$raw)return $reponse;
-        $result=$wpdb->query($wpdb->prepare("UPDATE $table SET progression=%s WHERE id=%d AND BINARY progression=%s",$json,$id,$raw));
+        $result=eco_membre_progression_remplacer($id,$raw,$json);
         if($result===1)return $reponse;
         if($result===false)return false;
     }
@@ -1104,7 +1105,7 @@ add_shortcode('eco_compte_profil_formulaire',function(){
     return $html;
 });
 
-// Écran de confirmation de la suppression (le traitement est dans l'extension Comptes).
+// Écran de confirmation de la suppression (le traitement est dans inc/comptes.php).
 function eco_compte_suppression_formulaire(){
     $demo=eco_compte_apercu();$error=$GLOBALS['eco_membre_suppression_error']??'';
     $html=$error?'<p role="alert" class="eco-compte-erreur">'.esc_html($error).'</p>':'';
