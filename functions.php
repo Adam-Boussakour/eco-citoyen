@@ -233,7 +233,7 @@ add_action( 'template_redirect', function () {
         exit;
     }
     if ( is_page( array( 'coach', 'conseils' ) ) ) { nocache_headers(); }
-    if ( is_page( array( 'coach', 'conseils' ) ) && ! ( function_exists('eco_membre_current_id') && eco_membre_current_id() > 0 ) ) {
+    if ( is_page( array( 'coach', 'conseils' ) ) && ! eco_est_connecte_au_site() ) {
         $destination = is_page( 'conseils' ) ? eco_url_page( 'conseils' ) : eco_coach_url();
         wp_safe_redirect( add_query_arg( 'redirect_to', rawurlencode( $destination ), eco_url_page( ECO_PAGE_INSCRIPTION ) ) );
         exit;
@@ -330,10 +330,9 @@ function eco_coach_render_contact() {
 
 /** Le questionnaire et le bilan restent sur le Coach. */
 function eco_coach_bilan_url() { return add_query_arg( 'bilan', '1', eco_coach_url() ); }
-function eco_coach_has_member() { return function_exists( 'eco_membre_current_id' ) && eco_membre_current_id() > 0; }
 function eco_coach_initial_bilan() { return (bool) eco_bilan_reponses_enregistrees(); } // Un membre qui a déjà un bilan le retrouve directement.
 function eco_coach_render_questionnaire() {
-    if ( ! eco_coach_has_member() ) { return ''; }
+    if ( ! eco_est_connecte_au_site() ) { return ''; }
     $page = get_page_by_path( 'impact' );
     $quiz = $page ? eco_coach_quiz_block( parse_blocks( $page->post_content ) ) : '';
     if ( ! $quiz ) { return '<p>Le questionnaire est momentanément indisponible.</p>'; }
@@ -355,7 +354,7 @@ function eco_coach_ai_inputs( $answers ) {
     return $out;
 }
 add_filter( 'the_content', function ( $content ) {
-    if ( ! eco_coach_has_member() || false !== strpos( $content, 'id="eco-coach-parcours"' ) ) { return $content; }
+    if ( ! eco_est_connecte_au_site() || false !== strpos( $content, 'id="eco-coach-parcours"' ) ) { return $content; }
     if ( is_page( 'coach' ) ) { return eco_coach_render_questionnaire(); }
     if ( ! is_page( 'conseils' ) ) { return $content; }
     $answers = eco_bilan_reponses_enregistrees();
@@ -370,7 +369,7 @@ add_filter( 'the_content', function ( $content ) {
 }, 99 );
 
 function eco_coach_ajax_bilan() {
-    if ( ! ( function_exists('eco_membre_current_id') && eco_membre_current_id() > 0 ) || ! check_ajax_referer( 'eco_coach_bilan', 'nonce', false ) ) {
+    if ( ! eco_est_connecte_au_site() || ! check_ajax_referer( 'eco_coach_bilan', 'nonce', false ) ) {
         wp_send_json_error( array( 'message' => 'Ta session a expiré. Recharge la page.' ), 403 );
     }
     $reponses = array();
@@ -392,7 +391,7 @@ add_action( 'wp_ajax_eco_coach_bilan', 'eco_coach_ajax_bilan' );
 add_action( 'wp_ajax_nopriv_eco_coach_bilan', 'eco_coach_ajax_bilan' );
 
 add_filter( 'body_class', function ( $classes ) {
-    if ( is_page( array( 'coach', 'conseils', 'defis', 'detail-du-defi', 'mes-defis-en-cours', 'progres', 'historique-des-defis', 'compte' ) ) ) { $classes[] = 'eco-coach-parcours-page'; if ( current_user_can( 'edit_posts' ) ) { $classes[] = 'eco-coach-team'; } }
+    if ( is_page( eco_pages_privees() ) ) { $classes[] = 'eco-coach-parcours-page'; if ( current_user_can( 'edit_posts' ) ) { $classes[] = 'eco-coach-team'; } }
     return $classes;
 } );
 
@@ -428,7 +427,7 @@ function eco_enqueue_parcours_styles() {
 add_action( 'wp_enqueue_scripts', 'eco_enqueue_parcours_styles', 100 );
 
 add_action( 'wp_footer', function () {
-    if ( ! is_page( 'coach' ) || ! ( function_exists('eco_membre_current_id') && eco_membre_current_id() > 0 ) ) { return; }
+    if ( ! is_page( 'coach' ) || ! eco_est_connecte_au_site() ) { return; }
     $config = array( 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'eco_coach_bilan' ), 'saved' => eco_coach_initial_bilan() ? eco_bilan_reponses_enregistrees() : array() );
     ?>
     <script>
@@ -524,7 +523,7 @@ add_action( 'wp_footer', function () {
 }, 99 );
 
 add_action( 'wp_footer', function () {
-    if ( ! is_page( 'conseils' ) || ! eco_coach_has_member() ) { return; }
+    if ( ! is_page( 'conseils' ) || ! eco_est_connecte_au_site() ) { return; }
     $assets = get_stylesheet_directory_uri() . '/assets/img/impact/';
     ?>
     <script>
@@ -668,7 +667,7 @@ add_filter( 'render_block', function ( $html, $block ) {
     if ( is_admin() || ! is_page( array( 'defis', 'detail-du-defi', 'mes-defis-en-cours', 'progres', 'historique-des-defis', 'compte' ) ) ) { return $html; }
     $classes = preg_split( '/\s+/', $block['attrs']['className'] ?? '' );
     if ( is_page( 'detail-du-defi' ) && in_array( 'eco-detail-defi', $classes, true ) ) {
-        $ids = array( 'vegetal', 'portions', 'bouger', 'proteines' );
+        $ids = eco_defis_ids_actifs();
         $selected = isset( $_GET['defi'] ) && is_string( $_GET['defi'] ) ? sanitize_key( wp_unslash( $_GET['defi'] ) ) : 'vegetal';
         if ( ! in_array( $selected, $ids, true ) ) { $selected = 'vegetal'; }
         if ( ! in_array( 'eco-detail-defi-' . $selected, $classes, true ) ) { return ''; }
@@ -749,7 +748,7 @@ add_action('template_redirect',function(){
     if (!is_page('mes-defis-en-cours')) return;
     nocache_headers();
     if (($_SERVER['REQUEST_METHOD']??'')!=='POST' || !isset($_POST['eco_defi_start'])) return;
-    $id = function_exists('eco_membre_current_id') ? eco_membre_current_id() : 0;
+    $id = eco_membre_current_id();
     if (!$id) { wp_safe_redirect(add_query_arg('redirect_to',home_url('/mes-defis-en-cours/'),home_url('/connexion/'))); exit; }
     $key = is_string($_POST['eco_defi_start']) ? sanitize_key(wp_unslash($_POST['eco_defi_start'])) : '';
     $nonce = isset($_POST['eco_defi_nonce']) && is_string($_POST['eco_defi_nonce']) ? sanitize_text_field(wp_unslash($_POST['eco_defi_nonce'])) : '';
@@ -759,7 +758,7 @@ add_action('template_redirect',function(){
 });
 function eco_defis_bouton_demarrer( $key ) {
     $page = home_url('/mes-defis-en-cours/');
-    $id = function_exists('eco_membre_current_id') ? eco_membre_current_id() : 0;
+    $id = eco_membre_current_id();
     $class = 'wp-block-button__link wp-element-button';
     if (!$id) {
         $detail = add_query_arg('defi',$key,home_url('/detail-du-defi/'));
@@ -792,7 +791,7 @@ function eco_defis_statistiques($data) {
     return $stats;
 }
 function eco_defis_stats_membre($id=0){
-    if(!$id && function_exists('eco_membre_current_id'))$id=eco_membre_current_id();
+    if(!$id)$id=eco_membre_current_id();
     return eco_defis_statistiques(eco_defis_membre_progression($id));
 }
 function eco_defis_points_membre($id=0){return eco_defis_stats_membre($id)['points_defis'];}
@@ -827,7 +826,7 @@ add_action('template_redirect',function(){
     if(!is_page('mes-defis-en-cours')||($_SERVER['REQUEST_METHOD']??'')!=='POST'||!isset($_POST['eco_defi_check'])) return;
     nocache_headers();
     $async=isset($_POST['eco_defi_async']);
-    $id=function_exists('eco_membre_current_id')?eco_membre_current_id():0;
+    $id=eco_membre_current_id();
     $key=is_string($_POST['eco_defi_check'])?sanitize_key(wp_unslash($_POST['eco_defi_check'])):'';
     $nonce=isset($_POST['eco_defi_nonce'])&&is_string($_POST['eco_defi_nonce'])?sanitize_text_field(wp_unslash($_POST['eco_defi_nonce'])):'';
     if(!$id||!in_array($key,eco_defis_ids_actifs(),true)||!wp_verify_nonce($nonce,eco_defis_nonce_action($key).'_check')){
@@ -854,7 +853,7 @@ function eco_defis_checklist($key,$defi,$record,$preview=false){
     return $html.'</fieldset><button type="submit" class="wp-element-button eco-defi-save"'.($preview?' hidden':'').'>Enregistrer mes étapes</button><p class="eco-defi-save-status" role="status" aria-live="polite"></p></form>';
 }
 add_shortcode('eco_defis_en_cours',function(){
-    $id=function_exists('eco_membre_current_id')?eco_membre_current_id():0;
+    $id=eco_membre_current_id();
     $preview=current_user_can('edit_posts')&&isset($_GET['apercu'])&&$_GET['apercu']==='1';
     if(!$id&&!$preview)return '<div class="eco-defis-vide"><h2>Connecte-toi pour retrouver tes défis</h2><p>Tes défis en cours sont enregistrés dans ton compte personnel.</p><a class="wp-element-button" href="'.esc_url(add_query_arg('redirect_to',home_url('/mes-defis-en-cours/'),home_url('/connexion/'))).'">Me connecter</a></div>';
     $data=$preview?array('defis'=>array('bouger'=>array('statut'=>'en_cours','etapes'=>array(0,1)),'proteines'=>array('statut'=>'en_cours','etapes'=>array(0)))):eco_defis_membre_progression($id);
@@ -914,7 +913,7 @@ function eco_progres_contexte(){
     static $ctx=null;
     if($ctx!==null)return $ctx;
     $preview=current_user_can('edit_posts')&&isset($_GET['apercu'])&&$_GET['apercu']==='1';
-    $id=function_exists('eco_membre_current_id')?eco_membre_current_id():0;
+    $id=eco_membre_current_id();
     if($preview){
         $data=array('defis'=>array(
             'vegetal'=>array('statut'=>'termine','etapes'=>array(0,1,2),'fin'=>'2026-12-10 12:00:00'),
