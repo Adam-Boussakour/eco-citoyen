@@ -189,7 +189,7 @@ L'IA ne sera pas responsable du calcul du score : celui-ci reposera sur le barè
 
 ### Accès au questionnaire selon la connexion
 
-- **Quoi.** Le bouton « Découvrir mon impact » mène toujours à `/impact/`. Une personne connectée arrive directement au questionnaire ; une personne non connectée est redirigée vers l’inscription. Une personne déjà connectée qui ouvre l’inscription est envoyée au questionnaire.
+- **Quoi.** Le bouton « Découvrir mon impact » mène au Coach (`/coach/`) ; l’ancienne adresse `/impact/` y redirige. Une personne connectée arrive directement au questionnaire ; une personne non connectée est redirigée vers l’inscription. Une personne déjà connectée qui ouvre l’inscription est envoyée au questionnaire.
 - **Connecté au site.** Seuls les comptes créés par l’inscription (rôle Abonné) comptent comme « connectés ». Un compte d’équipe qui peut modifier le contenu (administrateur, éditeur, auteur) est traité comme un visiteur non connecté : il voit l’inscription et ne peut pas ouvrir le questionnaire. Pour tester le questionnaire, il faut un compte créé par l’inscription. Si un membre de l’équipe crée un compte alors qu’il est connecté à l’admin, sa session passe sur ce nouveau compte.
 - **Comment.** La fonction `eco_controle_acces` (`inc/inscription.php`, action `template_redirect`) vérifie la session avant l’affichage avec `eco_est_connecte_au_site()` : `is_user_logged_in()` et absence du droit `edit_posts`. Le contrôle est fait sur la page `impact` elle-même et non sur le bouton : il s’applique aussi au lien « Impact » du menu et à une adresse tapée directement. L’adresse de retour (`redirect_to`) est limitée au site (`wp_validate_redirect`).
 - **Pourquoi.** Le contrôle d’accès reste côté serveur (section 6). Les boutons et liens du contenu Gutenberg n’ont pas à être modifiés.
@@ -219,7 +219,7 @@ L'IA ne sera pas responsable du calcul du score : celui-ci reposera sur le barè
 - **Quoi.** La page `/bilan/` reprend la maquette « Mon bilan » : score sur 100 dans un anneau, niveau (À améliorer, En bonne voie, Exemplaire) et message, rappel des trois réponses, points forts et points à explorer, puis « À toi de choisir la suite » (Refaire le quiz, Voir mes conseils). Dessous : « Comment est calculé ton bilan ? » et « Nous contacter » sur fond blanc uni, comme dans la maquette.
 - **Barème (exemple validé avec l’équipe).**
   - Chaque réponse vaut 100, 50 ou 0 points selon son impact ; le score est la moyenne des trois réponses, arrondie.
-  - Trajets courts : vélo ou marche 100, transports en commun 50, voiture 0. Jours en voiture : 0 à 1 jour 100, 2 à 3 jours 50, 4 jours ou plus 0. Repas avec viande : 0 à 1 repas 100, 2 à 4 repas 50, 5 repas ou plus 0.
+  - Trajets courts : vélo ou marche 100, transports en commun 50, voiture 0. Jours par semaine (fréquence du moyen choisi) : pour la voiture, 0 à 1 jour 100, 2 à 3 jours 50, 4 jours ou plus 0 ; pour les transports en commun, le vélo ou la marche, toujours 100. Repas avec viande : 0 à 1 repas 100, 2 à 4 repas 50, 5 repas ou plus 0.
   - Message : 100 « Excellent résultat ! », à partir de 67 « De très bonnes habitudes ! », à partir de 34 « Tu es sur la bonne voie ! », sinon « Des habitudes à améliorer. ». Niveau de l’échelle : Exemplaire à partir de 67, En bonne voie à partir de 34, sinon À améliorer.
   - Points forts et points à explorer : un texte prédéfini par réponse (tableau `eco_bilan_questions()` dans `inc/bilan.php`). Sans point fort : « Tu as encore de belles possibilités de progression. » ; avec un score de 100 : « Continue à maintenir tes bonnes habitudes ! ».
 - **Comment.**
@@ -236,7 +236,7 @@ L'IA ne sera pas responsable du calcul du score : celui-ci reposera sur le barè
 ### Menu et questionnaire Mon impact
 
 - Le menu de l’en-tête utilise désormais « Accueil », « Mon impact », « Mes conseils », « Mes défis » et « Mes progrès ». Les adresses des rubriques et les classes utilisées pour leurs icônes sont conservées dans `parts/header.html`.
-- Le questionnaire comporte trois questions : moyen de transport pour les trajets courts, nombre de jours en voiture par semaine et nombre de repas avec de la viande par semaine.
+- Le questionnaire comporte trois questions : moyen de transport pour les trajets courts, nombre de jours par semaine où ce moyen de transport est utilisé et nombre de repas avec de la viande par semaine.
 - La troisième question est « Combien de repas avec de la viande manges-tu par semaine ? ». Les choix sont « 0 à 1 repas », « 2 à 4 repas » et « 5 repas ou plus » ; le pictogramme est `assets/img/impact/assiette.svg`.
 - `patterns/eco-questionnaire.php` fournit les questions et les conseils. `assets/js/impact.js` calcule la progression à partir du nombre de questions : 33 %, 67 %, puis 100 %. La deuxième question mène à la troisième ; seule la dernière propose « Voir mon bilan ».
 - L’encadré du questionnaire reçoit une ombre comme les autres surfaces, sans bordure. Le contact de Mon impact conserve un fond blanc uni, sans motif de feuilles.
