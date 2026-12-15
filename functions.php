@@ -234,10 +234,6 @@ function eco_coach_url() {
 }
 
 add_action( 'template_redirect', function () {
-    if ( is_page( 'impact' ) && 'GET' === $_SERVER['REQUEST_METHOD'] ) {
-        wp_safe_redirect( eco_coach_url() );
-        exit;
-    }
     if ( is_page( array( 'coach', 'conseils' ) ) ) { nocache_headers(); }
     if ( is_page( array( 'coach', 'conseils' ) ) && ! eco_est_connecte_au_site() ) {
         $destination = is_page( 'conseils' ) ? eco_url_page( 'conseils' ) : eco_coach_url();
@@ -245,31 +241,6 @@ add_action( 'template_redirect', function () {
         exit;
     }
 }, 1 );
-
-// Les liens existants (Accueil, navigation, pied de page) pointent vers le Coach.
-add_filter( 'render_block', function ( $html, $block ) {
-    if ( is_admin() || false === strpos( $html, 'impact' ) ) { return $html; }
-    $tags = new WP_HTML_Tag_Processor( $html );
-    $old = untrailingslashit( eco_url_page( 'impact' ) );
-    while ( $tags->next_tag( 'a' ) ) {
-        $href = $tags->get_attribute( 'href' );
-        if ( is_string( $href ) && in_array( untrailingslashit( $href ), array( '/impact', $old ), true ) ) {
-            $tags->set_attribute( 'href', eco_coach_url() );
-            if ( is_page( 'coach' ) && 'core/navigation-link' === ( $block['blockName'] ?? '' ) ) {
-                $tags->set_attribute( 'aria-current', 'page' );
-            }
-        }
-    }
-    return $tags->get_updated_html();
-}, 30, 2 );
-
-// Les anciennes redirections de connexion et d'inscription restent compatibles.
-add_filter( 'wp_redirect', function ( $location ) {
-    if ( is_string( $location ) && in_array( untrailingslashit( $location ), array( '/impact', untrailingslashit( eco_url_page( 'impact' ) ) ), true ) ) {
-        return eco_coach_url();
-    }
-    return $location;
-} );
 
 function eco_coach_quiz_block( $blocks ) {
     foreach ( $blocks as $block ) {
@@ -897,8 +868,8 @@ add_filter('render_block',function($html,$block){
 
 /**
  * Ancienne version du questionnaire et du bilan (pages « Mon impact » et « Mon bilan ») : remplacée par le Coach.
- * Les pages redirigent vers le Coach ; l'ancien rendu, son script et son enregistrement ne sont plus chargés.
- * Les fonctions de données de inc/bilan.php (questions, barème, réponses enregistrées) restent utilisées par le Coach.
+ * Les pages redirigent vers le Coach, pour que les anciens liens et favoris continuent de fonctionner.
+ * Les fonctions de inc/bilan.php (questions, barème, réponses enregistrées, rendu du bilan) sont utilisées par le Coach.
  */
 function eco_redirige_ancien_parcours() {
 	if ( is_page( 'bilan' ) ) {
@@ -911,12 +882,6 @@ function eco_redirige_ancien_parcours() {
 	}
 }
 add_action( 'template_redirect', 'eco_redirige_ancien_parcours', 1 );
-
-function eco_retire_ancien_parcours() {
-	remove_action( 'template_redirect', 'eco_controle_bilan', 5 );
-	remove_shortcode( 'eco_bilan' );
-}
-add_action( 'init', 'eco_retire_ancien_parcours', 20 );
 
 /**
  * Accord des compteurs (Compte, Progrès) : « 1 défi terminé », « 0 défi en cours », « 1 étape réalisée au total ».

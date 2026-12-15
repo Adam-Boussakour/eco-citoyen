@@ -2,18 +2,15 @@
 /**
  * Mon bilan : calcul du score à partir des réponses du questionnaire.
  *
- * - À la fin du questionnaire (page `impact`), le formulaire est envoyé au serveur.
- *   Les réponses sont vérifiées puis enregistrées dans le compte de la personne
- *   (table des membres Éco-citoyen), et la personne est redirigée vers la page `bilan`.
- * - La page « Mon bilan » affiche le résultat avec le shortcode [eco_bilan] :
- *   score sur 100, niveau, rappel des réponses, points forts et points à explorer.
+ * - Le Coach envoie les 3 réponses en AJAX ; elles sont vérifiées puis enregistrées
+ *   dans le compte du membre (métadonnée utilisateur eco_bilan).
+ * - eco_render_bilan() affiche le résultat dans le Coach : score sur 100, niveau,
+ *   rappel des réponses, points forts et points à explorer.
  * - Le barème et les textes viennent de l'exemple validé avec l'équipe : chaque réponse
  *   vaut 100, 50 ou 0 points selon son impact, et le score est la moyenne des trois.
  */
 
 defined( 'ABSPATH' ) || exit;
-
-const ECO_PAGE_BILAN = 'bilan';
 
 /**
  * Questions du questionnaire : réponses possibles (valeur => libellé, points)
@@ -133,65 +130,7 @@ function eco_bilan_reponses_enregistrees() {
 }
 
 /**
- * Réception du questionnaire (page `impact`) et accès à la page `bilan`, avant tout affichage.
- */
-function eco_controle_bilan() {
-	if ( is_page( ECO_PAGE_QUESTIONNAIRE ) && eco_est_connecte_au_site()
-		&& 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['eco_quiz_nonce'] ) ) {
-		eco_enregistrer_questionnaire();
-	}
-
-	if ( ! is_page( ECO_PAGE_BILAN ) ) {
-		return;
-	}
-
-	// Le bilan est personnel : sans compte, on passe par l'inscription ; sans réponses, par le questionnaire.
-	if ( ! eco_est_connecte_au_site() ) {
-		wp_safe_redirect( add_query_arg( 'redirect_to', rawurlencode( eco_url_page( ECO_PAGE_QUESTIONNAIRE ) ), eco_url_page( ECO_PAGE_INSCRIPTION ) ) );
-		exit;
-	}
-	if ( ! eco_bilan_reponses_enregistrees() ) {
-		wp_safe_redirect( eco_url_page( ECO_PAGE_QUESTIONNAIRE ) );
-		exit;
-	}
-}
-add_action( 'template_redirect', 'eco_controle_bilan', 5 );
-
-/**
- * Vérifie les réponses envoyées, les enregistre dans le compte puis redirige vers Mon bilan.
- * Une réponse manquante ou inconnue renvoie au questionnaire sans rien enregistrer.
- */
-function eco_enregistrer_questionnaire() {
-	if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['eco_quiz_nonce'] ) ), 'eco_quiz' ) ) {
-		wp_safe_redirect( eco_url_page( ECO_PAGE_QUESTIONNAIRE ) );
-		exit;
-	}
-
-	$reponses = array();
-	foreach ( eco_bilan_questions() as $nom => $question ) {
-		$choix = sanitize_key( wp_unslash( $_POST[ $nom ] ?? '' ) );
-		if ( ! isset( $question['reponses'][ $choix ] ) ) {
-			wp_safe_redirect( eco_url_page( ECO_PAGE_QUESTIONNAIRE ) );
-			exit;
-		}
-		$reponses[ $nom ] = $choix;
-	}
-
-	$resultat = eco_bilan_resultat( $reponses );
-	eco_membre_save_bilan(
-		array(
-			'reponses' => $reponses,
-			'score'    => $resultat['score'],
-			'date'     => current_time( 'mysql' ),
-		)
-	);
-
-	wp_safe_redirect( eco_url_page( ECO_PAGE_BILAN ) );
-	exit;
-}
-
-/**
- * Shortcode [eco_bilan] : score, échelle, réponses, points forts et points à explorer.
+ * Rendu du bilan (utilisé par le Coach) : score, échelle, réponses, points forts et points à explorer.
  */
 function eco_render_bilan() {
 	$reponses = eco_bilan_reponses_enregistrees();
@@ -266,4 +205,3 @@ function eco_render_bilan() {
 	<?php
 	return ob_get_clean();
 }
-add_shortcode( 'eco_bilan', 'eco_render_bilan' );

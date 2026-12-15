@@ -21,7 +21,7 @@
   </div>
 
   <div class="eco-quiz-corps">
-    <form class="eco-quiz-formulaire" method="post" data-eco-bilan-url="<?php echo esc_url( home_url( '/bilan/' ) ); ?>">
+    <form class="eco-quiz-formulaire" method="post">
       <fieldset data-eco-question="1" data-eco-theme="Déplacements" aria-describedby="eco-quiz-instruction-1">
         <legend tabindex="-1">Pour tes trajets courts, tu utilises le plus souvent…</legend>
         <label class="eco-quiz-choix">

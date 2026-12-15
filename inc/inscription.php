@@ -16,7 +16,6 @@
 defined( 'ABSPATH' ) || exit;
 
 const ECO_PAGE_INSCRIPTION   = 'inscription';
-const ECO_PAGE_QUESTIONNAIRE = 'impact';
 
 /**
  * Erreurs et valeurs saisies, partagées entre le traitement et l'affichage du formulaire.
