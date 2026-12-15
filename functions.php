@@ -368,7 +368,7 @@ add_action( 'wp_ajax_eco_coach_bilan', 'eco_coach_ajax_bilan' );
 add_action( 'wp_ajax_nopriv_eco_coach_bilan', 'eco_coach_ajax_bilan' );
 
 add_filter( 'body_class', function ( $classes ) {
-    if ( is_page( eco_pages_privees() ) ) { $classes[] = 'eco-coach-parcours-page'; if ( current_user_can( 'edit_posts' ) ) { $classes[] = 'eco-coach-team'; } }
+    if ( is_page( eco_pages_privees() ) ) { $classes[] = 'eco-coach-parcours-page'; }
     return $classes;
 } );
 
@@ -992,13 +992,4 @@ function eco_conseils_tutoiement() {
 	wp_add_inline_script( 'eco-tutoiement', 'window.ecoTutoiement = ' . wp_json_encode( $remplacements ) . ';', 'before' );
 }
 add_action( 'wp_enqueue_scripts', 'eco_conseils_tutoiement' );
-
-/**
- * Options de démonstration de l'IA (Avec l'IA / Sans IA / IA en panne) : réservées à l'équipe.
- * Les membres du site ne reçoivent même pas le code de ces options.
- */
-function eco_demo_ia_equipe_seulement( $visible ) {
-	return $visible && current_user_can( 'edit_posts' );
-}
-add_filter( 'eco_ia_eco_bascule_visible', 'eco_demo_ia_equipe_seulement' );
 

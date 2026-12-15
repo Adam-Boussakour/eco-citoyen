@@ -42,10 +42,6 @@
   background: var(--wp--preset--color--surface);
 }
 
-.eco-coach-parcours-page:not(.eco-coach-team) #eco-coach-parcours .ecologis__bascule {
-  display: none;
-}
-
 #eco-coach-parcours .eco-coach-confidentialite {
   font-size: var(--wp--preset--font-size--surtitre);
 }
