@@ -13,6 +13,21 @@ require_once get_stylesheet_directory() . '/inc/connexion.php';
 require_once get_stylesheet_directory() . '/inc/bilan.php';
 
 /** Charge un script du thème (assets/js) en bas de page, avec sa date de modification comme version. */
+/** Aperçu de l'équipe (?apercu=1) : réservé aux comptes qui peuvent modifier le site. */
+function eco_apercu_equipe() { return current_user_can( 'edit_posts' ) && ( $_GET['apercu'] ?? '' ) === '1'; }
+
+/** Aperçu : ajoute ?apercu=1 aux liens internes vers les pages données, sans dépendre de l'écriture exacte des liens. */
+function eco_apercu_liens( $html, $slugs ) {
+    $tags = new WP_HTML_Tag_Processor( $html );
+    while ( $tags->next_tag( 'a' ) ) {
+        $href = $tags->get_attribute( 'href' );
+        if ( ! is_string( $href ) ) { continue; }
+        $chemin = trim( (string) wp_parse_url( $href, PHP_URL_PATH ), '/' );
+        if ( in_array( $chemin, $slugs, true ) ) { $tags->set_attribute( 'href', add_query_arg( 'apercu', '1', $href ) ); }
+    }
+    return $tags->get_updated_html();
+}
+
 function eco_enqueue_js( $handle, $fichier, $deps = array() ) {
     $chemin = '/assets/js/' . $fichier;
     wp_enqueue_script( $handle, get_stylesheet_directory_uri() . $chemin, $deps, filemtime( get_stylesheet_directory() . $chemin ), true );
@@ -275,27 +290,7 @@ function eco_coach_section_block( $blocks, $class ) {
     }
     return '';
 }
-function eco_coach_pattern_apres() {
-    return str_replace(
-        array( 'Comment ça marche ?', 'Comprends ton impact', 'Réponds à quelques questions<br>sur tes habitudes.', 'Trouve ton prochain geste', 'Découvre des conseils adaptés<br>à tes réponses.', 'Passe à l’action', 'Choisis un défi et suis tes progrès<br>à ton rythme.' ),
-        array( 'Et après le questionnaire ?', 'Ton bilan', 'Comprends ton impact.', 'Tes conseils', 'Découvre des actions adaptées.', 'Tes défis', 'Passe à l’action à ton rythme.' ),
-        str_replace( 'eco-how-it-works', 'eco-how-it-works eco-parcours-cartes', eco_coach_pattern_source( 'eco-citoyen/comment-ca-marche' ) )
-    );
-}
-function eco_coach_pattern_calcul() {
-    $section = eco_coach_section_block( parse_blocks( eco_coach_pattern_source( 'eco-citoyen/bilan' ) ), 'eco-how-it-works' );
-    // Le score actuel est un barème de réponses, pas une comparaison directe à une base de données publique.
-    return str_replace( array( 'eco-how-it-works', 'Des sources fiables', 'Tes réponses sont comparées<br>à des données publiques.' ), array( 'eco-how-it-works eco-parcours-cartes', 'Un barème transparent', 'Chaque réponse vaut 0, 50 ou 100 points.' ), $section );
-}
-add_action( 'init', function () {
-    $patterns = array(
-        'coach-apres-questionnaire' => array( 'Éco-citoyen — Et après le questionnaire ?', eco_coach_pattern_apres() ),
-        'coach-calcul-bilan' => array( 'Éco-citoyen — Comment est calculé ton bilan ?', eco_coach_pattern_calcul() ),
-    );
-    foreach ( $patterns as $slug => $pattern ) {
-        if ( $pattern[1] ) { register_block_pattern( 'eco-citoyen/' . $slug, array( 'title' => $pattern[0], 'categories' => array( 'featured' ), 'content' => $pattern[1] ) ); }
-    }
-}, 30 );
+// « Et après le questionnaire ? » et « Comment est calculé ton bilan ? » : compositions dédiées dans patterns/eco-coach-*.php.
 function eco_coach_render_complement( $slug ) {
     return do_shortcode( do_blocks( eco_coach_pattern_source( 'eco-citoyen/' . $slug ) ) );
 }
@@ -468,7 +463,6 @@ add_filter( 'render_block', function ( $html, $block ) {
         if ( ! in_array( $selected, $ids, true ) ) { $selected = 'vegetal'; }
         if ( ! in_array( 'eco-detail-defi-' . $selected, $classes, true ) ) { return ''; }
     }
-    if ( 'core/paragraph' === ($block['blockName'] ?? '') && strpos($html,'Le suivi des défis et l’ajout des points seront activés prochainement.')!==false ) return str_replace('Le suivi des défis et l’ajout des points seront activés prochainement.','Chaque défi terminé te rapporte 10 points.',$html);
     if ( 'core/button' === ( $block['blockName'] ?? '' ) ) {
         $tag = new WP_HTML_Tag_Processor( $html );
         if ( $tag->next_tag( 'a' ) ) {
@@ -477,11 +471,6 @@ add_filter( 'render_block', function ( $html, $block ) {
                     $key = is_page('detail-du-defi') && isset($_GET['defi']) && is_string($_GET['defi']) ? sanitize_key(wp_unslash($_GET['defi'])) : 'vegetal';
                     if (!in_array($key,eco_defis_ids_actifs(),true)) $key='vegetal';
                     return eco_defis_bouton_demarrer($key);
-                }
-                if (strpos($html,'Voir mes défis en cours')!==false) {
-                    $tag->set_attribute('href',home_url('/mes-defis-en-cours/'));
-                    $tag->remove_attribute('aria-disabled'); $tag->remove_attribute('role');
-                    return str_replace('eco-defis-inactif','eco-defis-suivi-lien',$tag->get_updated_html());
                 }
                 $tag->set_attribute('aria-disabled','true'); $tag->set_attribute('role','button');
             }
@@ -650,7 +639,7 @@ function eco_defis_checklist($key,$defi,$record,$preview=false){
 }
 add_shortcode('eco_defis_en_cours',function(){
     $id=eco_membre_current_id();
-    $preview=current_user_can('edit_posts')&&isset($_GET['apercu'])&&$_GET['apercu']==='1';
+    $preview=eco_apercu_equipe();
     if(!$id&&!$preview)return '<div class="eco-defis-vide"><h2>Connecte-toi pour retrouver tes défis</h2><p>Tes défis en cours sont enregistrés dans ton compte personnel.</p><a class="wp-element-button" href="'.esc_url(add_query_arg('redirect_to',home_url('/mes-defis-en-cours/'),home_url('/connexion/'))).'">Me connecter</a></div>';
     $data=$preview?array('defis'=>array('bouger'=>array('statut'=>'en_cours','etapes'=>array(0,1)),'proteines'=>array('statut'=>'en_cours','etapes'=>array(0)))):eco_defis_membre_progression($id);
     $defis=eco_defis_catalogue();$html='';
@@ -689,7 +678,7 @@ add_action( 'wp_enqueue_scripts', function () { if ( is_page( 'mes-defis-en-cour
 function eco_progres_contexte(){
     static $ctx=null;
     if($ctx!==null)return $ctx;
-    $preview=current_user_can('edit_posts')&&isset($_GET['apercu'])&&$_GET['apercu']==='1';
+    $preview=eco_apercu_equipe();
     $id=eco_membre_current_id();
     if($preview){
         $data=array('defis'=>array(
@@ -775,7 +764,7 @@ add_filter('render_block',function($html,$block){
         $target=home_url(is_page('progres')?'/progres/':'/historique-des-defis/');
         return '<div class="eco-defis-vide"><h2>Connecte-toi pour retrouver tes progrès</h2><p>Tes statistiques et tes réussites sont propres à ton compte.</p><a class="wp-element-button" href="'.esc_url(add_query_arg('redirect_to',$target,home_url('/connexion/'))).'">Me connecter</a></div>';
     }
-    if($ctx['preview'])return '<p class="eco-defis-note">Aperçu de la maquette : exemples non enregistrés.</p>'.str_replace(array('href="/historique-des-defis/"','href="/progres/"','href="/mes-defis-en-cours/"'),array('href="/historique-des-defis/?apercu=1"','href="/progres/?apercu=1"','href="/mes-defis-en-cours/?apercu=1"'),$html);
+    if($ctx['preview'])return '<p class="eco-defis-note">Aperçu de la maquette : exemples non enregistrés.</p>'.eco_apercu_liens($html,array('historique-des-defis','progres','mes-defis-en-cours'));
     return $html;
 },20,2);
 
@@ -785,7 +774,7 @@ add_shortcode('eco_progres_contact',function(){ return eco_coach_render_contact(
 add_filter('render_block',function($html,$block){if(is_admin()||!is_page(array('progres','historique-des-defis'))||!current_user_can('edit_posts')||($_GET['apercu']??'')!=='1')return $html;$classes=preg_split('/\s+/',$block['attrs']['className']??'');if(in_array('eco-defis-retour',$classes,true)){$tag=new WP_HTML_Tag_Processor($html);if($tag->next_tag('a')){$tag->set_attribute('href',add_query_arg('apercu','1',$tag->get_attribute('href')));return $tag->get_updated_html();}}return $html;},25,2);
 
 // Mon compte : les shortcodes n’affichent que les informations du membre courant.
-function eco_compte_apercu(){return current_user_can('edit_posts')&&($_GET['apercu']??'')==='1';}
+function eco_compte_apercu(){return eco_apercu_equipe();}
 function eco_compte_supprimer(){return ($_GET['supprimer']??'')==='1'||isset($_POST['eco_membre_suppression']);}
 function eco_compte_modifier(){return ($_GET['modifier']??'')==='1'||isset($_POST['eco_membre_profil'])||eco_compte_supprimer();}
 function eco_compte_membre(){
@@ -837,19 +826,31 @@ add_shortcode('eco_compte_message',function(){
     if(!eco_compte_apercu()&&eco_compte_membre()&&($_GET['modifications']??'')==='ok')return '<p class="eco-defi-reussi" role="status">Ton profil a bien été mis à jour.</p>';
     return '';
 });
+/** Mon compte, écran de suppression : titre et sous-titre repérés par leur classe (eco-compte-titre, eco-compte-sous-titre), pas par leur texte. */
+add_filter( 'render_block', function ( $html, $block ) {
+    if ( is_admin() || ! is_page( 'compte' ) || ! eco_compte_supprimer() ) { return $html; }
+    $classes = preg_split( '/\s+/', $block['attrs']['className'] ?? '' );
+    $textes  = array( 'eco-compte-titre' => 'Supprimer mon compte', 'eco-compte-sous-titre' => 'Avant de confirmer, vérifie ce qui sera effacé.' );
+    foreach ( $textes as $classe => $texte ) {
+        if ( in_array( $classe, $classes, true ) ) {
+            return preg_replace( '/^(\s*<[^>]+>).*?(<\/[a-z0-9]+>\s*)$/s', '${1}' . esc_html( $texte ) . '${2}', $html, 1 );
+        }
+    }
+    return $html;
+}, 10, 2 );
+
 add_filter('render_block',function($html,$block){
     if(is_admin()||!is_page('compte'))return $html;
     $classes=preg_split('/\s+/',$block['attrs']['className']??'');$editing=eco_compte_modifier();$preview=eco_compte_apercu();
     if(in_array('eco-compte-vue',$classes,true)&&$editing)return '';
     if(in_array('eco-compte-edition',$classes,true)&&!$editing)return '';
-    if(in_array('eco-compte-edition',$classes,true)&&eco_compte_supprimer())$html=str_replace(array('>Modifier mon profil<','>Mets à jour tes informations quand tu veux.<'),array('>Supprimer mon compte<','>Avant de confirmer, vérifie ce qui sera effacé.<'),$html);
     if(in_array('eco-compte-prive',$classes,true)){
         if(!eco_compte_membre()){
             $url=home_url($editing?'/compte/?modifier=1':'/compte/');
             if(($_GET['suppression']??'')==='ok')return '<div class="eco-defis-vide"><p class="eco-defi-reussi" role="status">Ton compte et tes données ont bien été supprimés.</p><div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="'.esc_url(home_url('/')).'">Retour à l’accueil</a></div><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button eco-defi-contour" href="'.esc_url(home_url('/inscription/')).'">Créer un compte</a></div></div></div>';
             return '<div class="eco-defis-vide"><h2>Connecte-toi à ton espace Éco-citoyen</h2><p>Retrouve tes informations, ton bilan et tes progrès dans ton compte personnel.</p><div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="'.esc_url(add_query_arg('redirect_to',$url,home_url('/connexion/'))).'">Me connecter</a></div><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button eco-defi-contour" href="'.esc_url(add_query_arg('redirect_to',$url,home_url('/inscription/'))).'">Créer mon compte</a></div></div></div>';
         }
-        if($preview)return '<p class="eco-defis-note">Aperçu de la maquette : exemples non enregistrés.</p>'.str_replace(array('href="/compte/?modifier=1"','href="/progres/"','href="/mes-defis-en-cours/"'),array('href="/compte/?modifier=1&amp;apercu=1"','href="/progres/?apercu=1"','href="/mes-defis-en-cours/?apercu=1"'),$html);
+        if($preview)return '<p class="eco-defis-note">Aperçu de la maquette : exemples non enregistrés.</p>'.eco_apercu_liens($html,array('compte','progres','mes-defis-en-cours'));
     }
     if(($block['blockName']??'')==='core/button'){
         $tag=new WP_HTML_Tag_Processor($html);

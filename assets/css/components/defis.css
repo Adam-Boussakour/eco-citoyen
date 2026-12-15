@@ -475,14 +475,3 @@
   margin: 0;
 }
 
-/* Légende IA des photos de défis : posée en bas de l'image, car le cadre coupe ce qui dépasse. */
-.eco-defi-photo-cadre figcaption {
-  position: absolute;
-  inset: auto 0 0 0;
-  margin: 0;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
-  line-height: 1.3;
-  color: #fff;
-  background: rgb(0 0 0 / 55%);
-}
