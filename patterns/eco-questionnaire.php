@@ -44,7 +44,7 @@
       </fieldset>
 
       <fieldset data-eco-question="2" data-eco-theme="Déplacements" aria-describedby="eco-quiz-instruction-2" hidden disabled>
-        <legend tabindex="-1">Combien de jours par semaine utilises-tu la voiture ?</legend>
+        <legend tabindex="-1">Combien de jours par semaine utilises-tu ce moyen de transport ?</legend>
         <label class="eco-quiz-choix">
           <input type="radio" name="frequence" value="0-1" required/>
           <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/impact/calendrier.svg' ); ?>" alt=""/>
@@ -100,7 +100,7 @@
       <p class="eco-quiz-aide-titre"><strong>Petit conseil</strong></p>
       <p><strong>Pense à une semaine habituelle</strong></p>
       <p data-eco-conseil="1">Cours, travail, courses ou sorties : réponds selon tes habitudes.</p>
-      <p data-eco-conseil="2" hidden>Compte les jours où tu utilises la voiture au cours d’une semaine habituelle.</p>
+      <p data-eco-conseil="2" hidden>Compte les jours où tu utilises ce moyen de transport au cours d’une semaine habituelle.</p>
       <p data-eco-conseil="3" hidden>Compte les déjeuners et les dîners avec de la viande, à la maison comme à l’extérieur.</p>
       <p class="eco-quiz-rappel">Aucune mauvaise réponse. Avance à ton rythme, sans jugement.</p>
       <div class="eco-quiz-explication">

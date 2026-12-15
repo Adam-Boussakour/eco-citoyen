@@ -8,6 +8,7 @@
  *   rappel des réponses, points forts et points à explorer.
  * - Le barème et les textes viennent de l'exemple validé avec l'équipe : chaque réponse
  *   vaut 100, 50 ou 0 points selon son impact, et le score est la moyenne des trois.
+ *   Les jours par semaine ne comptent que pour la voiture (transports, vélo ou marche : 100).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -35,20 +36,27 @@ function eco_bilan_questions() {
 				'voiture'   => 'Réduire les trajets courts en voiture.',
 			),
 		),
+		// Fréquence du moyen de transport choisi à la question 1 : seuls les jours de voiture font baisser le score.
 		'frequence' => array(
-			'libelle'  => 'Jours en voiture',
+			'libelle'  => 'Jours par semaine',
 			'icone'    => 'calendrier.svg',
+			'selon'    => 'trajet',
 			'reponses' => array(
 				'0-1'    => array( '0 à 1 jour', 100 ),
-				'2-3'    => array( '2 à 3 jours', 50 ),
-				'4-plus' => array( '4 jours ou plus', 0 ),
+				'2-3'    => array( '2 à 3 jours', 100 ),
+				'4-plus' => array( '4 jours ou plus', 100 ),
+			),
+			'scores'   => array(
+				'voiture' => array( '0-1' => 100, '2-3' => 50, '4-plus' => 0 ),
 			),
 			'forts'    => array(
-				'0-1' => 'Tu limites ton utilisation de la voiture.',
+				'voiture' => array( '0-1' => 'Tu limites ton utilisation de la voiture.' ),
 			),
 			'explorer' => array(
-				'2-3'    => 'Réduire progressivement les jours de voiture.',
-				'4-plus' => 'Trouver des alternatives à la voiture.',
+				'voiture' => array(
+					'2-3'    => 'Réduire progressivement les jours de voiture.',
+					'4-plus' => 'Trouver des alternatives à la voiture.',
+				),
 			),
 		),
 		'viande'    => array(
@@ -80,13 +88,23 @@ function eco_bilan_resultat( $reponses, $bonus = 0 ) {
 	$explorer  = array();
 
 	foreach ( $questions as $nom => $question ) {
-		$choix  = $reponses[ $nom ];
-		$total += $question['reponses'][ $choix ][1];
-		if ( isset( $question['forts'][ $choix ] ) ) {
-			$forts[] = $question['forts'][ $choix ];
+		$choix = $reponses[ $nom ];
+		$point = $question['reponses'][ $choix ][1];
+		$forts_q    = $question['forts'] ?? array();
+		$explorer_q = $question['explorer'] ?? array();
+		// Question qui dépend d'une autre réponse (ex. jours par semaine selon le moyen de transport).
+		if ( isset( $question['selon'] ) ) {
+			$cle        = $reponses[ $question['selon'] ] ?? '';
+			$point      = $question['scores'][ $cle ][ $choix ] ?? $point;
+			$forts_q    = $forts_q[ $cle ] ?? array();
+			$explorer_q = $explorer_q[ $cle ] ?? array();
 		}
-		if ( isset( $question['explorer'][ $choix ] ) ) {
-			$explorer[] = $question['explorer'][ $choix ];
+		$total += $point;
+		if ( isset( $forts_q[ $choix ] ) ) {
+			$forts[] = $forts_q[ $choix ];
+		}
+		if ( isset( $explorer_q[ $choix ] ) ) {
+			$explorer[] = $explorer_q[ $choix ];
 		}
 	}
 
