@@ -26,7 +26,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:html -->
-<a class="eco-quiz-retour eco-inscription-retour" href="<?php echo esc_url( home_url( '/impact/' ) ); ?>" aria-label="Retour au questionnaire"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/impact/retour.svg' ); ?>" alt="" width="24" height="24"/></a>
+<a class="eco-quiz-retour eco-inscription-retour" href="<?php echo esc_url( home_url( '/coach/' ) ); ?>" aria-label="Retour au questionnaire"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/img/impact/retour.svg' ); ?>" alt="" width="24" height="24"/></a>
 <!-- /wp:html -->
 
 <!-- wp:paragraph -->
@@ -56,7 +56,7 @@
 <!-- wp:buttons {"className":"eco-bilan-boutons"} -->
 <div class="wp-block-buttons eco-bilan-boutons">
 <!-- wp:button {"className":"eco-bouton-contour"} -->
-<div class="wp-block-button eco-bouton-contour"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/impact/' ) ); ?>">Refaire le quiz</a></div>
+<div class="wp-block-button eco-bouton-contour"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/coach/' ) ); ?>">Refaire le quiz</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button -->

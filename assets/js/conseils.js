@@ -67,8 +67,9 @@
     const version=panel.querySelector('.ecologis__version');
     const mention=panel.querySelector('.ecologis__mention');
     if(mention){mention.classList.add('eco-coach-transparence');result.after(mention);}
-    if(demo && document.body.classList.contains('eco-coach-team')){
-      const details=elt('details','eco-coach-demo');details.append(elt('summary','','Options de démonstration IA')); if(version)details.append(version);details.append(demo);result.parentElement.append(details);
+    if(demo){ // Sélecteur visible par tous : permet de passer en mode sans IA en cas de panne.
+      
+      const details=elt('details','eco-coach-demo');details.append(elt('summary','','Mode du coach : avec ou sans IA')); if(version)details.append(version);details.append(demo);result.parentElement.append(details);
     }else if(version){version.hidden=true;}
     new MutationObserver(decorate).observe(result,{childList:true,subtree:true});decorate();
     const form=panel.querySelector('.ecologis__formulaire');
