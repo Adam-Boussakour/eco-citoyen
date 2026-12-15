@@ -1021,6 +1021,7 @@ function eco_conseils_tutoiement() {
 		array( "Répondez aux questions", "Réponds aux questions" ),
 		array( "Répondez aux 3 questions.", "Réponds aux 3 questions." ),
 		array( "Pour vous : ", "Pour toi : " ),
+		array( "En savoir plus sur vos données", "En savoir plus sur tes données" ),
 	);
 	eco_enqueue_js( 'eco-tutoiement', 'tutoiement.js' );
 	wp_add_inline_script( 'eco-tutoiement', 'window.ecoTutoiement = ' . wp_json_encode( $remplacements ) . ';', 'before' );
