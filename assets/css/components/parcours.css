@@ -93,8 +93,14 @@
   border-radius: var(--wp--custom--rayon--sm);
 }
 
-#eco-coach-parcours [data-coach-error] .eco-bouton-reessayer {
-  margin-inline-start: var(--wp--preset--spacing--sm);
+#eco-coach-parcours [data-coach-error] > p {
+  margin: 0;
+}
+
+/* Connexion perdue : « Réessayer » à droite, dans une rangée de boutons comme les autres actions. */
+#eco-coach-parcours [data-coach-error] .eco-connexion-actions {
+  justify-content: flex-end;
+  margin-top: var(--wp--preset--spacing--md);
 }
 
 #eco-coach-parcours .eco-quiz-instruction:has(+ .eco-quiz-validation:not([hidden])) {
