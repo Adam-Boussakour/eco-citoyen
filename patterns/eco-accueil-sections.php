@@ -89,7 +89,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"eco-accueil-source"} -->
-<p class="eco-accueil-source">Sources : <a href="https://document.environnement.brussels/opac_css/elecfile/DOP_CahierNRJ-ProfPart1_FR.pdf#page=25">Bruxelles Environnement</a> · <a href="https://agirpourlatransition.ademe.fr/particuliers/amenager-maison/meubler-equiper/bien-choisir-eclairage">ADEME</a></p>
+<p class="eco-accueil-source">Sources : <a href="https://document.environnement.brussels/opac_css/elecfile/DOP_CahierNRJ-ProfPart1_FR.pdf#page=25">Bruxelles Environnement (PDF)</a> · <a href="https://agirpourlatransition.ademe.fr/particuliers/amenager-maison/meubler-equiper/bien-choisir-eclairage">ADEME</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -137,7 +137,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"eco-accueil-source"} -->
-<p class="eco-accueil-source">Source : <a href="https://www.europarl.europa.eu/pdfs/news/expert/2020/12/story/20201208STO93327/20201208STO93327_fr.pdf#page=2">Parlement européen</a></p>
+<p class="eco-accueil-source">Source : <a href="https://www.europarl.europa.eu/pdfs/news/expert/2020/12/story/20201208STO93327/20201208STO93327_fr.pdf#page=2">Parlement européen (PDF)</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

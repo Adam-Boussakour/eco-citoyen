@@ -57,6 +57,7 @@
               "fontFamily": "Nunito",
               "fontWeight": "800",
               "fontStyle": "normal",
+              "fontDisplay": "fallback",
               "src": [
                 "file:./assets/fonts/nunito-800.woff2"
               ]
@@ -72,6 +73,7 @@
               "fontFamily": "Inter",
               "fontWeight": "400",
               "fontStyle": "normal",
+              "fontDisplay": "fallback",
               "src": [
                 "file:./assets/fonts/inter-400.woff2"
               ]
@@ -80,6 +82,7 @@
               "fontFamily": "Inter",
               "fontWeight": "700",
               "fontStyle": "normal",
+              "fontDisplay": "fallback",
               "src": [
                 "file:./assets/fonts/inter-700.woff2"
               ]
