@@ -86,6 +86,7 @@
       if(!form || !action)return;
       const button=form.querySelector('button[type="submit"]');
       if(!button || button.disabled)return;
+      if(window.ecoConnexion?.perdue()){window.ecoConnexion.afficher(error,requestAdvice);return;}
       if(Object.keys(conseilsInputs).length!==3){error.hidden=false;error.textContent='Impossible de retrouver les trois réponses. Reviens à ton bilan.';return;}
       for(const [name,value] of Object.entries(conseilsInputs)){
         const radio=Array.from(form.querySelectorAll('input[type="radio"]')).find(r=>r.name===name && r.value===value);
@@ -97,6 +98,11 @@
       action.textContent='Actualiser mes conseils';
     }
     if(action)action.addEventListener('click',requestAdvice);
+    // Connexion coupée pendant la demande : l'extension affiche son erreur générale ; on la remplace par le message clair.
+    const messages=panel.querySelector('.ecologis__messages');
+    if(messages)new MutationObserver(()=>{
+      if(window.ecoConnexion?.perdue() && messages.querySelector('.ecologis__message--erreur')){messages.replaceChildren();window.ecoConnexion.afficher(error,requestAdvice);}
+    }).observe(messages,{childList:true,subtree:true});
     if(autoGenerate){
       // Le clic sur le bouton du bilan constitue la demande explicite.
       const start=()=>{ const url=new URL(location.href); url.searchParams.delete('generer'); history.replaceState(null,'',url.href); requestAdvice(); };

@@ -114,6 +114,8 @@ Le texte affiché informe que seules les trois réponses sont transmises à Clau
 
 **Cas limite conservé intentionnellement.** La valeur `velo-ou-marche` regroupe cyclistes et piétons ; elle peut faire remonter les fiches 5 (« Garder son vélo en bon état ») et 7 (« Combiner transports et marche »), même pour un piéton qui ne possède pas de vélo. Le plan B du tour 1 présentait déjà ces fiches : la cause vient du filtrage des tableurs, pas uniquement de l'IA. Les séparer en `velo` et `marche` ferait passer à 36 combinaisons et exigerait une adaptation du code, du catalogue, des anciens bilans et des conseils destinés aux piétons. L'équipe a choisi de conserver les 27 combinaisons et de documenter cette limite. Voir [recette lot 2](recette-dfef-4-lot-2.md). Ne pas annoncer sa résolution.
 
+**Limite connue : pas de conseils sans connexion.** Le plan B (version sans IA) prend le relais quand l'IA ne répond pas (délai dépassé, panne de Claude, mode « Sans IA »), pas quand l'appareil du visiteur perd sa connexion : sans réseau, le site ne peut joindre ni le serveur ni l'IA. Dans ce cas, le Coach et la page Conseils affichent « Connexion perdue. Vérifie ton réseau, puis réessaie. » avec un bouton « Réessayer » (`assets/js/connexion.js`, test `tests/connexion.test.cjs`). Recette : ouvrir la page, couper le wifi, demander les conseils, puis rallumer le wifi et cliquer sur « Réessayer ».
+
 ## 7. Défis et progression
 
 `eco_defis_catalogue()` dans `functions.php` contient les définitions ; seules les quatre clés retournées par `eco_defis_ids_actifs()` sont actives :
