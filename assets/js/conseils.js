@@ -8,8 +8,18 @@
   function initConseils(){
     const root = document.querySelector('#eco-coach-parcours');
     const panel = root?.querySelector('[data-coach-ia]');
+    if(!panel) return; // Sans bilan, le PHP affiche déjà l'état vide et son bouton.
     const result = panel?.querySelector('.ecologis__resultat');
-    if(!panel || !result) return;
+    const form=panel.querySelector('.ecologis__formulaire');
+    const action=panel.querySelector('[data-coach-relancer]');
+    const error=panel.querySelector('[data-coach-error]');
+    if(!result || !form || !form.querySelector('button[type="submit"]')){
+      // L'extension doit être présente pour générer des conseils ou utiliser son plan B.
+      // Ne pas laisser un bouton inerte et ne pas inventer un résultat de secours.
+      if(action)action.disabled=true;
+      if(error){error.hidden=false;error.textContent='Le coach est momentanément indisponible. Tu peux revenir à ton bilan et réessayer plus tard.';}
+      return;
+    }
     const elt = (tag, cls, text) => {const e=document.createElement(tag); if(cls)e.className=cls; if(text)e.textContent=text; return e;};
     const heading = panel.querySelector('h1');
     const header = elt('div','eco-coach-conseils-entete');
@@ -72,20 +82,16 @@
       const details=elt('details','eco-coach-demo');details.append(elt('summary','','Mode du coach : avec ou sans IA')); if(version)details.append(version);details.append(demo);result.parentElement.append(details);
     }else if(version){version.hidden=true;}
     new MutationObserver(decorate).observe(result,{childList:true,subtree:true});decorate();
-    const form=panel.querySelector('.ecologis__formulaire');
-    const action=panel.querySelector('[data-coach-relancer]');
-    const notice=panel.querySelector('[data-conseils-demande]');
-    const error=panel.querySelector('[data-coach-error]');
     function requestAdvice(){
       if(!form || !action)return;
       const button=form.querySelector('button[type="submit"]');
       if(!button || button.disabled)return;
+      if(Object.keys(conseilsInputs).length!==3){error.hidden=false;error.textContent='Impossible de retrouver les trois réponses. Reviens à ton bilan.';return;}
       for(const [name,value] of Object.entries(conseilsInputs)){
         const radio=Array.from(form.querySelectorAll('input[type="radio"]')).find(r=>r.name===name && r.value===value);
         if(!radio){error.hidden=false;error.textContent='Impossible de retrouver les réponses. Reviens à ton bilan.';return;}
         radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));
       }
-      if(Object.keys(conseilsInputs).length!==3)return;
       error.hidden=true;
       form.requestSubmit(button);
       action.textContent='Actualiser mes conseils';
