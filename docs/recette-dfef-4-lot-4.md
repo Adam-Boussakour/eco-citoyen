@@ -67,3 +67,17 @@ Le cache des fichiers statiques est une configuration serveur/extension, hors du
 3. Vérifier les titres/metadata, les PDF, le sitemap et le réglage Lecture. Tester les en-têtes de cache avec et sans compte ; vérifier le scénario avec deux comptes de test pour exclure une réponse personnalisée mise en cache.
 4. Après installation et purge, relancer PageSpeed Insights/Lighthouse, mobile et ordinateur, sur les mêmes URL, dans des conditions comparables. Conserver captures, version Lighthouse, heure, poids, LCP, CLS et scores. Retester WAVE/Nu, puis documenter les écarts et rester prudent sur les variations d'une exécution.
 5. Les pages privées et le module Eco IA restent à tester connecté. Garder #68 ouverte jusqu'à cette recette réelle ; aucun score après correction n'est annoncé ici.
+
+## Correctif après déploiement : recalculs de branche.js (16/12)
+
+Mesure PageSpeed Insights après le lot 4 (16/12, 04:33, Lighthouse 13.8.0) : Inscription ordinateur 89/100, TBT 290 ms (100 et 30 ms avant), confirmé sur deux exécutions. L'insight « Ajustement forcé de la mise en page » attribue environ 1,1 s de recalcul à `branche.js` (lignes de `construire()`). Hypothèse : le potager désormais chargé en lazy redimensionne la section après le chargement, ce qui relance plusieurs tracés complets.
+
+Correction :
+- `construire()` lit toutes les positions avant de modifier le SVG (viewBox et affichage écrits après la dernière mesure) ;
+- aucun nouveau tracé quand la taille de la section n'a pas changé ;
+- les redimensionnements (ResizeObserver, `load`) sont regroupés en un seul tracé par image via requestAnimationFrame ;
+- la branche n'est tracée qu'à l'approche de la section (IntersectionObserver, marge 300 px), pas pendant le chargement de la page. Sans IntersectionObserver, comportement précédent.
+
+`node --test tests/*.test.cjs` : 29 tests réussis, dont 2 nouveaux (tracé différé, regroupement et absence de reconstruction à taille identique).
+
+À faire après déploiement : relancer PageSpeed Insights ordinateur et mobile sur l'Accueil et l'Inscription, vérifier visuellement la branche à 1280 et 768 px (tracé, feuilles, mode réduit) et noter les nouveaux scores dans l'audit.

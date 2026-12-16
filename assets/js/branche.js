@@ -28,6 +28,8 @@
 	let longueur = 0;
 	let feuilles = [];
 	let dernierVisible = null;
+	let derniereTaille = '';
+	let reconstruction = null;
 
 	function centre( el, base ) {
 		const r = el.getBoundingClientRect();
@@ -58,18 +60,26 @@
 	}
 
 	function construire() {
+		// Lectures d'abord, écritures ensuite : aucune modification du DOM avant la
+		// dernière mesure, pour éviter les recalculs de mise en page forcés.
 		const base = section.getBoundingClientRect();
 		const cartes = section.querySelectorAll( '.eco-accueil-carte' );
 		const image = section.querySelector( '.eco-accueil-potager' );
-		svg.setAttribute( 'viewBox', `0 0 ${ base.width } ${ base.height }` );
 
 		// Même point de rupture que le CSS du thème (48rem) : la branche est masquée sur mobile.
 		if ( ! image || cartes.length < 6 || ! grandEcran.matches ) {
+			derniereTaille = '';
 			svg.style.display = 'none';
 			longueur = 0;
 			return;
 		}
-		svg.style.display = '';
+
+		// Même taille qu'au dernier tracé : rien à reconstruire.
+		const taille = `${ Math.round( base.width ) }x${ Math.round( base.height ) }`;
+		if ( taille === derniereTaille && longueur ) {
+			dessiner();
+			return;
+		}
 
 		const img = centre( image, base );
 		img.droite = img.gauche + img.largeur;
@@ -79,6 +89,10 @@
 		const c4 = centre( cartes[ 3 ], base );
 		const c5 = centre( cartes[ 4 ], base );
 		const c6 = centre( cartes[ 5 ], base );
+
+		derniereTaille = taille;
+		svg.setAttribute( 'viewBox', `0 0 ${ base.width } ${ base.height }` );
+		svg.style.display = '';
 
 		const gauche = Math.max( 16, c1.gauche - 45 );
 		const droite = Math.min( base.width - 16, c3.gauche + c3.largeur + 45 );
@@ -162,8 +176,37 @@
 	}, { passive: true } );
 	// Prendre en compte une préférence système modifiée sans recharger la page.
 	mouvement.addEventListener( 'change', dessiner );
-	grandEcran.addEventListener( 'change', construire );
-	new ResizeObserver( construire ).observe( section );
-	window.addEventListener( 'load', construire );
-	construire();
+
+	// Un seul tracé par image affichée, même si plusieurs redimensionnements arrivent
+	// (chargement différé des images, polices, barre de navigation).
+	function planifier() {
+		if ( reconstruction !== null ) {
+			return;
+		}
+		reconstruction = requestAnimationFrame( () => {
+			reconstruction = null;
+			construire();
+		} );
+	}
+
+	function demarrer() {
+		grandEcran.addEventListener( 'change', construire );
+		new ResizeObserver( planifier ).observe( section );
+		window.addEventListener( 'load', planifier );
+		construire();
+	}
+
+	// La section est sous la ligne de flottaison : la branche n'est tracée qu'à
+	// l'approche de la section, pas pendant le chargement de la page.
+	if ( 'IntersectionObserver' in window ) {
+		const approche = new window.IntersectionObserver( ( entrees ) => {
+			if ( entrees.some( ( e ) => e.isIntersecting ) ) {
+				approche.disconnect();
+				demarrer();
+			}
+		}, { rootMargin: '300px 0px' } );
+		approche.observe( section );
+	} else {
+		demarrer();
+	}
 } )();
