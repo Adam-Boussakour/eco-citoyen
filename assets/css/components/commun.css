@@ -297,3 +297,16 @@ a.eco-quiz-retour img {
   border-radius: var(--wp--custom--rayon--sm);
   font-weight: 600;
 }
+
+/* Micro-interaction réutilisée par les conseils et les confirmations de défi.
+   L'état final reste visible et lisible même si l'animation est désactivée. */
+@keyframes eco-apparition {
+  from {
+    opacity: 0.85;
+    transform: translateY(var(--wp--preset--spacing--xs));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

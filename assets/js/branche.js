@@ -12,7 +12,8 @@
 	const NS = 'http://www.w3.org/2000/svg';
 	// Même feuille que le logo et le motif du thème (contour + nervure).
 	const FEUILLE = 'M4 20C0 8 10 3 21 3C21 15 15 23 4 20ZM4 20L17 7';
-	const reduit = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	const mouvement = window.matchMedia( '(prefers-reduced-motion: reduce)' );
+	const grandEcran = window.matchMedia( '(min-width: 48rem)' );
 
 	const svg = document.createElementNS( NS, 'svg' );
 	svg.setAttribute( 'class', 'eco-branche' );
@@ -26,6 +27,7 @@
 
 	let longueur = 0;
 	let feuilles = [];
+	let dernierVisible = null;
 
 	function centre( el, base ) {
 		const r = el.getBoundingClientRect();
@@ -62,8 +64,9 @@
 		svg.setAttribute( 'viewBox', `0 0 ${ base.width } ${ base.height }` );
 
 		// Même point de rupture que le CSS du thème (48rem) : la branche est masquée sur mobile.
-		if ( ! image || cartes.length < 6 || ! window.matchMedia( '(min-width: 48rem)' ).matches ) {
+		if ( ! image || cartes.length < 6 || ! grandEcran.matches ) {
 			svg.style.display = 'none';
+			longueur = 0;
 			return;
 		}
 		svg.style.display = '';
@@ -98,6 +101,7 @@
 		const d = courbeLisse( points );
 		tige.setAttribute( 'd', d );
 		longueur = tige.getTotalLength();
+		dernierVisible = null;
 		tige.style.strokeDasharray = longueur;
 
 		groupeFeuilles.replaceChildren();
@@ -116,7 +120,7 @@
 			f.setAttribute( 'class', 'eco-branche-feuille' + ( i % 3 === 2 ? ' eco-branche-feuille--claire' : '' ) );
 			g.append( f );
 			groupeFeuilles.append( g );
-			feuilles.push( { el: f, position: l } );
+			feuilles.push( { el: f, position: l, visible: false } );
 		}
 		dessiner();
 	}
@@ -126,19 +130,29 @@
 			return;
 		}
 		let progres = 1;
-		if ( ! reduit ) {
+		if ( ! mouvement.matches ) {
 			const r = section.getBoundingClientRect();
 			progres = ( window.innerHeight * 0.8 - r.top ) / r.height;
 			progres = Math.max( 0, Math.min( 1, progres ) );
 		}
 		const visible = longueur * progres;
+		// Eviter de redessiner le SVG lorsque la section est entièrement au-dessus
+		// ou au-dessous de la fenêtre, ou si la valeur n'a pas changé.
+		if ( visible === dernierVisible ) return;
+		dernierVisible = visible;
 		tige.style.strokeDashoffset = longueur - visible;
-		feuilles.forEach( ( f ) => f.el.classList.toggle( 'is-visible', f.position <= visible ) );
+		feuilles.forEach( ( f ) => {
+			const actif = f.position <= visible;
+			if ( f.visible !== actif ) {
+				f.visible = actif;
+				f.el.classList.toggle( 'is-visible', actif );
+			}
+		} );
 	}
 
 	let attente = null;
 	window.addEventListener( 'scroll', () => {
-		if ( attente ) {
+		if ( attente !== null || mouvement.matches || ! longueur ) {
 			return;
 		}
 		attente = requestAnimationFrame( () => {
@@ -146,6 +160,9 @@
 			dessiner();
 		} );
 	}, { passive: true } );
+	// Prendre en compte une préférence système modifiée sans recharger la page.
+	mouvement.addEventListener( 'change', dessiner );
+	grandEcran.addEventListener( 'change', construire );
 	new ResizeObserver( construire ).observe( section );
 	window.addEventListener( 'load', construire );
 	construire();

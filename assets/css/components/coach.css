@@ -301,6 +301,31 @@
   gap: var(--wp--preset--spacing--xl);
 }
 
+/* La grille vient d'être insérée par conseils.js (avec IA ou plan B). */
+@media (prefers-reduced-motion: no-preference) {
+  #eco-coach-parcours .eco-coach-conseils-grille {
+    animation: eco-apparition var(--wp--custom--transition);
+  }
+}
+
+/* Le module Eco IA est externe au thème : limiter ses animations CSS sans
+   masquer les messages d'attente ni modifier leur contenu. */
+@media (prefers-reduced-motion: reduce) {
+  #eco-coach-parcours [data-coach-ia] .ecologis,
+  #eco-coach-parcours [data-coach-ia] .ecologis::before,
+  #eco-coach-parcours [data-coach-ia] .ecologis::after,
+  #eco-coach-parcours [data-coach-ia] .ecologis *,
+  #eco-coach-parcours [data-coach-ia] .ecologis *::before,
+  #eco-coach-parcours [data-coach-ia] .ecologis *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 #eco-coach-parcours .eco-coach-conseils-grille .ecologis__carte {
   padding: 0;
   margin: 0;
