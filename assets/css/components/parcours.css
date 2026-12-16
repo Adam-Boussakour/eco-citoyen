@@ -93,8 +93,27 @@
   border-radius: var(--wp--custom--rayon--sm);
 }
 
-#eco-coach-parcours [data-coach-error] .eco-bouton-reessayer {
-  margin-inline-start: var(--wp--preset--spacing--sm);
+#eco-coach-parcours [data-coach-error] > p {
+  margin: 0;
+}
+
+/* Coach : le message (ex. connexion perdue) est une carte comme le bilan (eco-surface + eco-coach-panel : rayon, ombre). */
+#eco-coach-parcours .eco-coach-alerte[data-coach-error] {
+  margin-block-start: var(--wp--preset--spacing--lg);
+  padding: var(--wp--preset--spacing--lg);
+  border-radius: var(--wp--custom--rayon--md);
+}
+
+@media (width < 48rem) {
+  #eco-coach-parcours .eco-coach-alerte[data-coach-error] {
+    padding: var(--wp--preset--spacing--md);
+  }
+}
+
+/* Connexion perdue : « Réessayer » à droite, dans une rangée de boutons comme les autres actions. */
+#eco-coach-parcours [data-coach-error] .eco-connexion-actions {
+  justify-content: flex-end;
+  margin-top: var(--wp--preset--spacing--md);
 }
 
 #eco-coach-parcours .eco-quiz-instruction:has(+ .eco-quiz-validation:not([hidden])) {

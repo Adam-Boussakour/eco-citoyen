@@ -7,10 +7,8 @@ const vm = require('node:vm');
 
 function charger(enLigne){
     const navigator={onLine:enLigne};
-    const document={createElement:()=>{
-        const b={type:'',className:'',textContent:'',listeners:{},addEventListener(n,f){this.listeners[n]=f;},blur(){}};
-        return b;
-    },createTextNode:t=>({texte:t})};
+    const document={createElement:tag=>({tag,type:'',className:'',textContent:'',enfants:[],listeners:{},
+        addEventListener(n,f){this.listeners[n]=f;},append(...e){this.enfants.push(...e);},blur(){}})};
     const window={};
     vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/js/connexion.js'),'utf8'),{window,navigator,document});
     return {api:window.ecoConnexion,navigator};
@@ -25,15 +23,18 @@ test('hors ligne : message clair et bouton Réessayer', () => {
     assert.equal(api.perdue(),true);
     api.afficher(z,()=>{});
     assert.equal(z.hidden,false);
-    assert.equal(z.enfants[0].texte,'Connexion perdue. Vérifie ton réseau, puis réessaie. ');
-    assert.equal(z.enfants[1].textContent,'Réessayer');
+    assert.equal(z.enfants[0].textContent,'Connexion perdue. Vérifie ton réseau, puis réessaie.');
+    const rangee=z.enfants[1];
+    assert.match(rangee.className,/\beco-coach-actions\b/,'même rangée que les autres boutons du parcours');
+    assert.equal(rangee.enfants[0].textContent,'Réessayer');
+    assert.match(rangee.enfants[0].className,/\bwp-element-button\b/);
 });
 
 test('Réessayer relance seulement quand le réseau est revenu', () => {
     const {api,navigator}=charger(false);
     const z=zone(); let relances=0;
     api.afficher(z,()=>{relances++;});
-    const bouton=z.enfants[1];
+    const bouton=z.enfants[1].enfants[0];
     bouton.listeners.click();
     assert.equal(relances,0,'toujours hors ligne : pas de nouvelle demande');
     assert.equal(z.hidden,false);
