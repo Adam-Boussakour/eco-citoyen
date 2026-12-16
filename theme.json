@@ -241,6 +241,10 @@
         "encadre": "0 12px 32px rgb(37 122 75 / 0.30)"
       },
       "transition": "200ms ease",
+      "zoom": {
+        "carte": "1.03",
+        "bouton": "1.05"
+      },
       "plan": {
         "barre": "10"
       },

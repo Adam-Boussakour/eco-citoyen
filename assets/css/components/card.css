@@ -188,3 +188,27 @@
     justify-self: stretch;
   }
 }
+
+/* Survol des cartes d'information et d'étapes (Comment ça marche, Pourquoi agir
+   à Bruxelles, Pourquoi nous faire confiance, Et après le questionnaire, Comment
+   est calculé ton bilan) : léger zoom en 200 ms (transform) et ombre du design
+   system. Souris uniquement ; en mouvement réduit, l'ombre seule, sans zoom. */
+.wp-block-group.eco-card.eco-card--step,
+.wp-block-group.eco-card.eco-card--info {
+  transition: transform var(--wp--custom--transition);
+}
+
+@media (hover: hover) {
+  .wp-block-group.eco-card.eco-card--step:hover,
+  .wp-block-group.eco-card.eco-card--info:hover {
+    z-index: 1;
+    box-shadow: var(--wp--custom--ombre--survol);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wp-block-group.eco-card.eco-card--step:hover,
+  .wp-block-group.eco-card.eco-card--info:hover {
+    transform: scale(var(--wp--custom--zoom--carte, 1.03));
+  }
+}

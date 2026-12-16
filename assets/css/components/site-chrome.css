@@ -617,3 +617,23 @@ html {
     navigation: auto;
   }
 }
+
+/* Survol des boutons et des liens de l'en-tête : léger zoom en 200 ms (transform).
+   Souris uniquement, jamais sur un bouton désactivé ; rien en mouvement réduit. */
+.wp-element-button,
+.wp-block-button__link,
+.wpcf7-submit,
+.eco-quiz-retour,
+.eco-entete .eco-navigation .wp-block-navigation-item__content {
+  transition: transform var(--wp--custom--transition);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wp-element-button:hover:not(:disabled),
+  .wp-block-button__link:hover,
+  .wpcf7-submit:hover:not(:disabled),
+  .eco-quiz-retour:hover,
+  .eco-entete .eco-navigation .wp-block-navigation-item__content:hover {
+    transform: scale(var(--wp--custom--zoom--bouton, 1.05));
+  }
+}
