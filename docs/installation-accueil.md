@@ -1,4 +1,6 @@
-# Installer le thème Éco-citoyen et reproduire les pages
+# Archive — installation de la phase 2
+
+> Cette procédure décrit une ancienne livraison (Accueil et Mon impact). Ne pas l'utiliser pour mettre à jour le site en ligne final : les modèles, le compte, le Coach et les contenus ont évolué. Voir [Déploiement et recette du site final](deploiement-et-recette.md). Les exports historiques sont réservés aux essais isolés.
 
 Cette livraison comprend le socle graphique, les pages Accueil et Mon impact ainsi qu’une page Mon bilan vide, qui reçoit la redirection du questionnaire.
 
