@@ -41,7 +41,8 @@
             clearError();
             const heading = panel.querySelector('h1');
             if (heading) {heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
-            root.scrollIntoView({block:'start',behavior:'smooth'});
+            const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+            root.scrollIntoView({block:'start',behavior:reduceMotion?'auto':'smooth'});
         }
         function step(n, focus) {
             index = n;

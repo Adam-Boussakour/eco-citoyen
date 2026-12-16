@@ -17,8 +17,8 @@
   position: relative;
   border-color: var(--wp--preset--color--texte-discret);
   border-radius: var(--wp--custom--rayon--md);
-  transition: transform var(--wp--custom--transition),
-              box-shadow var(--wp--custom--transition);
+  /* L'ombre change une seule fois au survol ; seul le déplacement est animé. */
+  transition: transform var(--wp--custom--transition);
 }
 
 .wp-block-group.eco-card:not(.eco-card--step) .wp-block-heading a::after {

@@ -27,8 +27,8 @@ function element(props={}){
     },props);
 }
 
-function coach(){
-    const requests=[];
+function coach({reducedMotion=false}={}){
+    const requests=[],scrolls=[];
     const error=element({hidden:true});
     const result=element();
     const progress=element();
@@ -60,6 +60,7 @@ function coach(){
     quiz.querySelector=s=>s==='.eco-quiz-formulaire'?form:element();
     bilan.querySelector=s=>s==='[data-coach-bilan-resultat]'?result:element();
     const root=element({
+        scrollIntoView:options=>scrolls.push(options.behavior),
         querySelector:s=>({
             '[data-coach-quiz]':quiz,'[data-coach-bilan]':bilan,'[data-coach-error]':error,
             '#eco-quiz-progression':progress,'[data-eco-quiz-step]':recap,
@@ -68,12 +69,12 @@ function coach(){
         querySelectorAll:()=>[]
     });
     run('coach.js',{document:{readyState:'complete',querySelector:()=>root,createElement:()=>{const e=element();notices.push(e);return e;}},
-        window:{ecoCoachConfig:{ajax:'/ajax',nonce:'test'}},URLSearchParams,
+        window:{ecoCoachConfig:{ajax:'/ajax',nonce:'test'},matchMedia:()=>({matches:reducedMotion})},URLSearchParams,
         fetch:(url,opts)=>{const d=deferred();requests.push({url,opts,...d});return d.promise;}
     });
     const send=()=>form.listeners.submit({preventDefault(){}});
     async function last(){await send();await send();}
-    return {requests,error,result,progress,back,submit,questions,form,quiz,bilan,send,last,notices};
+    return {requests,error,result,progress,back,submit,questions,form,quiz,bilan,send,last,notices,scrolls};
 }
 
 function challenge(){
@@ -108,6 +109,13 @@ test('bilan : chargement, verrouillage du retour, puis succès',async()=>{
     await pending;assert.equal(f.bilan.hidden,false);assert.equal(f.result.innerHTML,'<p>Bilan</p>');
     assert.equal(f.submit.disabled,false);assert.equal(f.back.disabled,false);
     assert.equal(f.form.attrs['aria-busy'],undefined);
+    assert.deepEqual(f.scrolls,['smooth']);
+});
+
+test('bilan : préférence de mouvement réduit, défilement sans animation',async()=>{
+    const f=coach({reducedMotion:true});await f.last();const pending=f.send();
+    f.requests[0].resolve(reply({success:true,data:{html:'<p>Bilan</p>'}}));await pending;
+    assert.deepEqual(f.scrolls,['auto']);assert.equal(f.bilan.hidden,false);
 });
 
 test('bilan : JSON vide, réponse invalide, session expirée et relance',async()=>{
@@ -131,8 +139,11 @@ test('bilan : aucune réponse ne déclenche de requête',async()=>{
 test('défi : chargement, succès, puis zéro étape enregistrée',async()=>{
     const f=challenge();f.set(0,true);
     assert.equal(f.status.textContent,'Enregistrement…');assert.equal(f.form.attrs['aria-busy'],'true');
+    assert.equal(f.status.attrs['data-eco-save-state'],undefined);
     f.respond(0,1);await tick();assert.equal(f.status.textContent,'Étapes enregistrées.');
-    f.set(0,false);f.respond(1,0);await tick();assert.match(f.status.textContent,/Aucune étape cochée/);
+    assert.equal(f.status.attrs['data-eco-save-state'],'saved');
+    f.set(0,false);assert.equal(f.status.attrs['data-eco-save-state'],undefined);
+    f.respond(1,0);await tick();assert.match(f.status.textContent,/Aucune étape cochée/);
     assert.equal(f.form.attrs['aria-busy'],undefined);
 });
 
@@ -169,6 +180,7 @@ test('défi : erreur de session et réponse incorrecte laissent les étapes modi
     assert.ok(f.inputs.every(i=>i.disabled));
     f.requests[2].resolve(reply({success:true,data:{termine:false,count:3,total:3}}));await tick();
     assert.match(f.status.textContent,/Impossible/);assert.equal(f.save.hidden,false);
+    assert.equal(f.status.attrs['data-eco-save-state'],undefined);
     assert.ok(f.inputs.every(i=>!i.disabled));
     f.form.listeners.submit({preventDefault(){}});f.requests[3].reject(Error('offline'));await tick();
     assert.match(f.status.textContent,/Vérifie ta connexion/);assert.equal(f.save.hidden,false);

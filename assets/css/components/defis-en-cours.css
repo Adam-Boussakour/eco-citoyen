@@ -161,6 +161,19 @@
   min-height: 1em;
 }
 
+/* La confirmation n'apparaît qu'après la réponse du serveur, pas au clic. */
+.eco-defi-save-status[data-eco-save-state="saved"] {
+  color: var(--wp--preset--color--principale);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eco-defi-save-status[data-eco-save-state="saved"],
+  .eco-defis-encadre .eco-defi-reussi[role="status"] {
+    animation: eco-apparition var(--wp--custom--transition);
+  }
+}
+
 .eco-defi-save[hidden] {
   display: none !important;
 }
