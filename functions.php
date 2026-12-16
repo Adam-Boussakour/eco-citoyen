@@ -64,6 +64,11 @@ function eco_enqueue_site_chrome() {
 }
 add_action( 'enqueue_block_assets', 'eco_enqueue_site_chrome' );
 
+// La barre de navigation mobile s'adapte à sa hauteur réelle pour garder le focus visible.
+add_action( 'wp_enqueue_scripts', function () {
+    eco_enqueue_js( 'eco-site-chrome', 'site-chrome.js' );
+} );
+
 function eco_mark_current_navigation_link( $html, $block ) {
     $attributes = $block['attrs'] ?? array();
     if ( ! preg_match( '/(?:^|\s)eco-nav-(?:accueil|impact|conseils|defis|progres)(?:\s|$)/', $attributes['className'] ?? '' ) ) {

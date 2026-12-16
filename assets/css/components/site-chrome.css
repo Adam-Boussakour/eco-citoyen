@@ -401,8 +401,14 @@
 }
 
 @media (width < 48rem) {
+  /* Le focus et les liens d'ancrage ne doivent pas être recouverts par la barre.
+     site-chrome.js fournit la hauteur réelle, même si les libellés se replient. */
+  html:has(.wp-site-blocks .eco-entete) {
+    scroll-padding-block-end: calc(var(--eco-mobile-nav-height, calc(var(--wp--custom--structure--hauteur-barre) + env(safe-area-inset-bottom))) + var(--wp--preset--spacing--sm));
+  }
+
   .wp-site-blocks:has(.eco-entete) {
-    padding-block-end: calc(var(--wp--custom--structure--hauteur-barre) + env(safe-area-inset-bottom));
+    padding-block-end: var(--eco-mobile-nav-height, calc(var(--wp--custom--structure--hauteur-barre) + env(safe-area-inset-bottom)));
   }
 
   .eco-entete .eco-navigation {
@@ -545,5 +551,42 @@
 @media (width < 24rem) {
   .eco-entete .eco-compte .wp-block-button__link {
     padding-inline: var(--wp--preset--spacing--sm);
+  }
+}
+
+/* En paysage très bas ou à fort zoom, privilégier la place de lecture :
+   la navigation reste accessible dans le flux plutôt que de couvrir la page. */
+@media (width < 48rem) and (height < 24rem) {
+  html:has(.wp-site-blocks .eco-entete) {
+    scroll-padding-block-end: 0;
+  }
+
+  .wp-site-blocks:has(.eco-entete) {
+    padding-block-end: 0;
+  }
+
+  .eco-entete .wp-block-group.eco-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "logo compte" "navigation navigation";
+    padding-block: var(--wp--preset--spacing--sm);
+  }
+
+  .eco-header-inner > .eco-logo {
+    grid-area: logo;
+    justify-self: start;
+  }
+
+  .eco-header-inner > .wp-block-buttons {
+    grid-area: compte;
+    justify-self: end;
+  }
+
+  .wp-site-blocks .eco-entete .eco-navigation {
+    grid-area: navigation;
+    position: static;
+    min-width: 0;
+    width: 100%;
+    padding-block-end: 0;
   }
 }
