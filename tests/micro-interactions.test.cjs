@@ -6,7 +6,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 
-function fixture({reduced=false,desktop=true}={}){
+function fixture({reduced=false,desktop=true,io=false}={}){
     const events={},frames=[],writes=[],toggles=[];
     let top=900,frameId=0;
     function mq(matches){
@@ -33,9 +33,11 @@ function fixture({reduced=false,desktop=true}={}){
     const image=box(400,60,350,240);
     const section={...box(0,0,1000,1000),querySelectorAll:()=>cards,querySelector:()=>image,prepend(node){this.svg=node;}};
     const window={innerHeight:800,matchMedia:q=>q.includes('prefers-reduced-motion')?motion:wide,addEventListener:(name,fn)=>{events[name]=fn;}};
-    class ResizeObserver{constructor(fn){this.fn=fn;}observe(){}}
+    let approche=null,observers=[];
+    if(io)window.IntersectionObserver=class{constructor(fn){approche=fn;}observe(){}disconnect(){approche=null;}};
+    class ResizeObserver{constructor(fn){this.fn=fn;observers.push(this);}observe(){}}
     vm.runInNewContext(read('assets/js/branche.js'),{window,document:{querySelector:()=>section,createElementNS:(ns,tag)=>new Node(tag)},ResizeObserver,requestAnimationFrame:fn=>{frames.push(fn);return frameId++;}});
-    return {motion,wide,section,frames,writes,toggles,scroll(){events.scroll();},flush(){while(frames.length)frames.shift()();},setTop(t){top=t;}};
+    return {motion,wide,section,frames,writes,toggles,events,observers,approcher(){approche([{isIntersecting:true}]);},resize(){observers.forEach(o=>o.fn());},scroll(){events.scroll();},flush(){while(frames.length)frames.shift()();},setTop(t){top=t;}};
 }
 
 test('branche : dessiner au scroll, regrouper les événements et éviter les écritures identiques',()=>{
@@ -81,4 +83,17 @@ test('CSS : les transitions nouvelles sont déclarées seulement en mode sans pr
     assert.match(card,/transition:\s*transform var\(--wp--custom--transition\);/);
     assert.doesNotMatch(card,/transition:[^;]*box-shadow/);
     assert.match(coach,/@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation-duration:\s*1ms !important/);
+});
+
+test('branche : aucun tracé pendant le chargement, seulement à l’approche de la section',()=>{
+    const f=fixture({io:true});
+    assert.equal(f.writes.length,0);assert.equal(f.section.svg.attrs.viewBox,undefined);assert.equal(f.events.load,undefined);
+    f.approcher();assert.deepEqual(f.writes,[600]);assert.ok(f.section.svg.attrs.viewBox);
+});
+
+test('branche : redimensionnements regroupés et pas de reconstruction à taille identique',()=>{
+    const f=fixture();const feuilles=f.section.svg.children[1].children.length;
+    f.resize();f.resize();f.events.load();assert.equal(f.frames.length,1);
+    f.section.svg.children[1].children.push('repère');f.flush();
+    assert.equal(f.section.svg.children[1].children.at(-1),'repère');assert.equal(f.section.svg.children[1].children.length,feuilles+1);
 });
