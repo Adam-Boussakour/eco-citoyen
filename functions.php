@@ -315,7 +315,7 @@ function eco_coach_render_questionnaire() {
     if ( ! $quiz ) { return '<p>Le questionnaire est momentanément indisponible.</p>'; }
     $saved = eco_coach_initial_bilan();
     $conseils = esc_url( add_query_arg( array( 'generer' => wp_create_nonce( 'eco_coach_bilan' ), 'ecologis_mode' => 'ia' ), eco_url_page( 'conseils' ) ) );
-    return '<div id="eco-coach-parcours" class="eco-impact"><div class="eco-impact-introduction eco-motif has-fond-background-color has-background">' . eco_render_motif() . '<div class="eco-contenu-large"><div data-coach-quiz' . ( $saved ? ' hidden' : '' ) . '>' . $quiz . '</div><section data-coach-bilan class="eco-surface has-surface-background-color has-background eco-coach-panel"' . ( $saved ? '' : ' hidden' ) . ' aria-labelledby="eco-coach-bilan-titre"><header class="eco-quiz-entete"><h1 id="eco-coach-bilan-titre" tabindex="-1">Mon bilan</h1><a class="eco-quiz-retour" href="' . esc_url( home_url( '/' ) ) . '" aria-label="Retour à l’accueil"><img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/img/impact/retour.svg' ) . '" alt="" width="24" height="24"></a><p>Découvre ton score et les habitudes que tu peux améliorer.</p></header><div data-coach-bilan-resultat>' . ( $saved ? eco_render_bilan() : '' ) . '</div><p class="eco-coach-confidentialite">Si tu demandes tes conseils personnalisés, tes trois réponses seront transmises à Claude (Anthropic), sans ton nom ni ton adresse e-mail.</p><div class="eco-coach-actions"><button type="button" class="wp-element-button eco-quiz-precedent eco-bouton-contour" data-coach-reprendre>Modifier mes réponses</button><a class="wp-element-button" href="' . $conseils . '">Voir mes conseils personnalisés</a></div></section><p data-coach-error role="alert" hidden></p><div data-coach-complement="quiz"' . ( $saved ? ' hidden' : '' ) . '>' . eco_coach_render_complement( 'coach-apres-questionnaire' ) . '</div><div data-coach-complement="bilan"' . ( $saved ? '' : ' hidden' ) . '>' . eco_coach_render_complement( 'coach-calcul-bilan' ) . '</div></div></div>' . eco_coach_render_contact() . '</div>';
+    return '<div id="eco-coach-parcours" class="eco-impact"><div class="eco-impact-introduction eco-motif has-fond-background-color has-background">' . eco_render_motif() . '<div class="eco-contenu-large"><div data-coach-quiz' . ( $saved ? ' hidden' : '' ) . '>' . $quiz . '</div><section data-coach-bilan class="eco-surface has-surface-background-color has-background eco-coach-panel"' . ( $saved ? '' : ' hidden' ) . ' aria-labelledby="eco-coach-bilan-titre"><header class="eco-quiz-entete"><h1 id="eco-coach-bilan-titre" tabindex="-1">Mon bilan</h1><a class="eco-quiz-retour" href="' . esc_url( home_url( '/' ) ) . '" aria-label="Retour à l’accueil"><img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/img/impact/retour.svg' ) . '" alt="" width="24" height="24"></a><p>Découvre ton score et les habitudes que tu peux améliorer.</p></header><div data-coach-bilan-resultat>' . ( $saved ? eco_render_bilan() : '' ) . '</div><p class="eco-coach-confidentialite">Si tu demandes tes conseils personnalisés, tes trois réponses seront transmises à Claude (Anthropic), sans ton nom ni ton adresse e-mail.</p><div class="eco-coach-actions"><button type="button" class="wp-element-button eco-quiz-precedent eco-bouton-contour" data-coach-reprendre>Modifier mes réponses</button><a class="wp-element-button" data-coach-voir-conseils href="' . $conseils . '">Voir mes conseils personnalisés</a></div></section><p data-coach-error role="alert" hidden></p><div data-coach-complement="quiz"' . ( $saved ? ' hidden' : '' ) . '>' . eco_coach_render_complement( 'coach-apres-questionnaire' ) . '</div><div data-coach-complement="bilan"' . ( $saved ? '' : ' hidden' ) . '>' . eco_coach_render_complement( 'coach-calcul-bilan' ) . '</div></div></div>' . eco_coach_render_contact() . '</div>';
 }
 add_shortcode( 'eco_coach_questionnaire', 'eco_coach_render_questionnaire' );
 // La page Conseils utilise le bloc IA officiel, correctement initialisé par son extension.
@@ -407,7 +407,8 @@ add_action( 'wp_enqueue_scripts', 'eco_enqueue_parcours_styles', 100 );
 add_action( 'wp_enqueue_scripts', function () {
     if ( ! is_page( 'coach' ) || ! eco_est_connecte_au_site() ) { return; }
     $config = array( 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'eco_coach_bilan' ), 'saved' => eco_coach_initial_bilan() ? eco_bilan_reponses_enregistrees() : array() );
-    eco_enqueue_js( 'eco-coach', 'coach.js' );
+    eco_enqueue_js( 'eco-connexion', 'connexion.js' );
+    eco_enqueue_js( 'eco-coach', 'coach.js', array( 'eco-connexion' ) );
     wp_add_inline_script( 'eco-coach', 'window.ecoCoachConfig = ' . wp_json_encode( $config ) . ';', 'before' );
 } );
 
@@ -421,7 +422,8 @@ add_action( 'wp_enqueue_scripts', function () {
         'inputs'       => (object) eco_coach_ai_inputs( eco_bilan_reponses_enregistrees() ),
         'autoGenerate' => (bool) $generer,
     );
-    eco_enqueue_js( 'eco-conseils', 'conseils.js' );
+    eco_enqueue_js( 'eco-connexion', 'connexion.js' );
+    eco_enqueue_js( 'eco-conseils', 'conseils.js', array( 'eco-connexion' ) );
     wp_add_inline_script( 'eco-conseils', 'window.ecoConseilsConfig = ' . wp_json_encode( $config ) . ';', 'before' );
 } );
 

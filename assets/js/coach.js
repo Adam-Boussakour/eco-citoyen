@@ -88,7 +88,10 @@
                 }
                 bilan.querySelector('[data-coach-bilan-resultat]').innerHTML=result.data.html;
                 show(bilan);
-            } catch (err) {fail('Impossible de calculer ton bilan. Vérifie ta connexion et réessaie.');}
+            } catch (err) {
+                if (window.ecoConnexion?.perdue()) {window.ecoConnexion.afficher(error,()=>form.requestSubmit(button));}
+                else {fail('Impossible de calculer ton bilan. Vérifie ta connexion et réessaie.');}
+            }
             finally {
                 busy=false;button.disabled=false;button.textContent=original;
                 controls.forEach(([control,disabled]) => {control.disabled=disabled;});
@@ -97,6 +100,13 @@
         });
         form.querySelectorAll('[data-eco-quiz-back]').forEach(b=>b.addEventListener('click',()=>{if(!busy)step(Math.max(0,index-1),true);}));
         root.querySelector('[data-coach-reprendre]').addEventListener('click',()=>{show(quiz);step(0,true);});
+        // Hors ligne, ouvrir les conseils afficherait la page d'erreur du navigateur : message du site et bouton Réessayer.
+        const voirConseils = root.querySelector('[data-coach-voir-conseils]');
+        if (voirConseils) voirConseils.addEventListener('click', event => {
+            if (!window.ecoConnexion?.perdue()) return;
+            event.preventDefault();
+            window.ecoConnexion.afficher(error, () => { location.href = voirConseils.href; });
+        });
         step(0,false);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init); else init();
