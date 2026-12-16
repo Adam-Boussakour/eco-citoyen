@@ -11,6 +11,7 @@ if ( function_exists( 'eco_membre_install' ) ) {
 require_once get_stylesheet_directory() . '/inc/inscription.php';
 require_once get_stylesheet_directory() . '/inc/connexion.php';
 require_once get_stylesheet_directory() . '/inc/bilan.php';
+require_once get_stylesheet_directory() . '/inc/optimisation.php';
 
 /** Charge un script du thème (assets/js) en bas de page, avec sa date de modification comme version. */
 /** Aperçu de l'équipe (?apercu=1) : réservé aux comptes qui peuvent modifier le site. */
@@ -30,7 +31,7 @@ function eco_apercu_liens( $html, $slugs ) {
 
 function eco_enqueue_js( $handle, $fichier, $deps = array() ) {
     $chemin = '/assets/js/' . $fichier;
-    wp_enqueue_script( $handle, get_stylesheet_directory_uri() . $chemin, $deps, filemtime( get_stylesheet_directory() . $chemin ), true );
+    wp_enqueue_script( $handle, get_stylesheet_directory_uri() . $chemin, $deps, filemtime( get_stylesheet_directory() . $chemin ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 
 add_action( 'init', function () {
@@ -175,8 +176,7 @@ function eco_enqueue_branche_script() {
         return;
     }
 
-    $path = '/assets/js/branche.js';
-    wp_enqueue_script( 'eco-branche', get_stylesheet_directory_uri() . $path, array(), filemtime( get_stylesheet_directory() . $path ), true );
+    eco_enqueue_js( 'eco-branche', 'branche.js' );
 }
 add_action( 'wp_enqueue_scripts', 'eco_enqueue_branche_script' );
 
@@ -938,7 +938,7 @@ function eco_icone_et_description() {
 		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#257a4b"/><path d="M8 24C4 12 14 7 25 7C25 19 19 27 8 24ZM8 24L21 11" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 		echo '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' . rawurlencode( $svg ) . '">' . "\n";
 	}
-	$description = 'Évalue l’impact de tes habitudes et relève des défis écologiques adaptés à ton quotidien, à Bruxelles.';
+	$description = eco_meta_description();
 	echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
 
 	// Aperçu quand un lien du site est partagé (réseaux sociaux, messageries).
