@@ -70,17 +70,31 @@
             if (index < questions.length-1) {step(index+1,true);return;}
             const button = questions[index].querySelector('button[type="submit"]');
             busy=true;button.disabled=true;const original=button.textContent;button.textContent='Calcul en cours…';
+            // Figer la réponse envoyée : revenir ou modifier le choix pendant le POST
+            // pourrait afficher un bilan qui ne correspond plus aux réponses visibles.
+            const controls = Array.from(questions[index].querySelectorAll('input, [data-eco-quiz-back]'), control => [control, control.disabled]);
+            controls.forEach(([control]) => {control.disabled=true;});
+            form.setAttribute('aria-busy','true');
+            clearError();
             try {
                 const data = new URLSearchParams({action:'eco_coach_bilan',nonce:config.nonce,...answers});
                 const resp = await fetch(config.ajax,{method:'POST',credentials:'same-origin',body:data});
-                const result = await resp.json();
-                if (!result.success || !result.data.html) throw new Error(result.data?.message || 'Le bilan n’a pas pu être calculé.');
+                const result = await resp.json().catch(() => null);
+                if (!resp.ok || result?.success !== true || typeof result.data?.html !== 'string' || !result.data.html.trim()) {
+                    fail(resp.status === 403 ? 'Ta session a expiré. Recharge la page.' :
+                        (typeof result?.data?.message === 'string' ? result.data.message : 'Le bilan n’a pas pu être calculé. Réessaie.'));
+                    return;
+                }
                 bilan.querySelector('[data-coach-bilan-resultat]').innerHTML=result.data.html;
                 show(bilan);
-            } catch (err) {fail(err.message || 'Une erreur est survenue. Réessaie.');}
-            finally {busy=false;button.disabled=false;button.textContent=original;}
+            } catch (err) {fail('Impossible de calculer ton bilan. Vérifie ta connexion et réessaie.');}
+            finally {
+                busy=false;button.disabled=false;button.textContent=original;
+                controls.forEach(([control,disabled]) => {control.disabled=disabled;});
+                form.removeAttribute('aria-busy');
+            }
         });
-        form.querySelectorAll('[data-eco-quiz-back]').forEach(b=>b.addEventListener('click',()=>step(Math.max(0,index-1),true)));
+        form.querySelectorAll('[data-eco-quiz-back]').forEach(b=>b.addEventListener('click',()=>{if(!busy)step(Math.max(0,index-1),true);}));
         root.querySelector('[data-coach-reprendre]').addEventListener('click',()=>{show(quiz);step(0,true);});
         step(0,false);
     }
