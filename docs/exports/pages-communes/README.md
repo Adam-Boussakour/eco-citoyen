@@ -2,6 +2,8 @@
 
 Export des contenus éditoriaux du site Local WP au 13 décembre 2026. Les trois fichiers HTML conservent les commentaires de blocs WordPress originaux. Seul le contenu des pages est exporté : aucun compte, historique, métadonnée d'auteur, dump de base de données ou pièce jointe n'est inclus. L'adresse e-mail publique du projet dans les textes est conservée.
 
+Mise à jour du 16 décembre 2026 : `comment-fonctionne-notre-coach.html` et `mentions-legales-et-credits.html` reprennent le contenu publié sur le site en ligne (mentions d'usage de l'IA, lien ChatGPT, section « Qui contrôle ? »). `donnees-personnelles.html` n'a pas été mis à jour dans ce commit.
+
 | Titre | Slug | État dans Local WP | Modèle |
 | --- | --- | --- | --- |
 | Données personnelles | \`donnees-personnelles\` | Publié (conservation jusqu’à la fin du projet pédagogique) | \`eco-accueil\` |

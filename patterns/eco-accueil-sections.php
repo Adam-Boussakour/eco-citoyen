@@ -192,6 +192,10 @@
 </div>
 <!-- /wp:group -->
 
+<!-- wp:paragraph {"className":"eco-accueil-source eco-mention-ia"} -->
+<p class="eco-accueil-source eco-mention-ia">Texte rédigé avec l’aide d’une IA, relu par l’équipe.</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:group {"className":"eco-accueil-invitation","layout":{"type":"default"}} -->
 <div class="wp-block-group eco-accueil-invitation">
 <!-- wp:heading {"level":3} -->
