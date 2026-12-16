@@ -127,6 +127,20 @@
   outline-offset: var(--wp--preset--spacing--xs);
 }
 
+/* Clic à la souris ou au doigt : WordPress ajoute un contour 2 px de la couleur
+   du texte à tout élément qui reçoit le focus (:where(.wp-site-blocks *:focus)).
+   Dans l'en-tête, ce contour est blanc et apparaît au clic, comme un bug.
+   On le retire seulement quand le focus ne vient pas du clavier :
+   le contour :focus-visible ci-dessus reste pour la navigation au clavier. */
+.wp-site-blocks :is(a, button, summary, .wp-block-button__link):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Pas de surbrillance grise du navigateur mobile au toucher des liens de l'en-tête. */
+.eco-entete a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .wp-site-blocks:has(.eco-page-main) > * {
   margin-block-start: 0;
 }
@@ -588,5 +602,18 @@
     min-width: 0;
     width: 100%;
     padding-block-end: 0;
+  }
+}
+
+/* Changement de page : la fenêtre prend la couleur de fond du site au lieu du
+   blanc par défaut, et les navigateurs compatibles enchaînent les pages par un
+   fondu court au lieu d'un écran blanc. Rien en mouvement réduit. */
+html {
+  background-color: var(--wp--preset--color--fond);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
