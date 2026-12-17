@@ -105,19 +105,6 @@ function eco_semantique_paragraphes( $html, $block ) {
 }
 add_filter( 'render_block_core/paragraph', 'eco_semantique_paragraphes', 20, 2 );
 
-/**
- * Le bloc Code court passe par wpautop : « [eco_inscription] » devient « <p>[eco_inscription]</p> »,
- * puis le <form> du code court se retrouve dans un <p> (HTML invalide, </p> orphelin au W3C).
- * On retire ce <p> autour des seuls formulaires de compte, sans toucher aux autres codes courts.
- */
-function eco_formulaires_compte_sans_paragraphe( $html ) {
-    if ( has_shortcode( $html, 'eco_inscription' ) || has_shortcode( $html, 'eco_connexion' ) ) {
-        return shortcode_unautop( $html );
-    }
-    return $html;
-}
-add_filter( 'render_block_core/shortcode', 'eco_formulaires_compte_sans_paragraphe', 5 );
-
 /** Descriptions distinctes pour le parcours, sans aucune réponse ou donnée du membre. */
 function eco_meta_description() {
     $descriptions = array(
