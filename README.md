@@ -1,4 +1,4 @@
-# Éco-citoyen — équipe 11 (ISFSC)
+# Éco-citoyen : équipe 11 (ISFSC)
 
 Site pédagogique destiné aux jeunes de 16 à 30 ans, pour comprendre leurs habitudes de mobilité et d’alimentation et agir progressivement, sans jugement.
 
