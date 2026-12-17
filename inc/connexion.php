@@ -122,6 +122,7 @@ function eco_render_connexion() {
 			<button class="wp-element-button" type="submit">Me connecter</button>
 			<p class="eco-connexion-separateur">Pas encore de compte ?</p>
 			<a class="wp-element-button eco-bouton-contour" href="<?php echo esc_url( $inscription ); ?>">Créer mon compte</a>
+			<p class="eco-form-mention"><a href="<?php echo esc_url( wp_login_url( $destination ) ); ?>">Connexion équipe / administration</a></p>
 		</div>
 	</form>
 	<?php
