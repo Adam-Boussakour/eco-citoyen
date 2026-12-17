@@ -8,8 +8,8 @@
  * les métadonnées de l'utilisateur (eco_bilan, eco_progression).
  *
  * Les fonctions gardent les noms de l'ancienne extension « Éco-citoyen — Comptes » pour que
- * le reste du thème n'ait pas à changer. Un « membre » est un abonné : les comptes d'équipe
- * (administrateurs, éditeurs) ne sont pas des membres du site.
+ * le reste du thème n'ait pas à changer. Les abonnés restent les membres ordinaires.
+ * Une session WordPress administrateur peut également utiliser le parcours, sans changer de rôle.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -25,7 +25,7 @@ function eco_membre_est_membre( $user ) {
 /** Le membre connecté, sous la forme attendue par le thème (id, email, prenom, nom, created_at), ou null. */
 function eco_membre_current() {
 	$user = wp_get_current_user();
-	if ( ! eco_membre_est_membre( $user ) ) {
+	if ( ! eco_membre_est_membre( $user ) && ! user_can( $user, 'manage_options' ) ) {
 		return null;
 	}
 	return (object) array(
@@ -186,7 +186,7 @@ add_filter(
 add_filter(
 	'show_admin_bar',
 	function ( $show ) {
-		return eco_membre_current_id() > 0 ? false : $show;
+		return eco_membre_est_membre( wp_get_current_user() ) ? false : $show;
 	}
 );
 
@@ -194,7 +194,7 @@ add_filter(
 add_action(
 	'admin_init',
 	function () {
-		if ( wp_doing_ajax() || ! eco_membre_current_id() ) {
+		if ( wp_doing_ajax() || ! eco_membre_est_membre( wp_get_current_user() ) ) {
 			return;
 		}
 		wp_safe_redirect( home_url( '/compte/' ) );
@@ -413,6 +413,20 @@ add_filter(
 	},
 	20
 );
+
+/* Les comptes administrateurs restent gérés exclusivement par WordPress. */
+add_action( 'template_redirect', function () {
+	if ( ! is_page( 'compte' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	if ( isset( $_POST['eco_membre_suppression'] ) ) {
+		wp_die( 'Un compte administrateur ne peut pas être supprimé depuis le site.', '', array( 'response' => 403 ) );
+	}
+	if ( isset( $_GET['modifier'] ) || isset( $_GET['supprimer'] ) || isset( $_POST['eco_membre_profil'] ) ) {
+		wp_safe_redirect( admin_url( 'profile.php' ) );
+		exit;
+	}
+}, 0 );
 
 /* ---------- Modifier son profil ---------- */
 
