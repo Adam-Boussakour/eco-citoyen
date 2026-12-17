@@ -3,7 +3,7 @@
 Site pédagogique destiné aux jeunes de 16 à 30 ans, pour comprendre leurs habitudes de mobilité et d’alimentation et agir progressivement, sans jugement.
 
 **Site en ligne : [ecocitoyen.emu.isfsc.be](https://ecocitoyen.emu.isfsc.be/).** Ce dépôt versionne le thème enfant de Twenty Twenty-Five. La base de données du site, ses comptes, ses médias et les réglages des extensions ne sont pas inclus. Une PR fusionnée ne constitue pas un déploiement.
-
+Lien Figma : https://www.figma.com/design/4ewTkpzHZbeyebUKsucgwB/design-ux?node-id=474-324&t=xquvXotan8yiIIKi-1
 ## Parcours final
 
 Accueil → Créer un compte / Connexion → Coach (3 questions) → Bilan sur 100 → Mes conseils personnalisés (Eco IA ou mode sans IA) → Défis → Détail → Mes défis en cours → Progrès / Historique → Compte.
